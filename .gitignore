@@ -1,0 +1,24 @@
+# Cartelle di build e output standard
+Listings/
+Objects/
+DebugConfig/
+
+# File di configurazione locale dell'utente (breakpoint, layout finestre, debugger)
+*.uvguix.*
+*.uvgui.*
+*.uvoptx
+*.uvopt
+
+# File temporanei e log di sessione
+*.build_log.htm
+*.dep
+*.Administrator
+*.lnp
+*.crf
+*.o
+*.d
+*.axf
+*.tra
+*.htm
+*.map
+*.iex
