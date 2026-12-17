@@ -4,3 +4,4 @@
 #include "MyTIMER.h"
 #include "MyRIT.h"
 #include "MyLED.h"
+#include "MyJOYSTICK.h"

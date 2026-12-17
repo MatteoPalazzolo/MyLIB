@@ -577,6 +577,21 @@
             </File>
           </Files>
         </Group>
+        <Group>
+          <GroupName>MyLIB/MyJOYSTICK</GroupName>
+          <Files>
+            <File>
+              <FileName>MyJOYSTICK.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\Documents\MEGA\Polito\Architetture dei Sistemi di Elaborazione\lab_11\Exercise 2\Source\MyLIB\MyJOYSTICK\MyJOYSTICK.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyJOYSTICK.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\Documents\MEGA\Polito\Architetture dei Sistemi di Elaborazione\lab_11\Exercise 2\Source\MyLIB\MyJOYSTICK\MyJOYSTICK.h</FilePath>
+            </File>
+          </Files>
+        </Group>
       </Groups>
     </Target>
     <Target>
@@ -898,7 +913,7 @@
             <Rwpi>0</Rwpi>
             <wLevel>0</wLevel>
             <uThumb>0</uThumb>
-            <uSurpInc>0</uSurpInc>
+            <uSurpInc>1</uSurpInc>
             <uC99>0</uC99>
             <uGnu>0</uGnu>
             <useXO>0</useXO>
@@ -913,7 +928,7 @@
               <MiscControls></MiscControls>
               <Define>SIMULATOR</Define>
               <Undefine></Undefine>
-              <IncludePath>.\Source;.\Source\CMSIS_core;.\Source\MyLIB\MyBUTTON;.\Source\MyLIB\MyTIMER;.\Source\MyLIB\MyRIT;.\Source\MyLIB;.\Source\MyLIB\MyLED;.\Source\GLCD;.\Source\TouchPanel</IncludePath>
+              <IncludePath>.\Source;.\Source\CMSIS_core;.\Source\MyLIB\MyBUTTON;.\Source\MyLIB\MyTIMER;.\Source\MyLIB\MyRIT;.\Source\MyLIB;.\Source\MyLIB\MyLED;.\Source\GLCD;.\Source\TouchPanel;.\Source\MyLIB\MyJOYSTICK</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -1146,6 +1161,21 @@
               <FileName>myled_lib.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Source\MyLIB\MyLED\myled_lib.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>MyLIB/MyJOYSTICK</GroupName>
+          <Files>
+            <File>
+              <FileName>MyJOYSTICK.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\Documents\MEGA\Polito\Architetture dei Sistemi di Elaborazione\lab_11\Exercise 2\Source\MyLIB\MyJOYSTICK\MyJOYSTICK.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyJOYSTICK.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\Documents\MEGA\Polito\Architetture dei Sistemi di Elaborazione\lab_11\Exercise 2\Source\MyLIB\MyJOYSTICK\MyJOYSTICK.h</FilePath>
             </File>
           </Files>
         </Group>
