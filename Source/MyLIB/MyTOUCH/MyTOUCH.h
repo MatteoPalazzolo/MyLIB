@@ -25,7 +25,7 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "LPC17xx.h"
-#include "MyLAYOUT.h"
+#include "MyGRAPHICS.h"
 
 /* Private typedef -----------------------------------------------------------*/
 typedef	struct POINT 

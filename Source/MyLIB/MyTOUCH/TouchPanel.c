@@ -22,9 +22,8 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "GLCD.h"
-#include "MyLAYOUT.h"
-#include "TouchPanel.h"
-#include "MyLAYOUT.h"
+#include "MyGRAPHICS.h"
+#include "MyTOUCH.h"
 
 
 /* Private variables ---------------------------------------------------------*/
@@ -108,9 +107,9 @@ static void ADS7843_SPI_Init(void)
 void TP_Init(void) 
 { 
   LPC_GPIO0->FIODIR |=  (1<<6);   /* P0.6 CS is output */
-  LPC_GPIO2->FIODIR |=  (0<<13);  /* P2.13 TP_INT is input */
-  TP_CS(1); 
-  ADS7843_SPI_Init(); 
+  LPC_GPIO2->FIODIR &= ~(1<<13);  /* P2.13 TP_INT is input */
+  TP_CS(1);
+  ADS7843_SPI_Init();
 } 
 
 /*******************************************************************************
@@ -121,16 +120,12 @@ void TP_Init(void)
 * Return         : None
 * Attention		 : None
 *******************************************************************************/
-static void DelayUS(uint32_t cnt)
+static void DelayUS(volatile uint32_t cnt)
 {
-  uint32_t i;
-  for(i = 0;i<cnt;i++)
-  {
-     uint8_t us = 12; /* 设置值为12，大约延1微秒 */    
-     while (us--)     /* 延1微秒	*/
-     {
-       ;   
-     }
+  volatile uint32_t i;
+  for(i = 0;i<cnt;i++) {
+     volatile uint8_t us = 12;    
+     while (us--);
   }
 }
 

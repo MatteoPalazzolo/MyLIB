@@ -50,7 +50,7 @@
             <InvalidFlash>1</InvalidFlash>
           </TargetStatus>
           <OutputDirectory>.\Objects\</OutputDirectory>
-          <OutputName>sample_2BUTTON_DE-BOUNCING</OutputName>
+          <OutputName>mylib_out</OutputName>
           <CreateExecutable>1</CreateExecutable>
           <CreateLib>0</CreateLib>
           <CreateHexFile>0</CreateHexFile>
@@ -383,46 +383,6 @@
       </TargetOption>
       <Groups>
         <Group>
-          <GroupName>startup_file</GroupName>
-          <Files>
-            <File>
-              <FileName>startup_LPC17xx.s</FileName>
-              <FileType>2</FileType>
-              <FilePath>.\Source\startup_LPC17xx.s</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>main</GroupName>
-          <Files>
-            <File>
-              <FileName>sample.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\sample.c</FilePath>
-            </File>
-            <File>
-              <FileName>func.s</FileName>
-              <FileType>2</FileType>
-              <FilePath>.\Source\func.s</FilePath>
-            </File>
-            <File>
-              <FileName>ui_tests.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\ui_tests.c</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>lib_SoC_board</GroupName>
-          <Files>
-            <File>
-              <FileName>system_LPC17xx.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\system_LPC17xx.c</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
           <GroupName>MyLIB/MyBUTTON</GroupName>
           <Files>
             <File>
@@ -513,52 +473,17 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>GLCD</GroupName>
-          <Files>
-            <File>
-              <FileName>AsciiLib.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\GLCD\AsciiLib.h</FilePath>
-            </File>
-            <File>
-              <FileName>AsciiLib.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\GLCD\AsciiLib.c</FilePath>
-            </File>
-            <File>
-              <FileName>GLCD.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\GLCD\GLCD.h</FilePath>
-            </File>
-            <File>
-              <FileName>GLCD.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\GLCD\GLCD.c</FilePath>
-            </File>
-            <File>
-              <FileName>MyLAYOUT.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\GLCD\MyLAYOUT.h</FilePath>
-            </File>
-            <File>
-              <FileName>mylayout_lib.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\GLCD\mylayout_lib.c</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>TouchPanel</GroupName>
+          <GroupName>MyLIB/MyTOUCH</GroupName>
           <Files>
             <File>
               <FileName>TouchPanel.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Source\TouchPanel\TouchPanel.c</FilePath>
+              <FilePath>.\Source\MyLIB\MyTOUCH\TouchPanel.c</FilePath>
             </File>
             <File>
-              <FileName>TouchPanel.h</FileName>
+              <FileName>MyTOUCH.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\Source\TouchPanel\TouchPanel.h</FilePath>
+              <FilePath>.\Source\MyLIB\MyTOUCH\MyTOUCH.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -592,12 +517,83 @@
             </File>
           </Files>
         </Group>
+        <Group>
+          <GroupName>User</GroupName>
+          <Files>
+            <File>
+              <FileName>main.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\User\main.c</FilePath>
+            </File>
+            <File>
+              <FileName>func.s</FileName>
+              <FileType>2</FileType>
+              <FilePath>.\Source\User\func.s</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>System</GroupName>
+          <Files>
+            <File>
+              <FileName>startup_LPC17xx.s</FileName>
+              <FileType>2</FileType>
+              <FilePath>.\Source\System\startup_LPC17xx.s</FilePath>
+            </File>
+            <File>
+              <FileName>system_LPC17xx.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\System\system_LPC17xx.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>MyLIB/MyGRAPHICS</GroupName>
+          <Files>
+            <File>
+              <FileName>AsciiLib.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MyGRAPHICS\AsciiLib.c</FilePath>
+            </File>
+            <File>
+              <FileName>AsciiLib.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyGRAPHICS\AsciiLib.h</FilePath>
+            </File>
+            <File>
+              <FileName>GLCD.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MyGRAPHICS\GLCD.c</FilePath>
+            </File>
+            <File>
+              <FileName>GLCD.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyGRAPHICS\GLCD.h</FilePath>
+            </File>
+            <File>
+              <FileName>MyGRAPHICS.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MyGRAPHICS\MyGRAPHICS.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyGRAPHICS.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyGRAPHICS\MyGRAPHICS.h</FilePath>
+            </File>
+            <File>
+              <FileName>MyGRAPHICS_TESTS.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MyGRAPHICS\MyGRAPHICS_TESTS.c</FilePath>
+            </File>
+          </Files>
+        </Group>
       </Groups>
     </Target>
     <Target>
       <TargetName>SW_Debug</TargetName>
       <ToolsetNumber>0x4</ToolsetNumber>
       <ToolsetName>ARM-ADS</ToolsetName>
+      <pArmCC>6240000::V6.24::ARMCLANG</pArmCC>
       <pCCUsed>6240000::V6.24::ARMCLANG</pCCUsed>
       <uAC6>1</uAC6>
       <TargetOption>
@@ -637,7 +633,7 @@
             <InvalidFlash>1</InvalidFlash>
           </TargetStatus>
           <OutputDirectory>.\Objects\</OutputDirectory>
-          <OutputName>sample_2BUTTON_DE-BOUNCING</OutputName>
+          <OutputName>mylib_out</OutputName>
           <CreateExecutable>1</CreateExecutable>
           <CreateLib>0</CreateLib>
           <CreateHexFile>0</CreateHexFile>
@@ -913,7 +909,7 @@
             <Rwpi>0</Rwpi>
             <wLevel>0</wLevel>
             <uThumb>0</uThumb>
-            <uSurpInc>1</uSurpInc>
+            <uSurpInc>0</uSurpInc>
             <uC99>0</uC99>
             <uGnu>0</uGnu>
             <useXO>0</useXO>
@@ -928,7 +924,7 @@
               <MiscControls></MiscControls>
               <Define>SIMULATOR</Define>
               <Undefine></Undefine>
-              <IncludePath>.\Source;.\Source\CMSIS_core;.\Source\MyLIB\MyBUTTON;.\Source\MyLIB\MyTIMER;.\Source\MyLIB\MyRIT;.\Source\MyLIB;.\Source\MyLIB\MyLED;.\Source\GLCD;.\Source\TouchPanel;.\Source\MyLIB\MyJOYSTICK</IncludePath>
+              <IncludePath>.\Source;.\Source\CMSIS_core;.\Source\MyLIB;.\Source\MyLIB\MyBUTTON;.\Source\MyLIB\MyTIMER;.\Source\MyLIB\MyRIT;.\Source\MyLIB\MyLED;.\Source\MyLIB\MyGRAPHICS;.\Source\MyLIB\MyTOUCH;.\Source\MyLIB\MyJOYSTICK</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -969,46 +965,6 @@
         </TargetArmAds>
       </TargetOption>
       <Groups>
-        <Group>
-          <GroupName>startup_file</GroupName>
-          <Files>
-            <File>
-              <FileName>startup_LPC17xx.s</FileName>
-              <FileType>2</FileType>
-              <FilePath>.\Source\startup_LPC17xx.s</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>main</GroupName>
-          <Files>
-            <File>
-              <FileName>sample.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\sample.c</FilePath>
-            </File>
-            <File>
-              <FileName>func.s</FileName>
-              <FileType>2</FileType>
-              <FilePath>.\Source\func.s</FilePath>
-            </File>
-            <File>
-              <FileName>ui_tests.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\ui_tests.c</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>lib_SoC_board</GroupName>
-          <Files>
-            <File>
-              <FileName>system_LPC17xx.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\system_LPC17xx.c</FilePath>
-            </File>
-          </Files>
-        </Group>
         <Group>
           <GroupName>MyLIB/MyBUTTON</GroupName>
           <Files>
@@ -1100,52 +1056,17 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>GLCD</GroupName>
-          <Files>
-            <File>
-              <FileName>AsciiLib.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\GLCD\AsciiLib.h</FilePath>
-            </File>
-            <File>
-              <FileName>AsciiLib.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\GLCD\AsciiLib.c</FilePath>
-            </File>
-            <File>
-              <FileName>GLCD.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\GLCD\GLCD.h</FilePath>
-            </File>
-            <File>
-              <FileName>GLCD.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\GLCD\GLCD.c</FilePath>
-            </File>
-            <File>
-              <FileName>MyLAYOUT.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\GLCD\MyLAYOUT.h</FilePath>
-            </File>
-            <File>
-              <FileName>mylayout_lib.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\GLCD\mylayout_lib.c</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>TouchPanel</GroupName>
+          <GroupName>MyLIB/MyTOUCH</GroupName>
           <Files>
             <File>
               <FileName>TouchPanel.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Source\TouchPanel\TouchPanel.c</FilePath>
+              <FilePath>.\Source\MyLIB\MyTOUCH\TouchPanel.c</FilePath>
             </File>
             <File>
-              <FileName>TouchPanel.h</FileName>
+              <FileName>MyTOUCH.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\Source\TouchPanel\TouchPanel.h</FilePath>
+              <FilePath>.\Source\MyLIB\MyTOUCH\MyTOUCH.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -1176,6 +1097,76 @@
               <FileName>MyJOYSTICK.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\..\Documents\MEGA\Polito\Architetture dei Sistemi di Elaborazione\lab_11\Exercise 2\Source\MyLIB\MyJOYSTICK\MyJOYSTICK.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>User</GroupName>
+          <Files>
+            <File>
+              <FileName>main.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\User\main.c</FilePath>
+            </File>
+            <File>
+              <FileName>func.s</FileName>
+              <FileType>2</FileType>
+              <FilePath>.\Source\User\func.s</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>System</GroupName>
+          <Files>
+            <File>
+              <FileName>startup_LPC17xx.s</FileName>
+              <FileType>2</FileType>
+              <FilePath>.\Source\System\startup_LPC17xx.s</FilePath>
+            </File>
+            <File>
+              <FileName>system_LPC17xx.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\System\system_LPC17xx.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>MyLIB/MyGRAPHICS</GroupName>
+          <Files>
+            <File>
+              <FileName>AsciiLib.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MyGRAPHICS\AsciiLib.c</FilePath>
+            </File>
+            <File>
+              <FileName>AsciiLib.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyGRAPHICS\AsciiLib.h</FilePath>
+            </File>
+            <File>
+              <FileName>GLCD.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MyGRAPHICS\GLCD.c</FilePath>
+            </File>
+            <File>
+              <FileName>GLCD.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyGRAPHICS\GLCD.h</FilePath>
+            </File>
+            <File>
+              <FileName>MyGRAPHICS.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MyGRAPHICS\MyGRAPHICS.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyGRAPHICS.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyGRAPHICS\MyGRAPHICS.h</FilePath>
+            </File>
+            <File>
+              <FileName>MyGRAPHICS_TESTS.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MyGRAPHICS\MyGRAPHICS_TESTS.c</FilePath>
             </File>
           </Files>
         </Group>
