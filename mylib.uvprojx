@@ -602,6 +602,21 @@
             </File>
           </Files>
         </Group>
+        <Group>
+          <GroupName>MyLIB/MyADC</GroupName>
+          <Files>
+            <File>
+              <FileName>MyADC.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MyADC\MyADC.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyADC.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyADC\MyADC.h</FilePath>
+            </File>
+          </Files>
+        </Group>
       </Groups>
     </Target>
     <Target>
@@ -939,7 +954,7 @@
               <MiscControls></MiscControls>
               <Define>SIMULATOR</Define>
               <Undefine></Undefine>
-              <IncludePath>.\Source;.\Source\CMSIS_core;.\Source\MyLIB;.\Source\MyLIB\MyBUTTON;.\Source\MyLIB\MyTIMER;.\Source\MyLIB\MyRIT;.\Source\MyLIB\MyLED;.\Source\MyLIB\MyGRAPHICS;.\Source\MyLIB\MyTOUCH;.\Source\MyLIB\MyJOYSTICK</IncludePath>
+              <IncludePath>.\Source;.\Source\CMSIS_core;.\Source\MyLIB;.\Source\MyLIB\MyBUTTON;.\Source\MyLIB\MyTIMER;.\Source\MyLIB\MyRIT;.\Source\MyLIB\MyLED;.\Source\MyLIB\MyGRAPHICS;.\Source\MyLIB\MyTOUCH;.\Source\MyLIB\MyJOYSTICK;.\Source\MyLIB\MyADC</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -1197,6 +1212,21 @@
               <FileName>MySYSTICK.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Source\MyLIB\MySYSTICK\MySYSTICK.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>MyLIB/MyADC</GroupName>
+          <Files>
+            <File>
+              <FileName>MyADC.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MyADC\MyADC.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyADC.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyADC\MyADC.h</FilePath>
             </File>
           </Files>
         </Group>
