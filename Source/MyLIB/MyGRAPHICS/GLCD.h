@@ -45,52 +45,16 @@
 #define LCD_RD(x)   ((x) ? (LPC_GPIO0->FIOSET = PIN_RD) : (LPC_GPIO0->FIOCLR = PIN_RD));
 
 /* Private define ------------------------------------------------------------*/
-#define DISP_ORIENTATION  0  /* angle 0 90 */ 
-
-#if  ( DISP_ORIENTATION == 90 ) || ( DISP_ORIENTATION == 270 )
-
-#define  MAX_X  320
-#define  MAX_Y  240   
-
-#elif  ( DISP_ORIENTATION == 0 ) || ( DISP_ORIENTATION == 180 )
-
-#define  MAX_X  240
-#define  MAX_Y  320   
-
-#endif
-
-/* LCD color 
-#define White          0xFFFF
-#define Black          0x0000
-#define Grey           0xF7DE
-#define Blue           0x001F
-#define Blue2          0x051F
-#define Red            0xF800
-#define Magenta        0xF81F
-#define Green          0x07E0
-#define Cyan           0x7FFF
-#define Yellow         0xFFE0
-*/
-
-#define RGB565CONVERT(red, green, blue)\
-		(uint16_t)( (( red   >> 3 ) << 11 ) | \
-		(( green >> 2 ) << 5  ) | \
-		( blue  >> 3 ))
-
-#define HEX2RGB565(hex) \
-    RGB565CONVERT((uint8_t)(((hex) >> 16) & 0xFF), \
-                  (uint8_t)(((hex) >> 8)  & 0xFF), \
-                  (uint8_t)((hex)         & 0xFF))
 
 void LCD_Initialization(void);
-void LCD_Clear(uint16_t Color);
-void LCD_Clear_HH(uint16_t Color1, uint16_t Color2);
-uint16_t LCD_GetPoint(uint16_t Xpos,uint16_t Ypos);
+// void LCD_Clear(uint16_t Color);
+// void LCD_Clear_HH(uint16_t Color1, uint16_t Color2);
+// uint16_t LCD_GetPoint(uint16_t Xpos,uint16_t Ypos);
 void LCD_SetPoint(uint16_t Xpos,uint16_t Ypos,uint16_t point);
-void LCD_DrawLine( uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1 , uint16_t color ); 							 /* edit  */
-void LCD_DrawRect(uint16_t x, uint16_t y, uint16_t w, uint16_t h, uint16_t color); 											 /* added */
-void LCD_DrawSprite(int32_t x, int32_t y, uint16_t w, uint16_t h, const uint16_t *sprite);							 /* added */
-void GUI_PutChar( uint16_t Xpos, uint16_t Ypos, char ASCI, uint16_t charColor, uint16_t bkColor );			 /* edit  */
+void LCD_DrawLine(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1, uint16_t color); 				/* edit  */
+void LCD_DrawRect(uint16_t x, uint16_t y, uint16_t w, uint16_t h, uint16_t color); 					/* added */
+void LCD_DrawSprite(int32_t x, int32_t y, uint16_t w, uint16_t h, const uint16_t *sprite);			/* added */
+void LCD_PutChar(uint16_t Xpos, uint16_t Ypos, char ASCI, uint16_t charColor, uint16_t bkColor);	/* edit  */
 
 #endif 
 

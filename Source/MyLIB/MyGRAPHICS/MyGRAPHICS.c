@@ -1,9 +1,38 @@
 #include "MyGRAPHICS.h"
 #include "AsciiLib.h"
+#include "GLCD.h"
 #include <stddef.h>
 
 #define UI_CHAR_W  8u
 #define UI_CHAR_H  16u
+
+
+void UI_DrawLine(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1, uint16_t color) {
+	LCD_DrawLine(x0, y0, x1, y1, color);
+}
+
+void UI_DrawRect(uint16_t x, uint16_t y, uint16_t w, uint16_t h, uint16_t color) {
+	LCD_DrawRect(x, y, w, h, color);
+}			
+
+void UI_PutChar(uint16_t Xpos, uint16_t Ypos, char ASCI, uint16_t charColor, uint16_t bkColor) {
+	LCD_PutChar(Xpos, Ypos, ASCI, charColor, bkColor);
+}
+
+void UI_DrawSprite(uint16_t x, uint16_t y, const UI_Sprite *spriteptr) {
+	if (spriteptr == NULL) return;
+	LCD_DrawSprite(x, y, spriteptr->w, spriteptr->h, spriteptr->buffer_ptr);
+}
+
+void UI_DrawPoint(uint16_t Xpos,uint16_t Ypos,uint16_t point) {
+	LCD_SetPoint(Xpos, Ypos, point);
+}
+
+
+void UI_Clear(uint16_t color) {
+	LCD_DrawRect(0, 0, MAX_X, MAX_Y, color);
+}
+
 
 /* Disegna un singolo glifo 8x16 clippato dentro [min_x, max_x) x [min_y, max_y)
  * e clampato su [0, MAX_X) x [0, MAX_Y), rispettando UI_TRANSPARENT. */
@@ -119,7 +148,7 @@ static void ui_draw_char_raw(uint16_t x, uint16_t y, char ch,
 
     if (bkColor != UI_TRANSPARENT && color != UI_TRANSPARENT)
     {
-        GUI_PutChar(x, y, (uint8_t)ch, color, bkColor);
+        LCD_PutChar(x, y, (uint8_t)ch, color, bkColor);
         return;
     }
 
@@ -443,7 +472,3 @@ void UI_DrawFilledRectBorder(uint16_t x, uint16_t y, uint16_t w, uint16_t h,
     }
 }
 
-void UI_DrawSprite(uint16_t x, uint16_t y, const UI_Sprite *spriteptr) {
-		if (spriteptr == NULL) return;
-		LCD_DrawSprite(x, y, spriteptr->w, spriteptr->h, spriteptr->buffer_ptr);
-}

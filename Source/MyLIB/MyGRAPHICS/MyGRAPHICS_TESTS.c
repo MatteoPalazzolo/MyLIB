@@ -15,7 +15,7 @@ static void draw_checker_bg(uint16_t c1, uint16_t c2)
         for (x = 0u; x < MAX_X; x += cell)
         {
             uint16_t col = (parity_x == 0u) ? c1 : c2;
-            LCD_DrawRect(x, y, cell, cell, col);
+            UI_DrawRect(x, y, cell, cell, col);
             parity_x ^= 1u;
         }
         parity_y ^= 1u;
@@ -179,7 +179,7 @@ void UI_Test_Permutations_Sprite(void)
 /* 4. Allineamenti UI_TextBox e modalità di clipping UI_CharClipMode */
 void UI_Test_Alignment_And_ClipModes(void)
 {
-    LCD_Clear(UI_COLOR_BLACK);
+    UI_Clear(UI_COLOR_BLACK);
 
     /* Allineamenti orizzontali e verticali in box da 220x48 */
     UI_TextBox(10u, 8u,  220u, 44u, "LEFT TOP",   UI_COLOR_WHITE, UI_COLOR_BLUE,  UI_ALIGN_LEFT,   UI_VALIGN_TOP);
@@ -202,7 +202,7 @@ void UI_Test_Alignment_And_ClipModes(void)
 /* 5. Casi limite (0x0, 1x1, bordo esatto 239/319) e verifica stato finestra */
 void UI_Test_EdgeCases_And_Stress(void)
 {
-    LCD_Clear(UI_COLOR_BLACK);
+    UI_Clear(UI_COLOR_BLACK);
 
     /* Dimensioni zero e rettangoli 1x1 agli angoli estremi (max x=239, max y=319) */
     UI_DrawFilledRectBorder(0u, 0u, 0u, 10u, 1u, UI_COLOR_RED, UI_COLOR_WHITE);
@@ -219,8 +219,8 @@ void UI_Test_EdgeCases_And_Stress(void)
     UI_TextWrap(0u, 20u, "0123456789ABCDEF0123456789ABCDEFNEXTLINE", UI_COLOR_WHITE, UI_COLOR_BLUE);
 
     /* Verifica che funzioni legacy (LCD_SetPoint / GUI_PutChar) funzionino su tutto il display */
-    LCD_SetPoint(120u, 160u, UI_COLOR_RED);
-    GUI_PutChar(16u, 280u, 'Z', UI_COLOR_CYAN, UI_COLOR_BLACK);
+    UI_DrawPoint(120u, 160u, UI_COLOR_RED);
+    UI_PutChar(16u, 280u, 'Z', UI_COLOR_CYAN, UI_COLOR_BLACK);
 }
 
 void UI_RunTestSuite(void)

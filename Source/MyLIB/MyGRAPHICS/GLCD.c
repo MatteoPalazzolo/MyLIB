@@ -20,6 +20,7 @@
 ********************************************************************************************************/
 
 /* Includes ------------------------------------------------------------------*/
+#include "MyGRAPHICS.h"
 #include "GLCD.h" 
 #include "AsciiLib.h"
 
@@ -538,7 +539,7 @@ void LCD_SetPoint(uint16_t Xpos,uint16_t Ypos,uint16_t point)
 }
 
 /******************************************************************************
-* Function Name  : GUI_PutChar
+* Function Name  : LCD_PutChar
 * Description    : 将Lcd屏上任意位置显示一个字符
 * Input          : 	- Xpos: 水平坐标 
 *                  	- Ypos: 垂直坐标  
@@ -549,7 +550,7 @@ void LCD_SetPoint(uint16_t Xpos,uint16_t Ypos,uint16_t point)
 * Return         : None
 * Attention		 : None
 *******************************************************************************/
-void GUI_PutChar(uint16_t Xpos, uint16_t Ypos, char ASCI,
+void LCD_PutChar(uint16_t Xpos, uint16_t Ypos, char ASCI,
                  uint16_t charColor, uint16_t bkColor)
 {
     uint16_t i, j;

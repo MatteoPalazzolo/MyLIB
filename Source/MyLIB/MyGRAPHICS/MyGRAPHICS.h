@@ -1,7 +1,30 @@
 #pragma once
-#include "GLCD.h"
 #include <stdint.h>
 
+#define DISP_ORIENTATION  0  /* angle 0 or 90 */ 
+
+#if  ( DISP_ORIENTATION == 90 ) || ( DISP_ORIENTATION == 270 )
+
+#define  MAX_X  320
+#define  MAX_Y  240   
+
+#elif  ( DISP_ORIENTATION == 0 ) || ( DISP_ORIENTATION == 180 )
+
+#define  MAX_X  240
+#define  MAX_Y  320   
+
+#endif
+
+#define RGB565CONVERT(red, green, blue)\
+		(uint16_t)( (( red   >> 3 ) << 11 ) | \
+		(( green >> 2 ) << 5  ) | \
+		( blue  >> 3 ))
+
+#define HEX2RGB565(hex) \
+    RGB565CONVERT((uint8_t)(((hex) >> 16) & 0xFF), \
+                  (uint8_t)(((hex) >> 8)  & 0xFF), \
+                  (uint8_t)((hex)         & 0xFF))
+				  
 #define RGB_HEX(hex) HEX2RGB565(hex)
 
 /* Colori primari e comuni (RGB565 via RGB_HEX) */
@@ -17,6 +40,7 @@
 
 /* Colore sentinella per trasparenza (sprite e testo/sfondo) */
 #define UI_TRANSPARENT       RGB_HEX(0xFF00FFu)
+
 
 typedef enum {
     UI_ALIGN_LEFT = 0,
@@ -60,4 +84,21 @@ void UI_TextBox(uint16_t box_x, uint16_t box_y, uint16_t box_w, uint16_t box_h,
 void UI_DrawFilledRectBorder(uint16_t x, uint16_t y, uint16_t w, uint16_t h,
                           uint16_t thickness, uint16_t fillColor, uint16_t borderColor);
 
+
+
+/* WRAPPER */
+
+void UI_DrawPoint(uint16_t Xpos,uint16_t Ypos,uint16_t point);
+
+void UI_DrawLine(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1, uint16_t color);
+
+void UI_DrawRect(uint16_t x, uint16_t y, uint16_t w, uint16_t h, uint16_t color);
+
 void UI_DrawSprite(uint16_t x, uint16_t y, const UI_Sprite *spriteptr);
+
+void UI_PutChar(uint16_t Xpos, uint16_t Ypos, char ASCI, uint16_t charColor, uint16_t bkColor);
+
+void UI_Clear(uint16_t color);
+
+
+

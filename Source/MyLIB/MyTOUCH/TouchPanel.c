@@ -496,7 +496,7 @@ void TouchPanel_Calibrate(void)
   uint8_t i;
   Coordinate * Ptr;
 
-	LCD_Clear(UI_COLOR_BLACK);
+  UI_Clear(UI_COLOR_BLACK);
   UI_TextWrap(10,10, "Touch crosshair to calibrate", 0xffff, UI_COLOR_WHITE); 
 	
   for(i=0;i<3;i++)
