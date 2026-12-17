@@ -516,14 +516,14 @@
           <GroupName>MyLIB/MyJOYSTICK</GroupName>
           <Files>
             <File>
-              <FileName>MyJOYSTICK.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\..\Documents\MEGA\Polito\Architetture dei Sistemi di Elaborazione\lab_11\Exercise 2\Source\MyLIB\MyJOYSTICK\MyJOYSTICK.h</FilePath>
-            </File>
-            <File>
               <FileName>MyJOYSTICK.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\Documents\MEGA\Polito\Architetture dei Sistemi di Elaborazione\lab_11\Exercise 2\Source\MyLIB\MyJOYSTICK\MyJOYSTICK.c</FilePath>
+              <FilePath>.\Source\MyLIB\MyJOYSTICK\MyJOYSTICK.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyJOYSTICK.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyJOYSTICK\MyJOYSTICK.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -1139,14 +1139,14 @@
           <GroupName>MyLIB/MyJOYSTICK</GroupName>
           <Files>
             <File>
-              <FileName>MyJOYSTICK.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\..\Documents\MEGA\Polito\Architetture dei Sistemi di Elaborazione\lab_11\Exercise 2\Source\MyLIB\MyJOYSTICK\MyJOYSTICK.h</FilePath>
-            </File>
-            <File>
               <FileName>MyJOYSTICK.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\Documents\MEGA\Polito\Architetture dei Sistemi di Elaborazione\lab_11\Exercise 2\Source\MyLIB\MyJOYSTICK\MyJOYSTICK.c</FilePath>
+              <FilePath>.\Source\MyLIB\MyJOYSTICK\MyJOYSTICK.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyJOYSTICK.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyJOYSTICK\MyJOYSTICK.h</FilePath>
             </File>
           </Files>
         </Group>

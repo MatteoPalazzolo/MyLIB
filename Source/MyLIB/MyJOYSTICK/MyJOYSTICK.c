@@ -4,13 +4,25 @@
 #include <stdint.h>
 
 void MyJOYSTICK_init(void) {
-	/* joystick up functionality */
-	LPC_PINCON->PINSEL3 &= ~(0b11<<26);	//PIN mode GPIO (00b value per P1.29)
-	LPC_GPIO1->FIODIR   &= ~(0b01<<29);	//P1.29 Input (joysticks on PORT1 defined as Input) 
-	
-	/* joystick down functionality */
-	LPC_PINCON->PINSEL3 &= ~(0b11<<20);	//PIN mode GPIO (00b value per P1.26)
-	LPC_GPIO1->FIODIR   &= ~(0b01<<26);	//P1.26 Input (joysticks on PORT1 defined as Input) 
+	/* P1.25 - Select: GPIO (bits 19:18 in PINSEL3) + Input (bit 25 in FIODIR) */
+	LPC_PINCON->PINSEL3 &= ~(0b11 << 18);
+	LPC_GPIO1->FIODIR   &= ~(0b01 << 25);
+
+	/* P1.26 - Down: GPIO (bits 21:20 in PINSEL3) + Input (bit 26 in FIODIR) */
+	LPC_PINCON->PINSEL3 &= ~(0b11 << 20);
+	LPC_GPIO1->FIODIR   &= ~(0b01 << 26);
+
+	/* P1.27 - Left: GPIO (bits 23:22 in PINSEL3) + Input (bit 27 in FIODIR) */
+	LPC_PINCON->PINSEL3 &= ~(0b11 << 22);
+	LPC_GPIO1->FIODIR   &= ~(0b01 << 27);
+
+	/* P1.28 - Right: GPIO (bits 25:24 in PINSEL3) + Input (bit 28 in FIODIR) */
+	LPC_PINCON->PINSEL3 &= ~(0b11 << 24);
+	LPC_GPIO1->FIODIR   &= ~(0b01 << 28);
+
+	/* P1.29 - Up: GPIO (bits 27:26 in PINSEL3) + Input (bit 29 in FIODIR) */
+	LPC_PINCON->PINSEL3 &= ~(0b11 << 26);
+	LPC_GPIO1->FIODIR   &= ~(0b01 << 29);
 }
 
 /* DOCS (Active on LOW)
@@ -20,22 +32,6 @@ P1.27 Left
 P1.28 Right 
 P1.29 Up
 */
-
-typedef struct {
-	bool is_select;
-	bool is_down;
-	bool is_left;
-	bool is_right;
-	bool is_up;
-} MyJOYSTICK_raw_state;
-
-typedef struct {
-	bool is_select;
-	struct {
-		int8_t x;
-		int8_t y;
-	} dir;
-} MyJOYSTICK_state;
 
 MyJOYSTICK_raw_state MyJOYSTICK_get_raw_state(void) {
 	return (MyJOYSTICK_raw_state){
