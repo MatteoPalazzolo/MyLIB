@@ -436,9 +436,19 @@
               <FilePath>.\Source\MyLIB\MyTIMER\MyTIMER.h</FilePath>
             </File>
             <File>
-              <FileName>mytimer_lib.c</FileName>
+              <FileName>MyTIMER.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Source\MyLIB\MyTIMER\mytimer_lib.c</FilePath>
+              <FilePath>.\Source\MyLIB\MyTIMER\MyTIMER.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyTIMER_test_suite.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MyTIMER\MyTIMER_test_suite.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyTIMER_test_suite.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyTIMER\MyTIMER_test_suite.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -581,9 +591,9 @@
               <FilePath>.\Source\MyLIB\MyGRAPHICS\MyGRAPHICS.h</FilePath>
             </File>
             <File>
-              <FileName>MyGRAPHICS_TESTS.c</FileName>
+              <FileName>MyGRAPHICS_test_suite.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Source\MyLIB\MyGRAPHICS\MyGRAPHICS_TESTS.c</FilePath>
+              <FilePath>.\Source\MyLIB\MyGRAPHICS\MyGRAPHICS_test_suite.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -1049,9 +1059,19 @@
               <FilePath>.\Source\MyLIB\MyTIMER\MyTIMER.h</FilePath>
             </File>
             <File>
-              <FileName>mytimer_lib.c</FileName>
+              <FileName>MyTIMER.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Source\MyLIB\MyTIMER\mytimer_lib.c</FilePath>
+              <FilePath>.\Source\MyLIB\MyTIMER\MyTIMER.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyTIMER_test_suite.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MyTIMER\MyTIMER_test_suite.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyTIMER_test_suite.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyTIMER\MyTIMER_test_suite.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -1194,9 +1214,9 @@
               <FilePath>.\Source\MyLIB\MyGRAPHICS\MyGRAPHICS.h</FilePath>
             </File>
             <File>
-              <FileName>MyGRAPHICS_TESTS.c</FileName>
+              <FileName>MyGRAPHICS_test_suite.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Source\MyLIB\MyGRAPHICS\MyGRAPHICS_TESTS.c</FilePath>
+              <FilePath>.\Source\MyLIB\MyGRAPHICS\MyGRAPHICS_test_suite.c</FilePath>
             </File>
           </Files>
         </Group>
