@@ -72,7 +72,10 @@ int main (void) {
 	// SCB->SCR |= 0x2;										/* set SLEEPONEXIT */
 	
 	while (1) {
-		__ASM("wfi");
+		// HandleEvents
+		// HandleInputs
+		// HandleMovementsAndCollisions
+		// HandleRendering
 	}
 
 }

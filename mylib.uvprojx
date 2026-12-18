@@ -516,14 +516,14 @@
           <GroupName>MyLIB/MyJOYSTICK</GroupName>
           <Files>
             <File>
-              <FileName>MyJOYSTICK.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\MyLIB\MyJOYSTICK\MyJOYSTICK.c</FilePath>
-            </File>
-            <File>
               <FileName>MyJOYSTICK.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\Source\MyLIB\MyJOYSTICK\MyJOYSTICK.h</FilePath>
+              <FilePath>..\..\Documents\MEGA\Polito\Architetture dei Sistemi di Elaborazione\lab_11\Exercise 2\Source\MyLIB\MyJOYSTICK\MyJOYSTICK.h</FilePath>
+            </File>
+            <File>
+              <FileName>MyJOYSTICK.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\Documents\MEGA\Polito\Architetture dei Sistemi di Elaborazione\lab_11\Exercise 2\Source\MyLIB\MyJOYSTICK\MyJOYSTICK.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -624,6 +624,21 @@
               <FileName>MyADC.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Source\MyLIB\MyADC\MyADC.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>MyLIB/MyEVENTS</GroupName>
+          <Files>
+            <File>
+              <FileName>MyEVENTS.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyEVENTS\MyEVENTS.h</FilePath>
+            </File>
+            <File>
+              <FileName>MyEVENTS.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MyEVENTS\MyEVENTS.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -1139,14 +1154,14 @@
           <GroupName>MyLIB/MyJOYSTICK</GroupName>
           <Files>
             <File>
-              <FileName>MyJOYSTICK.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\MyLIB\MyJOYSTICK\MyJOYSTICK.c</FilePath>
-            </File>
-            <File>
               <FileName>MyJOYSTICK.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\Source\MyLIB\MyJOYSTICK\MyJOYSTICK.h</FilePath>
+              <FilePath>..\..\Documents\MEGA\Polito\Architetture dei Sistemi di Elaborazione\lab_11\Exercise 2\Source\MyLIB\MyJOYSTICK\MyJOYSTICK.h</FilePath>
+            </File>
+            <File>
+              <FileName>MyJOYSTICK.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\Documents\MEGA\Polito\Architetture dei Sistemi di Elaborazione\lab_11\Exercise 2\Source\MyLIB\MyJOYSTICK\MyJOYSTICK.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -1247,6 +1262,21 @@
               <FileName>MyADC.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Source\MyLIB\MyADC\MyADC.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>MyLIB/MyEVENTS</GroupName>
+          <Files>
+            <File>
+              <FileName>MyEVENTS.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyEVENTS\MyEVENTS.h</FilePath>
+            </File>
+            <File>
+              <FileName>MyEVENTS.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MyEVENTS\MyEVENTS.c</FilePath>
             </File>
           </Files>
         </Group>
