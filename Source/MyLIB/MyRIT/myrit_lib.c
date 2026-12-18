@@ -7,9 +7,9 @@
 #define TICKS_PER_MS   		25000UL // 25MHz is base freq
 
 typedef struct {
-    MyRIT_callback_t callback;
+    void_callback_t callback;
     uint32_t period_ticks; // Set on bind ; Ogni quanti tick scattare (es. 1 = ogni tick, 5 = ogni 5 tick)
-		uint32_t offset_ticks; // Set on bind 
+	uint32_t offset_ticks; // Set on bind 
     uint32_t counter;      // Set each tick ; Contatore interno corrente
 } RIT_task_t;
 
@@ -100,7 +100,7 @@ void MyRIT_reset(void) {
     }
 }
 
-MyLIB_err_t MyRIT_bind(MyRIT_callback_t callback, uint32_t period_ticks, uint32_t offset_ticks) {
+MyLIB_err_t MyRIT_bind(void_callback_t callback, uint32_t period_ticks, uint32_t offset_ticks) {
     if (callback == NULL)   return MYLIB_ERR_NULL_PTR;    // ERROR: callback can't be null
     if (period_ticks == 0)  return MYLIB_ERR_INVALID_ARG; // ERROR: period can't be 0
 		if (offset_ticks >= period_ticks) return MYLIB_ERR_INVALID_ARG; // ERROR: offset can't be greater than period
@@ -129,7 +129,7 @@ MyLIB_err_t MyRIT_bind(MyRIT_callback_t callback, uint32_t period_ticks, uint32_
     return MYLIB_ERR_FULL; // ERROR: slots full
 }
 
-MyLIB_err_t MyRIT_unbind(MyRIT_callback_t callback) {
+MyLIB_err_t MyRIT_unbind(void_callback_t callback) {
     if (callback == NULL) return MYLIB_ERR_NULL_PTR;
 
     for (uint8_t i = 0U; i < MAX_RIT_CALLBACKS; i++) {

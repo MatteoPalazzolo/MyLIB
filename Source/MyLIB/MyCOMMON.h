@@ -3,6 +3,8 @@
 #include <stddef.h>
 #include "LPC17xx.h"
 
+typedef void (*void_callback_t)(void);
+
 typedef enum {
     MYLIB_OK              =  0,
     MYLIB_ERR_NULL_PTR    = -1, // Puntatore NULL passato come argomento

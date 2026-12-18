@@ -1,8 +1,7 @@
 #include <stdio.h>
 #include "LPC17xx.h"                    /* external LPC17xx definitions */
 #include "MyLIB.h"
-#include "MyGRAPHICS.h"
-#include "MyTOUCH.h"
+#include "MyENGINE.h"
 
 #ifdef SIMULATOR
 extern uint8_t ScaleFlag; // <- ScaleFlag needs to visible in order for the emulator to find the symbol (can be placed also inside system_LPC17xx.h but since it is RO, it needs more work)
@@ -35,6 +34,10 @@ int main (void) {
   	
 	SystemInit();  												// System Initialization (i.e., PLL)
   
+	MyMUSIC_init();
+	MyMUSIC_play_note(NOTE_DO4, 500);
+	
+	
 	// LCD_Initialization();
 	
 	// TP_Init();
@@ -72,10 +75,11 @@ int main (void) {
 	// SCB->SCR |= 0x2;										/* set SLEEPONEXIT */
 	
 	while (1) {
-		// HandleEvents
+		// HandleEvents // OPTIONAL
 		// HandleInputs
 		// HandleMovementsAndCollisions
 		// HandleRendering
+		__ASM("wfi");
 	}
 
 }
