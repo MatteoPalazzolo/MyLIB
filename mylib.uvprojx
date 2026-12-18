@@ -341,7 +341,7 @@
               <MiscControls></MiscControls>
               <Define></Define>
               <Undefine></Undefine>
-              <IncludePath>.\Source;.\Source\CMSIS_core;.\Source\MyLIB;.\Source\MyLIB\MyBUTTON;.\Source\MyLIB\MyTIMER;.\Source\MyLIB\MyRIT;.\Source\MyLIB\MyLED;.\Source\MyLIB\MyGRAPHICS;.\Source\MyLIB\MyTOUCH;.\Source\MyLIB\MyJOYSTICK</IncludePath>
+              <IncludePath>.\Source;.\Source\CMSIS_core;.\Source\MyENGINE;.\Source\MyENGINE\MyAUDIO;.\Source\MyENGINE\MyCOLLISIONS;.\Source\MyENGINE\MyRENDERING;.\Source\MyENGINE\MyUTILS;.\Source\MyLIB;.\Source\MyLIB\MyADC;.\Source\MyLIB\MyBUTTON;.\Source\MyLIB\MyEVENTS;.\Source\MyLIB\MyGRAPHICS;.\Source\MyLIB\MyJOYSTICK;.\Source\MyLIB\MyLED;.\Source\MyLIB\MyRIT;.\Source\MyLIB\MySYSTICK;.\Source\MyLIB\MyTIMER;.\Source\MyLIB\MyTOUCH;.\Source\System;.\Source\User</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -383,21 +383,6 @@
       </TargetOption>
       <Groups>
         <Group>
-          <GroupName>MyLIB/MyBUTTON</GroupName>
-          <Files>
-            <File>
-              <FileName>MyBUTTON.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\MyLIB\MyBUTTON\MyBUTTON.h</FilePath>
-            </File>
-            <File>
-              <FileName>lib_mybutton.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\MyLIB\MyBUTTON\lib_mybutton.c</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
           <GroupName>CMSIS_core</GroupName>
           <Files>
             <File>
@@ -428,42 +413,72 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>MyLIB/MyTIMER</GroupName>
+          <GroupName>MyENGINE</GroupName>
           <Files>
             <File>
-              <FileName>MyTIMER.h</FileName>
+              <FileName>MyENGINE.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\Source\MyLIB\MyTIMER\MyTIMER.h</FilePath>
-            </File>
-            <File>
-              <FileName>MyTIMER.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\MyLIB\MyTIMER\MyTIMER.c</FilePath>
-            </File>
-            <File>
-              <FileName>MyTIMER_test_suite.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\MyLIB\MyTIMER\MyTIMER_test_suite.c</FilePath>
-            </File>
-            <File>
-              <FileName>MyTIMER_test_suite.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\MyLIB\MyTIMER\MyTIMER_test_suite.h</FilePath>
+              <FilePath>.\Source\MyENGINE\MyENGINE.h</FilePath>
             </File>
           </Files>
         </Group>
         <Group>
-          <GroupName>MyLIB/MyRIT</GroupName>
+          <GroupName>MyENGINE/MyAUDIO</GroupName>
           <Files>
             <File>
-              <FileName>MyRIT.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\MyLIB\MyRIT\MyRIT.h</FilePath>
+              <FileName>MyAUDIO.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyENGINE\MyAUDIO\MyAUDIO.c</FilePath>
             </File>
             <File>
-              <FileName>myrit_lib.c</FileName>
+              <FileName>MyAUDIO.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyAUDIO\MyAUDIO.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>MyENGINE/MyCOLLISIONS</GroupName>
+          <Files>
+            <File>
+              <FileName>MyCOLLISIONS.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Source\MyLIB\MyRIT\myrit_lib.c</FilePath>
+              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyCOLLISIONS.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyCOLLISIONS.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyCOLLISIONS.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>MyENGINE/MyRENDERING</GroupName>
+          <Files>
+            <File>
+              <FileName>MyRENDERING.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyENGINE\MyRENDERING\MyRENDERING.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyRENDERING.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyRENDERING\MyRENDERING.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>MyENGINE/MyUTILS</GroupName>
+          <Files>
+            <File>
+              <FileName>MyUTILS.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyENGINE\MyUTILS\MyUTILS.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyUTILS.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyUTILS\MyUTILS.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -483,77 +498,47 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>MyLIB/MyTOUCH</GroupName>
+          <GroupName>MyLIB/MyADC</GroupName>
           <Files>
             <File>
-              <FileName>MyTOUCH.h</FileName>
+              <FileName>MyADC.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MyADC\MyADC.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyADC.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\Source\MyLIB\MyTOUCH\MyTOUCH.h</FilePath>
-            </File>
-            <File>
-              <FileName>TouchPanel.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\MyLIB\MyTOUCH\TouchPanel.c</FilePath>
+              <FilePath>.\Source\MyLIB\MyADC\MyADC.h</FilePath>
             </File>
           </Files>
         </Group>
         <Group>
-          <GroupName>MyLIB/MyLED</GroupName>
+          <GroupName>MyLIB/MyBUTTON</GroupName>
           <Files>
             <File>
-              <FileName>MyLED.h</FileName>
+              <FileName>lib_mybutton.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MyBUTTON\lib_mybutton.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyBUTTON.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\Source\MyLIB\MyLED\MyLED.h</FilePath>
-            </File>
-            <File>
-              <FileName>myled_lib.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\MyLIB\MyLED\myled_lib.c</FilePath>
+              <FilePath>.\Source\MyLIB\MyBUTTON\MyBUTTON.h</FilePath>
             </File>
           </Files>
         </Group>
         <Group>
-          <GroupName>MyLIB/MyJOYSTICK</GroupName>
+          <GroupName>MyLIB/MyEVENTS</GroupName>
           <Files>
             <File>
-              <FileName>MyJOYSTICK.h</FileName>
+              <FileName>MyEVENTS.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MyEVENTS\MyEVENTS.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyEVENTS.h</FileName>
               <FileType>5</FileType>
-              <FilePath>..\..\Documents\MEGA\Polito\Architetture dei Sistemi di Elaborazione\lab_11\Exercise 2\Source\MyLIB\MyJOYSTICK\MyJOYSTICK.h</FilePath>
-            </File>
-            <File>
-              <FileName>MyJOYSTICK.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\Documents\MEGA\Polito\Architetture dei Sistemi di Elaborazione\lab_11\Exercise 2\Source\MyLIB\MyJOYSTICK\MyJOYSTICK.c</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>User</GroupName>
-          <Files>
-            <File>
-              <FileName>main.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\User\main.c</FilePath>
-            </File>
-            <File>
-              <FileName>func.s</FileName>
-              <FileType>2</FileType>
-              <FilePath>.\Source\User\func.s</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>System</GroupName>
-          <Files>
-            <File>
-              <FileName>startup_LPC17xx.s</FileName>
-              <FileType>2</FileType>
-              <FilePath>.\Source\System\startup_LPC17xx.s</FilePath>
-            </File>
-            <File>
-              <FileName>system_LPC17xx.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\System\system_LPC17xx.c</FilePath>
+              <FilePath>.\Source\MyLIB\MyEVENTS\MyEVENTS.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -581,6 +566,11 @@
               <FilePath>.\Source\MyLIB\MyGRAPHICS\GLCD.h</FilePath>
             </File>
             <File>
+              <FileName>MyGRAPHICS_test_suite.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MyGRAPHICS\MyGRAPHICS_test_suite.c</FilePath>
+            </File>
+            <File>
               <FileName>MyGRAPHICS.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Source\MyLIB\MyGRAPHICS\MyGRAPHICS.c</FilePath>
@@ -590,10 +580,50 @@
               <FileType>5</FileType>
               <FilePath>.\Source\MyLIB\MyGRAPHICS\MyGRAPHICS.h</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>MyLIB/MyJOYSTICK</GroupName>
+          <Files>
             <File>
-              <FileName>MyGRAPHICS_test_suite.c</FileName>
+              <FileName>MyJOYSTICK.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Source\MyLIB\MyGRAPHICS\MyGRAPHICS_test_suite.c</FilePath>
+              <FilePath>.\Source\MyLIB\MyJOYSTICK\MyJOYSTICK.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyJOYSTICK.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyJOYSTICK\MyJOYSTICK.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>MyLIB/MyLED</GroupName>
+          <Files>
+            <File>
+              <FileName>myled_lib.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MyLED\myled_lib.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyLED.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyLED\MyLED.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>MyLIB/MyRIT</GroupName>
+          <Files>
+            <File>
+              <FileName>myrit_lib.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MyRIT\myrit_lib.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyRIT.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyRIT\MyRIT.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -601,44 +631,84 @@
           <GroupName>MyLIB/MySYSTICK</GroupName>
           <Files>
             <File>
-              <FileName>MySYSTICK.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\MyLIB\MySYSTICK\MySYSTICK.h</FilePath>
-            </File>
-            <File>
               <FileName>MySYSTICK.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Source\MyLIB\MySYSTICK\MySYSTICK.c</FilePath>
             </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>MyLIB/MyADC</GroupName>
-          <Files>
             <File>
-              <FileName>MyADC.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\MyLIB\MyADC\MyADC.c</FilePath>
-            </File>
-            <File>
-              <FileName>MyADC.h</FileName>
+              <FileName>MySYSTICK.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\Source\MyLIB\MyADC\MyADC.h</FilePath>
+              <FilePath>.\Source\MyLIB\MySYSTICK\MySYSTICK.h</FilePath>
             </File>
           </Files>
         </Group>
         <Group>
-          <GroupName>MyLIB/MyEVENTS</GroupName>
+          <GroupName>MyLIB/MyTIMER</GroupName>
           <Files>
             <File>
-              <FileName>MyEVENTS.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\MyLIB\MyEVENTS\MyEVENTS.h</FilePath>
+              <FileName>MyTIMER_test_suite.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MyTIMER\MyTIMER_test_suite.c</FilePath>
             </File>
             <File>
-              <FileName>MyEVENTS.c</FileName>
+              <FileName>MyTIMER_test_suite.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyTIMER\MyTIMER_test_suite.h</FilePath>
+            </File>
+            <File>
+              <FileName>MyTIMER.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Source\MyLIB\MyEVENTS\MyEVENTS.c</FilePath>
+              <FilePath>.\Source\MyLIB\MyTIMER\MyTIMER.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyTIMER.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyTIMER\MyTIMER.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>MyLIB/MyTOUCH</GroupName>
+          <Files>
+            <File>
+              <FileName>MyTOUCH.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyTOUCH\MyTOUCH.h</FilePath>
+            </File>
+            <File>
+              <FileName>TouchPanel.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MyTOUCH\TouchPanel.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>System</GroupName>
+          <Files>
+            <File>
+              <FileName>startup_LPC17xx.s</FileName>
+              <FileType>2</FileType>
+              <FilePath>.\Source\System\startup_LPC17xx.s</FilePath>
+            </File>
+            <File>
+              <FileName>system_LPC17xx.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\System\system_LPC17xx.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>User</GroupName>
+          <Files>
+            <File>
+              <FileName>func.s</FileName>
+              <FileType>2</FileType>
+              <FilePath>.\Source\User\func.s</FilePath>
+            </File>
+            <File>
+              <FileName>main.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\User\main.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -979,7 +1049,7 @@
               <MiscControls></MiscControls>
               <Define>SIMULATOR</Define>
               <Undefine></Undefine>
-              <IncludePath>.\Source;.\Source\CMSIS_core;.\Source\MyLIB;.\Source\MyLIB\MyBUTTON;.\Source\MyLIB\MyTIMER;.\Source\MyLIB\MyRIT;.\Source\MyLIB\MyLED;.\Source\MyLIB\MyGRAPHICS;.\Source\MyLIB\MyTOUCH;.\Source\MyLIB\MyJOYSTICK;.\Source\MyLIB\MyADC</IncludePath>
+              <IncludePath>.\Source;.\Source\CMSIS_core;.\Source\MyENGINE;.\Source\MyENGINE\MyAUDIO;.\Source\MyENGINE\MyCOLLISIONS;.\Source\MyENGINE\MyRENDERING;.\Source\MyENGINE\MyUTILS;.\Source\MyLIB;.\Source\MyLIB\MyADC;.\Source\MyLIB\MyBUTTON;.\Source\MyLIB\MyEVENTS;.\Source\MyLIB\MyGRAPHICS;.\Source\MyLIB\MyJOYSTICK;.\Source\MyLIB\MyLED;.\Source\MyLIB\MyRIT;.\Source\MyLIB\MySYSTICK;.\Source\MyLIB\MyTIMER;.\Source\MyLIB\MyTOUCH;.\Source\System;.\Source\User</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -1021,21 +1091,6 @@
       </TargetOption>
       <Groups>
         <Group>
-          <GroupName>MyLIB/MyBUTTON</GroupName>
-          <Files>
-            <File>
-              <FileName>MyBUTTON.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\MyLIB\MyBUTTON\MyBUTTON.h</FilePath>
-            </File>
-            <File>
-              <FileName>lib_mybutton.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\MyLIB\MyBUTTON\lib_mybutton.c</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
           <GroupName>CMSIS_core</GroupName>
           <Files>
             <File>
@@ -1066,42 +1121,72 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>MyLIB/MyTIMER</GroupName>
+          <GroupName>MyENGINE</GroupName>
           <Files>
             <File>
-              <FileName>MyTIMER.h</FileName>
+              <FileName>MyENGINE.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\Source\MyLIB\MyTIMER\MyTIMER.h</FilePath>
-            </File>
-            <File>
-              <FileName>MyTIMER.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\MyLIB\MyTIMER\MyTIMER.c</FilePath>
-            </File>
-            <File>
-              <FileName>MyTIMER_test_suite.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\MyLIB\MyTIMER\MyTIMER_test_suite.c</FilePath>
-            </File>
-            <File>
-              <FileName>MyTIMER_test_suite.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\MyLIB\MyTIMER\MyTIMER_test_suite.h</FilePath>
+              <FilePath>.\Source\MyENGINE\MyENGINE.h</FilePath>
             </File>
           </Files>
         </Group>
         <Group>
-          <GroupName>MyLIB/MyRIT</GroupName>
+          <GroupName>MyENGINE/MyAUDIO</GroupName>
           <Files>
             <File>
-              <FileName>MyRIT.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\MyLIB\MyRIT\MyRIT.h</FilePath>
+              <FileName>MyAUDIO.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyENGINE\MyAUDIO\MyAUDIO.c</FilePath>
             </File>
             <File>
-              <FileName>myrit_lib.c</FileName>
+              <FileName>MyAUDIO.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyAUDIO\MyAUDIO.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>MyENGINE/MyCOLLISIONS</GroupName>
+          <Files>
+            <File>
+              <FileName>MyCOLLISIONS.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Source\MyLIB\MyRIT\myrit_lib.c</FilePath>
+              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyCOLLISIONS.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyCOLLISIONS.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyCOLLISIONS.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>MyENGINE/MyRENDERING</GroupName>
+          <Files>
+            <File>
+              <FileName>MyRENDERING.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyENGINE\MyRENDERING\MyRENDERING.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyRENDERING.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyRENDERING\MyRENDERING.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>MyENGINE/MyUTILS</GroupName>
+          <Files>
+            <File>
+              <FileName>MyUTILS.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyENGINE\MyUTILS\MyUTILS.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyUTILS.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyUTILS\MyUTILS.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -1121,77 +1206,47 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>MyLIB/MyTOUCH</GroupName>
+          <GroupName>MyLIB/MyADC</GroupName>
           <Files>
             <File>
-              <FileName>MyTOUCH.h</FileName>
+              <FileName>MyADC.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MyADC\MyADC.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyADC.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\Source\MyLIB\MyTOUCH\MyTOUCH.h</FilePath>
-            </File>
-            <File>
-              <FileName>TouchPanel.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\MyLIB\MyTOUCH\TouchPanel.c</FilePath>
+              <FilePath>.\Source\MyLIB\MyADC\MyADC.h</FilePath>
             </File>
           </Files>
         </Group>
         <Group>
-          <GroupName>MyLIB/MyLED</GroupName>
+          <GroupName>MyLIB/MyBUTTON</GroupName>
           <Files>
             <File>
-              <FileName>MyLED.h</FileName>
+              <FileName>lib_mybutton.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MyBUTTON\lib_mybutton.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyBUTTON.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\Source\MyLIB\MyLED\MyLED.h</FilePath>
-            </File>
-            <File>
-              <FileName>myled_lib.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\MyLIB\MyLED\myled_lib.c</FilePath>
+              <FilePath>.\Source\MyLIB\MyBUTTON\MyBUTTON.h</FilePath>
             </File>
           </Files>
         </Group>
         <Group>
-          <GroupName>MyLIB/MyJOYSTICK</GroupName>
+          <GroupName>MyLIB/MyEVENTS</GroupName>
           <Files>
             <File>
-              <FileName>MyJOYSTICK.h</FileName>
+              <FileName>MyEVENTS.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MyEVENTS\MyEVENTS.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyEVENTS.h</FileName>
               <FileType>5</FileType>
-              <FilePath>..\..\Documents\MEGA\Polito\Architetture dei Sistemi di Elaborazione\lab_11\Exercise 2\Source\MyLIB\MyJOYSTICK\MyJOYSTICK.h</FilePath>
-            </File>
-            <File>
-              <FileName>MyJOYSTICK.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\Documents\MEGA\Polito\Architetture dei Sistemi di Elaborazione\lab_11\Exercise 2\Source\MyLIB\MyJOYSTICK\MyJOYSTICK.c</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>User</GroupName>
-          <Files>
-            <File>
-              <FileName>main.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\User\main.c</FilePath>
-            </File>
-            <File>
-              <FileName>func.s</FileName>
-              <FileType>2</FileType>
-              <FilePath>.\Source\User\func.s</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>System</GroupName>
-          <Files>
-            <File>
-              <FileName>startup_LPC17xx.s</FileName>
-              <FileType>2</FileType>
-              <FilePath>.\Source\System\startup_LPC17xx.s</FilePath>
-            </File>
-            <File>
-              <FileName>system_LPC17xx.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\System\system_LPC17xx.c</FilePath>
+              <FilePath>.\Source\MyLIB\MyEVENTS\MyEVENTS.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -1219,6 +1274,11 @@
               <FilePath>.\Source\MyLIB\MyGRAPHICS\GLCD.h</FilePath>
             </File>
             <File>
+              <FileName>MyGRAPHICS_test_suite.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MyGRAPHICS\MyGRAPHICS_test_suite.c</FilePath>
+            </File>
+            <File>
               <FileName>MyGRAPHICS.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Source\MyLIB\MyGRAPHICS\MyGRAPHICS.c</FilePath>
@@ -1228,10 +1288,50 @@
               <FileType>5</FileType>
               <FilePath>.\Source\MyLIB\MyGRAPHICS\MyGRAPHICS.h</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>MyLIB/MyJOYSTICK</GroupName>
+          <Files>
             <File>
-              <FileName>MyGRAPHICS_test_suite.c</FileName>
+              <FileName>MyJOYSTICK.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Source\MyLIB\MyGRAPHICS\MyGRAPHICS_test_suite.c</FilePath>
+              <FilePath>.\Source\MyLIB\MyJOYSTICK\MyJOYSTICK.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyJOYSTICK.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyJOYSTICK\MyJOYSTICK.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>MyLIB/MyLED</GroupName>
+          <Files>
+            <File>
+              <FileName>myled_lib.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MyLED\myled_lib.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyLED.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyLED\MyLED.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>MyLIB/MyRIT</GroupName>
+          <Files>
+            <File>
+              <FileName>myrit_lib.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MyRIT\myrit_lib.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyRIT.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyRIT\MyRIT.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -1239,44 +1339,84 @@
           <GroupName>MyLIB/MySYSTICK</GroupName>
           <Files>
             <File>
-              <FileName>MySYSTICK.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\MyLIB\MySYSTICK\MySYSTICK.h</FilePath>
-            </File>
-            <File>
               <FileName>MySYSTICK.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Source\MyLIB\MySYSTICK\MySYSTICK.c</FilePath>
             </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>MyLIB/MyADC</GroupName>
-          <Files>
             <File>
-              <FileName>MyADC.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\MyLIB\MyADC\MyADC.c</FilePath>
-            </File>
-            <File>
-              <FileName>MyADC.h</FileName>
+              <FileName>MySYSTICK.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\Source\MyLIB\MyADC\MyADC.h</FilePath>
+              <FilePath>.\Source\MyLIB\MySYSTICK\MySYSTICK.h</FilePath>
             </File>
           </Files>
         </Group>
         <Group>
-          <GroupName>MyLIB/MyEVENTS</GroupName>
+          <GroupName>MyLIB/MyTIMER</GroupName>
           <Files>
             <File>
-              <FileName>MyEVENTS.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\MyLIB\MyEVENTS\MyEVENTS.h</FilePath>
+              <FileName>MyTIMER_test_suite.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MyTIMER\MyTIMER_test_suite.c</FilePath>
             </File>
             <File>
-              <FileName>MyEVENTS.c</FileName>
+              <FileName>MyTIMER_test_suite.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyTIMER\MyTIMER_test_suite.h</FilePath>
+            </File>
+            <File>
+              <FileName>MyTIMER.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Source\MyLIB\MyEVENTS\MyEVENTS.c</FilePath>
+              <FilePath>.\Source\MyLIB\MyTIMER\MyTIMER.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyTIMER.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyTIMER\MyTIMER.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>MyLIB/MyTOUCH</GroupName>
+          <Files>
+            <File>
+              <FileName>MyTOUCH.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyTOUCH\MyTOUCH.h</FilePath>
+            </File>
+            <File>
+              <FileName>TouchPanel.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MyTOUCH\TouchPanel.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>System</GroupName>
+          <Files>
+            <File>
+              <FileName>startup_LPC17xx.s</FileName>
+              <FileType>2</FileType>
+              <FilePath>.\Source\System\startup_LPC17xx.s</FilePath>
+            </File>
+            <File>
+              <FileName>system_LPC17xx.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\System\system_LPC17xx.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>User</GroupName>
+          <Files>
+            <File>
+              <FileName>func.s</FileName>
+              <FileType>2</FileType>
+              <FilePath>.\Source\User\func.s</FilePath>
+            </File>
+            <File>
+              <FileName>main.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\User\main.c</FilePath>
             </File>
           </Files>
         </Group>
