@@ -3,6 +3,7 @@
 #include "MyLIB.h"
 #include "MyGRAPHICS.h"
 #include "MyTOUCH.h"
+#include "MyRENDERING_test_suite.h"
 
 #ifdef SIMULATOR
 extern uint8_t ScaleFlag; // <- ScaleFlag needs to visible in order for the emulator to find the symbol (can be placed also inside system_LPC17xx.h but since it is RO, it needs more work)
@@ -35,7 +36,7 @@ int main (void) {
   	
 	SystemInit();  												// System Initialization (i.e., PLL)
   
-	// LCD_Initialization();
+	LCD_Initialization();
 	
 	// TP_Init();
 	// TouchPanel_Calibrate();
@@ -70,6 +71,8 @@ int main (void) {
 	// LPC_SC->PCON |= 0x1;									/* power-down	mode										*/
 	// LPC_SC->PCON &= ~(0x2);								
 	// SCB->SCR |= 0x2;										/* set SLEEPONEXIT */
+	
+	MyRENDERING_run_test_suite();
 	
 	while (1) {
 		// HandleEvents
