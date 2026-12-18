@@ -1,30 +1,37 @@
 #include "LPC17xx.h"
+#include "MySYSTICK.h"
 
-#define SystemCoreClock 100000000U
+static volatile MySYSTICK_time_t current_time = 0;
+static MySYSTICK_timescale_t current_timescale = 0;
 
-static volatile uint32_t ms_ticks = 0;
-
-void SysTick_Handler(void)
-{
-    ms_ticks++;
+void SysTick_Handler(void) {
+	current_time++;
 }
 
-void SysTick_Init_1ms(void)
-{
-    /* Imposta un interrupt ogni 1 ms in base al clock di sistema corrente */
-    SysTick_Config(SystemCoreClock / 1000U);
+MyLIB_err_t MySYSTICK_init(MySYSTICK_timescale_t timescale) {
+	SysTick_Config(timescale);
+	current_timescale = timescale;
+	current_time = 0;
+	return MYLIB_OK;
 }
 
-uint32_t Millis(void)
-{
-    return ms_ticks;
+MySYSTICK_timescale_t MySYSTICK_get_timescale() {
+	return current_timescale;
 }
 
-void DelayMS(uint32_t delay_ms)
-{
-    uint32_t start = ms_ticks;
-    while ((ms_ticks - start) < delay_ms)
-    {
-        /* Attesa basata sul tick hardware di SysTick */
-    }
+MySYSTICK_time_t MySYSTICK_get_time(MySYSTICK_timescale_t timescale) {
+	if (timescale == 0) {
+		return 0;
+	}
+
+	uint32_t ticks;
+	uint32_t scale;
+
+	__disable_irq();
+	ticks = current_time;
+	scale = current_timescale;
+	__enable_irq();
+
+	uint64_t elapsed_cycles = (uint64_t)ticks * (uint64_t)scale;
+	return (MySYSTICK_time_t)(elapsed_cycles / (uint64_t)timescale);
 }
