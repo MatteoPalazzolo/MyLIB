@@ -1,12 +1,15 @@
 #include "LPC17xx.h"
 #include "MySYSTICK.h"
+#include <stddef.h>
 
 static volatile MySYSTICK_time_t current_time = 0;
 static MySYSTICK_timescale_t current_timescale = 0;
 static bool initialized = false;
+static MySYSTICK_handler_t systick_handler = NULL;
 
 void SysTick_Handler(void) {
 	current_time++;
+	if (systick_handler != NULL) systick_handler();
 }
 
 MyLIB_err_t MySYSTICK_init(MySYSTICK_timescale_t timescale) {
@@ -36,6 +39,12 @@ MySYSTICK_time_t MySYSTICK_get_time(MySYSTICK_timescale_t timescale) {
 
 	uint64_t elapsed_cycles = (uint64_t)ticks * (uint64_t)scale;
 	return (MySYSTICK_time_t)(elapsed_cycles / (uint64_t)timescale);
+}
+
+MyLIB_err_t MySYSTICK_set_handler(MySYSTICK_handler_t handler) {
+	if (handler == NULL) return MYLIB_ERR_INVALID_ARG;
+	systick_handler = handler;
+	return MYLIB_OK;
 }
 
 void MySYSTICK_wait(uint32_t time, MySYSTICK_timescale_t timescale) {
