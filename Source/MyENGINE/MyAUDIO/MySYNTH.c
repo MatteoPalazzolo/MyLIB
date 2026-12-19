@@ -1,12 +1,12 @@
-#include "MyMUSIC.h"
+#include "MySYNTH.h"
 #include "MyRIT.h"
 #include "MyDAC.h"
 
 // NOTE SYNTHESIS
 
-#define RIT_TICKS_PER_S 100000000
+#define RIT_TICKS_PER_S 100000000 // 1s
 #define SIN_WAVE_SAMPLES_NUM 45
-#define PRECOMP_TICKS (RIT_TICKS_PER_S / SIN_WAVE_SAMPLES_NUM)
+#define PRECOMP_TICKS (RIT_TICKS_PER_S / SIN_WAVE_SAMPLES_NUM) // 1s / 45
 
 
 const uint16_t SinTable[SIN_WAVE_SAMPLES_NUM] = {
@@ -25,20 +25,19 @@ void forge_sin_wave(void) {
 		ticks=0;
 }
 
-
 static bool initialized = false;
-void MyMUSIC_init(void) {
+void MySYNTH_init(void) {
 	if (initialized) return;
 	MyDAC_init();
 	MyRIT_init(MYRIT_CLK_DIV1);
 	initialized = true;
 }
 
-void MyMUSIC_play_note(uint16_t freq, uint32_t time_ms) {
+void MySYNTH_play_note(uint16_t freq, uint32_t time_ms) {
 	MyRIT_stop();
-	uint32_t comptime = freq ? PRECOMP_TICKS/freq : 0;
-	if (comptime > 0) {
-		MyRIT_set_match_safe(comptime, 0);
+	uint32_t step_period = freq ? PRECOMP_TICKS/freq : 0;
+	if (step_period > 0) {
+		MyRIT_set_match_safe(step_period, 0);
 		MyRIT_set_callback(forge_sin_wave);
 		MyRIT_reset();
 		MyRIT_start();

@@ -1,3 +1,3 @@
 #pragma once
-#include "MyMUSIC.h"
+#include "MySYNTH.h"
 #include "MySONG.h"

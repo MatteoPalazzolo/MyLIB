@@ -1,5 +1,5 @@
 #include "MySONG.h"
-#include "MyMUSIC.h"
+#include "MySYNTH.h"
 #include "MyTIMER.h"
 
 // MIDI NOTES
@@ -20,7 +20,7 @@ static const uint16_t midi_to_hz[128] = {
     8372,  8870,  9397,  9956, 10548, 11175, 11840, 12544                             // 120-127 (C9  - G9)
 };
 
-uint16_t MyMUSIC_midi_to_freq(uint16_t midi_note) {
+uint16_t MySYNTH_midi_to_freq(uint16_t midi_note) {
     if (midi_note == 0 || midi_note > MIDI_MAX) {
         return 0; // Pausa o fuori range
     }
@@ -40,7 +40,7 @@ static bool initialized = false;
 
 void MySONG_init(void) {
     if (initialized) return;
-    MyMUSIC_init();
+    MySYNTH_init();
     initialized = true;
 }
 
@@ -51,11 +51,11 @@ static void play_current_note(void) {
         duration_ms = 1;
     }
 
-    uint16_t freq = MyMUSIC_midi_to_freq(note.midi_note);
+    uint16_t freq = MySYNTH_midi_to_freq(note.midi_note);
     if (freq == 0) {
-        MyMUSIC_play_note(0, 0);
+        MySYNTH_play_note(0, 0);
     } else {
-        MyMUSIC_play_note(freq, duration_ms);
+        MySYNTH_play_note(freq, duration_ms);
     }
 
     MyTIMER_init_match(s_timer, INTERRUPT_0, duration_ms, STOP_AFTER | GENERATE_INTERRUPT);
@@ -74,7 +74,7 @@ static void music_callback(struct timer_ctx *timer, MyTIMER_match_id_t match_id)
             s_index = 0;
         } else {
             s_playing = false;
-            MyMUSIC_play_note(0, 0);
+            MySYNTH_play_note(0, 0);
             return;
         }
     }
@@ -92,7 +92,7 @@ void MySONG_play(const MySONG_chunk_t *song_start, uint32_t song_len, uint16_t b
 	s_unit_ms = 30000U / bpm;
 	if (s_unit_ms == 0) s_unit_ms = 1;
 
-    // Evita race condition se si avvia un nuovo brano mentre uno è già in corso
+    // Evita race condition se si avvia un nuovo brano mentre uno ï¿½ giï¿½ in corso
     s_playing = false;
 
     if (s_timer == NULL) {
