@@ -10,13 +10,13 @@ typedef enum {
 	MySYSTICK_MS = SystemCoreClock/100000
 } MySYSTICK_timescale_t;
 
-typedef void (*MySYSTICK_callback_t)(void);
+typedef void (*MySYSTICK_handler_t)(void);
 
 MyLIB_err_t MySYSTICK_init(MySYSTICK_timescale_t timescale);
 
 MySYSTICK_timescale_t MySYSTICK_get_timescale();
 MySYSTICK_time_t MySYSTICK_get_time(MySYSTICK_timescale_t timescale);
 
-MyLIB_err_t MySYSTICK_set_callback(MySYSTICK_callback_t callback);
+MyLIB_err_t MySYSTICK_set_callback(MySYSTICK_handler_t callback);
 
 void MySYSTICK_wait(uint32_t time, MySYSTICK_timescale_t timescale);
