@@ -35,9 +35,8 @@ int main (void) {
 	SystemInit();  												// System Initialization (i.e., PLL)
   
 	MyMUSIC_init();
-	MyMUSIC_play_note(NOTE_DO4, 500);
-	
-	
+	MyMUSIC_play_note(NOTE_DO4, 5000);
+		
 	// LCD_Initialization();
 	
 	// TP_Init();

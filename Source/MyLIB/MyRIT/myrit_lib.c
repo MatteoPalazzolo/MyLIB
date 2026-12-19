@@ -16,7 +16,7 @@ typedef struct {
 static volatile RIT_task_t rit_tasks[MAX_RIT_CALLBACKS] = { { NULL, 0, 0, 0 } };
 static bool is_init = false;
 
-void MyRIT_init(void) {
+void MyRIT_init_temp(void) {
     if (is_init) return;
 		is_init = true;
 	
@@ -149,7 +149,7 @@ MyLIB_err_t MyRIT_unbind(void_callback_t callback) {
     return MYLIB_ERR_NOT_FOUND;
 }
 
-void RIT_IRQHandler(void) {
+void RIT_IRQHandler_temp(void) {
     // Pulisce subito il flag di interrupt (bit 0 = RITINT, Write-1-to-Clear)
     LPC_RIT->RICTRL |= (1U << 0);
 

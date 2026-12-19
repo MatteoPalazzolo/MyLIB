@@ -1,16 +1,29 @@
 #pragma once
+#include <stdbool.h>
 #include <stdint.h>
 #include "MyCOMMON.h"
 
-void MyRIT_init(void);
+typedef enum : uint8_t {
+    MYRIT_CLK_DIV4 = 0b00U, 	// 25MHz   0b00: CCLK/4 (default) 
+    MYRIT_CLK_DIV1 = 0b01U, 	// 100MHz  0b01: CCLK
+    MYRIT_CLK_DIV2 = 0b10U, 	// 50MHz   0b10: CCLK/2
+    MYRIT_CLK_DIV8 = 0b11U 		// 12.5MHz 0b11: CCLK/8
+} MyRIT_clock_divider_t;
 
-void MyRIT_set_compare_value(uint32_t value); // default: 0xFFFFFFFF
-void MyRIT_set_compare_mask(uint32_t mask);   // default: 0
-uint32_t MyRIT_get_counter();			      // default: 0
+void MyRIT_init(MyRIT_clock_divider_t clock_divider);
 
-void MyRIT_enable(void);
-void MyRIT_disable(void);
+void MyRIT_start(void);
+void MyRIT_stop(void);
 void MyRIT_reset(void);
 
-MyLIB_err_t MyRIT_bind(void_callback_t callback, uint32_t period_ticks, uint32_t offset_ticks);
-MyLIB_err_t MyRIT_unbind(void_callback_t callback);
+bool MyRIT_is_running(void);
+uint32_t MyRIT_get_counter(void);
+
+void MyRIT_set_match_safe(uint32_t compare_val, uint32_t mask_val);
+void MyRIT_set_compare_safe(uint32_t compare_val);
+void MyRIT_set_mask_safe(uint32_t mask_val);
+
+void MyRIT_set_callback(void_callback_t callback);
+
+
+

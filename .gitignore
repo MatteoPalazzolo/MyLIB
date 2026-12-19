@@ -8,6 +8,7 @@ DebugConfig/
 *.uvgui.*
 *.uvoptx
 *.uvopt
+*.bak
 
 # File temporanei e log di sessione
 *.build_log.htm
@@ -23,4 +24,3 @@ DebugConfig/
 *.map
 *.iex
 
-*.palam
