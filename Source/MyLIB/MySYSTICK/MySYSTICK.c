@@ -3,6 +3,7 @@
 
 static volatile MySYSTICK_time_t current_time = 0;
 static MySYSTICK_timescale_t current_timescale = 0;
+static bool initialized = false;
 
 void SysTick_Handler(void) {
 	current_time++;
@@ -12,6 +13,7 @@ MyLIB_err_t MySYSTICK_init(MySYSTICK_timescale_t timescale) {
 	SysTick_Config(timescale);
 	current_timescale = timescale;
 	current_time = 0;
+	initialized = true;
 	return MYLIB_OK;
 }
 
@@ -19,7 +21,7 @@ MySYSTICK_timescale_t MySYSTICK_get_timescale() {
 	return current_timescale;
 }
 
-MySYSTICK_time_t MySYSTICK_get_time(MySYSTICK_timescale_t timescale) {
+MySYSTICK_time_t MySYSTICK_get_time(MySYSTICK_timescale_t timescale) {	
 	if (timescale == 0) {
 		return 0;
 	}
@@ -34,4 +36,11 @@ MySYSTICK_time_t MySYSTICK_get_time(MySYSTICK_timescale_t timescale) {
 
 	uint64_t elapsed_cycles = (uint64_t)ticks * (uint64_t)scale;
 	return (MySYSTICK_time_t)(elapsed_cycles / (uint64_t)timescale);
+}
+
+void MySYSTICK_wait(uint32_t time, MySYSTICK_timescale_t timescale) {
+	if (!initialized) MySYSTICK_init(timescale);
+	
+	uint32_t end = current_time + time;
+	while (current_time < end);
 }

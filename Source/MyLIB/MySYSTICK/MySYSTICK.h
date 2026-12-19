@@ -13,3 +13,5 @@ typedef enum {
 MyLIB_err_t MySYSTICK_init(MySYSTICK_timescale_t timescale);
 MySYSTICK_timescale_t MySYSTICK_get_timescale();
 MySYSTICK_time_t MySYSTICK_get_time(MySYSTICK_timescale_t timescale);
+
+void MySYSTICK_wait(uint32_t time, MySYSTICK_timescale_t timescale);
