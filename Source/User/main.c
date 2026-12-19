@@ -4,6 +4,8 @@
 #include "MyGRAPHICS.h"
 #include "MyTOUCH.h"
 #include "MyRENDERING_test_suite.h"
+#include "MyTIME.h"
+#include "MySYSTICK.h"
 
 #ifdef SIMULATOR
 extern uint8_t ScaleFlag; // <- ScaleFlag needs to visible in order for the emulator to find the symbol (can be placed also inside system_LPC17xx.h but since it is RO, it needs more work)
@@ -29,57 +31,37 @@ extern uint8_t ScaleFlag; // <- ScaleFlag needs to visible in order for the emul
   Main Program
  *----------------------------------------------------------------------------*/
 
-extern char morse_decode(uint8_t code, uint8_t length);
-extern void UI_RunTestSuite(void);
+static void sync_handler(void) {
+	ITM_SendChar('S');
+}
+static void interrupt_handler(void) {
+	ITM_SendChar('I');
+}
 
 int main (void) {
   	
 	SystemInit();  												// System Initialization (i.e., PLL)
-  
-	LCD_Initialization();
+	MySYSTICK_init(MYSYSTICK_MS_TIMESCALE);
 	
-	// TP_Init();
-	// TouchPanel_Calibrate();
-	// LCD_Clear_HH(UI_COLOR_BLACK, UI_COLOR_BLUE);
 	
-	// GUI_TextWrap(0,  10, (uint8_t *) " CAN1 --> CAN 2 ", RGB565CONVERT(0xFF,0x00,0x00), Black);			
-	// GUI_TextWrap(0, 160, (uint8_t *) " CAN2 --> CAN 1 ", Red, White);			
-	// GUI_TextWrap(150, 280, (uint8_t *) " touch here : 1 sec to clear ", Black, Red);
+	MyTIME_vtimer_t sync_vtimer = MyTIME_create_vtimer(
+		MYTIME_SYNC,
+		true,
+		2,
+		sync_handler
+	);
+	MyTIME_vtimer_t interrupt_vtimer = MyTIME_create_vtimer(
+		MYTIME_INTERRUPT,
+		true,
+		2,
+		interrupt_handler
+	);
 	
-	// MyLED_init();
-	// printf("i guess bro\n");
-	
-	// MyBUTTON_init(MyBUTTON_KEY1, 0 /*MyBUTTON_KEY1*/);
-	// MyBUTTON_bind(MyBUTTON_KEY1, MyBUTTON_ONCLICK  , on_button_click);
-	// MyBUTTON_bind(MyBUTTON_KEY1, MyBUTTON_ONRELEASE, commit_char);
-	
-	// MyRIT_init();
-	// MyRIT_bind(do_led,    30,  0);
-	// MyRIT_bind(do_do_led, 30, 15);
-	// MyRIT_enable();
-	
-	// MyTIMER_init(MyTIMER_T0 | MyTIMER_T1);
-	// MyTIMER_set_timers_by_resolution(MyTIMER_T0 | MyTIMER_T1, 1000 /*1ms*/); 
-	// MyTIMER_set_match(MyTIMER_T0, MyTIMER_MR0,  150 /*150ms*/, MyTIMER_MODE_INT, on_t0_150ms);
-	// MyTIMER_set_match(MyTIMER_T0, MyTIMER_MR1,  300 /*300ms*/, MyTIMER_MODE_INT | MyTIMER_MODE_RESET | MyTIMER_MODE_STOP, on_t0_300ms);
-	// MyTIMER_set_match(MyTIMER_T1, MyTIMER_MR0, 2000 /*  2s */, MyTIMER_MODE_INT | MyTIMER_MODE_RESET | MyTIMER_MODE_STOP, commit_world);
-	
-	// UI_RunTestSuite();
-
-	//////////////////////////////////////////////////////////////////////////////
-	
-	// LPC_SC->PCON |= 0x1;									/* power-down	mode										*/
-	// LPC_SC->PCON &= ~(0x2);								
-	// SCB->SCR |= 0x2;										/* set SLEEPONEXIT */
-	
-	MyRENDERING_run_test_suite();
+	MyTIME_start_vtimer(sync_vtimer);
+	MyTIME_start_vtimer(interrupt_vtimer);
 	
 	while (1) {
-		// HandleEvents
-		// HandleInputs
-		// HandleMovementsAndCollisions
-		// HandleRendering
+		MyTIME_sync_handler();
 	}
-
 }
 

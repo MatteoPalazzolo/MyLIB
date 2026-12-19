@@ -722,6 +722,21 @@
             </File>
           </Files>
         </Group>
+        <Group>
+          <GroupName>MyENGINE/MyTIME</GroupName>
+          <Files>
+            <File>
+              <FileName>MyTIME.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyENGINE\MyTIME\MyTIME.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyTIME.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyTIME\MyTIME.h</FilePath>
+            </File>
+          </Files>
+        </Group>
       </Groups>
     </Target>
     <Target>
@@ -1059,7 +1074,7 @@
               <MiscControls></MiscControls>
               <Define>SIMULATOR</Define>
               <Undefine></Undefine>
-              <IncludePath>.\Source;.\Source\CMSIS_core;.\Source\MyENGINE;.\Source\MyENGINE\MyAUDIO;.\Source\MyENGINE\MyCOLLISIONS;.\Source\MyENGINE\MyRENDERING;.\Source\MyENGINE\MyUTILS;.\Source\MyLIB;.\Source\MyLIB\MyADC;.\Source\MyLIB\MyBUTTON;.\Source\MyLIB\MyEVENTS;.\Source\MyLIB\MyGRAPHICS;.\Source\MyLIB\MyJOYSTICK;.\Source\MyLIB\MyLED;.\Source\MyLIB\MyRIT;.\Source\MyLIB\MySYSTICK;.\Source\MyLIB\MyTIMER;.\Source\MyLIB\MyTOUCH;.\Source\System;.\Source\User</IncludePath>
+              <IncludePath>.\Source;.\Source\CMSIS_core;.\Source\MyENGINE;.\Source\MyENGINE\MyAUDIO;.\Source\MyENGINE\MyCOLLISIONS;.\Source\MyENGINE\MyRENDERING;.\Source\MyENGINE\MyUTILS;.\Source\MyLIB;.\Source\MyLIB\MyADC;.\Source\MyLIB\MyBUTTON;.\Source\MyLIB\MyEVENTS;.\Source\MyLIB\MyGRAPHICS;.\Source\MyLIB\MyJOYSTICK;.\Source\MyLIB\MyLED;.\Source\MyLIB\MyRIT;.\Source\MyLIB\MySYSTICK;.\Source\MyLIB\MyTIMER;.\Source\MyLIB\MyTOUCH;.\Source\System;.\Source\User;.\Source\MyENGINE\MyTIME</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -1437,6 +1452,21 @@
               <FileName>main.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Source\User\main.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>MyENGINE/MyTIME</GroupName>
+          <Files>
+            <File>
+              <FileName>MyTIME.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyENGINE\MyTIME\MyTIME.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyTIME.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyTIME\MyTIME.h</FilePath>
             </File>
           </Files>
         </Group>

@@ -283,7 +283,7 @@ void LCD_Initialization(void)
 	uint16_t DeviceCode;
 	
 	LCD_Configuration();
-	MySYSTICK_wait(100, MySYSTICK_MS);
+	MySYSTICK_wait(100, MYSYSTICK_MS_TIMESCALE);
 	DeviceCode = LCD_ReadReg(0x0000);		/* ¶ÁÈ¡ÆÁID	*/	
 	
 	if( DeviceCode == 0x9325 || DeviceCode == 0x9328 )	
@@ -306,19 +306,19 @@ void LCD_Initialization(void)
 		LCD_WriteReg(0x0011,0x0007);
 		LCD_WriteReg(0x0012,0x0000);                                                                 
 		LCD_WriteReg(0x0013,0x0000);                 
-		MySYSTICK_wait(50, MySYSTICK_MS);  /* delay 50 ms */		
+		MySYSTICK_wait(50, MYSYSTICK_MS_TIMESCALE);  /* delay 50 ms */		
 		LCD_WriteReg(0x0010,0x1590);   
 		LCD_WriteReg(0x0011,0x0227);
-		MySYSTICK_wait(50, MySYSTICK_MS);  /* delay 50 ms */		
+		MySYSTICK_wait(50, MYSYSTICK_MS_TIMESCALE);  /* delay 50 ms */		
 		LCD_WriteReg(0x0012,0x009c);                  
-		MySYSTICK_wait(50, MySYSTICK_MS);  /* delay 50 ms */		
+		MySYSTICK_wait(50, MYSYSTICK_MS_TIMESCALE);  /* delay 50 ms */		
 		LCD_WriteReg(0x0013,0x1900);   
 		LCD_WriteReg(0x0029,0x0023);
 		LCD_WriteReg(0x002b,0x000e);
-		MySYSTICK_wait(50, MySYSTICK_MS);  /* delay 50 ms */		
+		MySYSTICK_wait(50, MYSYSTICK_MS_TIMESCALE);  /* delay 50 ms */		
 		LCD_WriteReg(0x0020,0x0000);                                                            
 		LCD_WriteReg(0x0021,0x0000);           
-		MySYSTICK_wait(50, MySYSTICK_MS);  /* delay 50 ms */		
+		MySYSTICK_wait(50, MYSYSTICK_MS_TIMESCALE);  /* delay 50 ms */		
 		LCD_WriteReg(0x0030,0x0007); 
 		LCD_WriteReg(0x0031,0x0707);   
 		LCD_WriteReg(0x0032,0x0006);
@@ -329,7 +329,7 @@ void LCD_Initialization(void)
 		LCD_WriteReg(0x0039,0x0706);     
 		LCD_WriteReg(0x003c,0x0701);
 		LCD_WriteReg(0x003d,0x000f);
-		MySYSTICK_wait(50, MySYSTICK_MS);  /* delay 50 ms */		
+		MySYSTICK_wait(50, MYSYSTICK_MS_TIMESCALE);  /* delay 50 ms */		
 		LCD_WriteReg(0x0050,0x0000);        
 		LCD_WriteReg(0x0051,0x00ef);   
 		LCD_WriteReg(0x0052,0x0000);     
@@ -357,7 +357,7 @@ void LCD_Initialization(void)
 		LCD_WriteReg(0x0021,0x0000);  /* ÁÐÊ×Ö·0 */     
 	}
 
-    MySYSTICK_wait(50, MySYSTICK_MS);   /* delay 50 ms */	
+    MySYSTICK_wait(50, MYSYSTICK_MS_TIMESCALE);   /* delay 50 ms */	
 }
 
 /*******************************************************************************

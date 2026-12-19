@@ -2,8 +2,10 @@
 #include "MySYSTICK.h"
 #include <stddef.h>
 
+#define SystemCoreClock 100000000
+
 static volatile MySYSTICK_time_t current_time = 0;
-static MySYSTICK_timescale_t current_timescale = 0;
+static uint32_t current_timescale = 0;
 static bool initialized = false;
 static MySYSTICK_handler_t systick_handler = NULL;
 
@@ -13,8 +15,9 @@ void SysTick_Handler(void) {
 }
 
 MyLIB_err_t MySYSTICK_init(MySYSTICK_timescale_t timescale) {
-	SysTick_Config(timescale);
-	current_timescale = timescale;
+	uint32_t ticks = timescale;
+	SysTick_Config(ticks);
+	current_timescale = ticks;
 	current_time = 0;
 	initialized = true;
 	return MYLIB_OK;
@@ -48,8 +51,12 @@ MyLIB_err_t MySYSTICK_set_handler(MySYSTICK_handler_t handler) {
 }
 
 void MySYSTICK_wait(uint32_t time, MySYSTICK_timescale_t timescale) {
-	if (!initialized) MySYSTICK_init(timescale);
-	
-	uint32_t end = current_time + time;
-	while (current_time < end);
+	if (time == 0U || timescale == 0U) {
+		return;
+	}
+
+	uint32_t start = MySYSTICK_get_time(timescale);
+	while ((uint32_t)(MySYSTICK_get_time(timescale) - start) < time) {
+		__ASM("nop");
+	}
 }

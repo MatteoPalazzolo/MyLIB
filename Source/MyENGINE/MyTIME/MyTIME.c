@@ -1,0 +1,128 @@
+#include "MyTIME.h"
+#include "MySYSTICK.h"
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+
+// Virtual Timers
+struct vtimer_ctx {
+	uint16_t idx;
+	bool active;
+	
+	MyTIME_vtimer_mode_t mode;
+	bool repeat;
+	uint32_t interval;
+	MyTIME_vtimer_callback callback;
+	
+	bool running;
+	uint32_t start_time;
+};
+
+static struct vtimer_ctx vtimers_obj_pool[MYTIME_MAX_VTIMERS] = {};
+
+static uint16_t max_active_counter = 0;
+static uint16_t free_stack_counter = 0;
+static uint16_t vtimers_free_stack[MYTIME_MAX_VTIMERS] = {};
+
+
+
+static MyTIME_vtimer_t _MyTIME_create_vtimer(
+	uint16_t idx,
+	MyTIME_vtimer_mode_t vtimer_mode,
+	bool repeat,
+	uint32_t interval,
+	MyTIME_vtimer_callback callback
+) {
+	vtimers_obj_pool[idx] = (struct vtimer_ctx) {
+		.idx = idx,
+		.active = true,
+			
+		.mode = vtimer_mode,
+		.repeat = repeat,
+		.interval = interval,
+		.callback = callback
+	};
+	return &(vtimers_obj_pool[idx]);
+}
+
+static void _MyTIME_handle_vtimer_callback(MyTIME_vtimer_t vtimer) {
+	if (vtimer->callback != NULL) vtimer->callback();
+	if (vtimer->repeat) MyTIME_start_vtimer(vtimer);
+	else MyTIME_destroy_vtimer(vtimer);
+}
+
+static void _MyTIME_handle_callbacks_interrupt(void) {
+	uint32_t current_time_ms = MySYSTICK_get_time(MYSYSTICK_MS_TIMESCALE);
+	for (int i = 0; i < max_active_counter; i++) {
+		uint32_t elapsed = current_time_ms - vtimers_obj_pool[i].start_time;
+		if (vtimers_obj_pool[i].active && vtimers_obj_pool[i].running && vtimers_obj_pool[i].mode == MYTIME_INTERRUPT && vtimers_obj_pool[i].interval >= elapsed) {
+			_MyTIME_handle_vtimer_callback(&(vtimers_obj_pool[i]));
+		}
+	}
+}
+static void _MyTIME_handle_callbacks_sync(void) {
+	uint32_t current_time_ms = MySYSTICK_get_time(MYSYSTICK_MS_TIMESCALE);
+	uint32_t execution_time_ms = 0;
+	for (int i = 0; i < max_active_counter; i++) {
+		uint32_t elapsed = current_time_ms - vtimers_obj_pool[i].start_time;
+		if (vtimers_obj_pool[i].active && vtimers_obj_pool[i].running && vtimers_obj_pool[i].mode == MYTIME_SYNC && elapsed >= vtimers_obj_pool[i].interval) {
+			uint32_t time_ms_before = MySYSTICK_get_time(MYSYSTICK_MS_TIMESCALE);
+			_MyTIME_handle_vtimer_callback(&(vtimers_obj_pool[i]));
+			execution_time_ms += (MySYSTICK_get_time(MYSYSTICK_MS_TIMESCALE) - time_ms_before);
+			if (execution_time_ms >= MYTIME_MAX_CALLBACK_EXECUTION_TIME_MS) return;
+		}
+	}
+}
+
+MyTIME_vtimer_t MyTIME_create_vtimer(
+	MyTIME_vtimer_mode_t vtimer_mode,
+	bool repeat,
+	uint32_t interval,
+	MyTIME_vtimer_callback callback
+) {
+	if (free_stack_counter <= 0) {
+		if (max_active_counter < MYTIME_MAX_VTIMERS) {
+			return _MyTIME_create_vtimer(max_active_counter++, vtimer_mode, repeat, interval, callback);
+		}
+		else {
+			return NULL;
+		}
+	}
+	else {
+		uint16_t idx = free_stack_counter - 1;
+		free_stack_counter--;
+		return _MyTIME_create_vtimer(vtimers_free_stack[(idx)], vtimer_mode, repeat, interval, callback);
+	}
+}
+MyLIB_err_t MyTIME_destroy_vtimer(MyTIME_vtimer_t vtimer) {
+	if (vtimer == NULL) return MYLIB_ERR_NULL_PTR;
+	if (!vtimer->active) return MYLIB_ERR_INVALID_ARG;
+	free_stack_counter++;
+	vtimers_free_stack[free_stack_counter-1] = vtimer->idx;
+	vtimer->active = false;
+	return MYLIB_OK;
+}
+
+MyLIB_err_t MyTIME_start_vtimer(MyTIME_vtimer_t vtimer) {
+	vtimer->start_time = MySYSTICK_get_time(MYSYSTICK_MS_TIMESCALE);
+	vtimer->running = true;
+	return MYLIB_OK;
+}
+MyLIB_err_t MyTIME_stop_vtimer(MyTIME_vtimer_t vtimer) {
+	if (!vtimer->running) return MYLIB_OK;
+	vtimer->running = false;
+	return MYLIB_OK;
+}
+
+static uint32_t previous_frame_time_ms = 0;
+static uint32_t delta_time;
+
+void MyTIME_sync_handler(void) {
+	uint32_t current_time_ms = MySYSTICK_get_time(MYSYSTICK_MS_TIMESCALE);
+	delta_time = current_time_ms - previous_frame_time_ms;
+	previous_frame_time_ms = current_time_ms;
+	_MyTIME_handle_callbacks_sync();
+}
+void MyTIME_interrupt_handler(void) {
+	_MyTIME_handle_callbacks_interrupt();
+}
