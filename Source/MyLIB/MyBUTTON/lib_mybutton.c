@@ -1,3 +1,4 @@
+#if 0
 #include <stddef.h>
 #include <stdbool.h>
 #include "LPC17xx.h"
@@ -10,7 +11,7 @@
 #define MAX_CALLBACKS_PER_EVENT 4U
 
 #define DEBOUNCE_POLL_MS        10U
-#define DEBOUNCE_TICKS          5U  /* 5 * 10 ms = 50 ms */
+#define DEBOUNCE_TICKS          5U  // 5 * 10 ms = 50 ms 
 
 typedef struct {
     uint32_t pin_mask;
@@ -166,3 +167,4 @@ void EINT3_IRQHandler(void) {
         }
     }
 }
+#endif

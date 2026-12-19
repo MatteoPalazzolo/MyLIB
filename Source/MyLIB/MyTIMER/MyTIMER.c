@@ -10,8 +10,6 @@ typedef struct interrupt_ctx {
 	MyTIMER_callback_t callback;
 } interrupt_ctx_t ;
 
-
-
 struct timer_ctx {
 	LPC_TIM_TypeDef *timer_register_struct; // Pointer alla struct hardware
 	uint32_t pcomp_bitmask; // Power Control bitmask

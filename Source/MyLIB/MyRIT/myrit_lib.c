@@ -1,3 +1,4 @@
+#if 0
 #include <stddef.h>
 #include <stdbool.h>
 #include "LPC17xx.h"
@@ -164,3 +165,4 @@ void RIT_IRQHandler_temp(void) {
         }
     }
 }
+#endif
