@@ -36,8 +36,12 @@ int main (void) {
 	SystemInit();  												// System Initialization (i.e., PLL)
   
 	MySONG_init();
-	MySONG_play(my_rabbies_ronnies.song, my_rabbies_ronnies.song_len, my_rabbies_ronnies.song_bpm, true);
-		
+	MySONG_play(songtitle_my_rabbies_ronnies.song, songtitle_my_rabbies_ronnies.song_len, songtitle_my_rabbies_ronnies.song_bpm*4, true);
+	// MySONG_play_song(&songtitle_my_rabbies_ronnies, true);
+	
+	// MySYNTH_init();
+	// MySYNTH_play_note(440, 1000);
+	
 	// LCD_Initialization();
 	
 	// TP_Init();

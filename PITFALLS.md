@@ -1,0 +1,2 @@
+## Timer Usage
+- Al fine di evitare comportamenti imprevedibili, nell'impostare le flag di un match di un timer è NECESSARIO EVITARE di usare STOP_AFTER insieme a GENERATE_INTERRUPT qualora nell'interrupt si gestisca esplicitamente lo stato del timer. Il rischio è che le due istruzioni vadano in conflitto e che occasionalmente non riparta più il timer anche se formalmente, per come è stato scritto il codice dell'interrupt, dovrebbe farlo.

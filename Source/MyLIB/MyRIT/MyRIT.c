@@ -14,7 +14,6 @@
 #define PCLK_RIT_MASK   (3U << PCLK_RIT_SHIFT)
 
 static bool initialized = false;
-
 void MyRIT_init(MyRIT_clock_divider_t clock_divider) {
 	if (initialized) return;
 	
@@ -24,7 +23,7 @@ void MyRIT_init(MyRIT_clock_divider_t clock_divider) {
     uint32_t reg = LPC_SC->PCLKSEL1 & ~PCLK_RIT_MASK;
     LPC_SC->PCLKSEL1 = reg | (((uint32_t)clock_divider & 3U) << PCLK_RIT_SHIFT);
 
-	LPC_RIT->RICTRL = RIT_INT_MASK | RIT_ENCLR_MASK | RIT_ENBR_MASK;
+	LPC_RIT->RICTRL = RIT_INT_MASK | RIT_ENCLR_MASK; //  | RIT_ENBR_MASK;
 	// LPC_RIT->RICTRL &= ~RIT_EN_MASK; // ^ scrittura a 0 implicita nell'assegnazione sopra
 	
 	LPC_RIT->RICOUNTER = 0U;

@@ -8,14 +8,11 @@ static const MySONG_chunk_t my_rabbies_ronnies_notes[] = {
     {81, 2},
     {76, 2},
     {53, 2},
-    {64, 1},
-    {65, 1},
-    {69, 1},
-    {71, 1},
-    {68, 16}
+    {68, 16},
+    {0,  16},
 };
 
-const assets_song_t my_rabbies_ronnies = {
+const MySONG_song_t songtitle_my_rabbies_ronnies = {
     .song_len = sizeof(my_rabbies_ronnies_notes) / sizeof(my_rabbies_ronnies_notes[0]),
     .song_bpm = 120,
     .song     = my_rabbies_ronnies_notes
@@ -41,7 +38,7 @@ static const MySONG_chunk_t ode_to_joy_notes[] = {
     {38, 3}, {36, 1}, {36, 4}
 };
 
-const assets_song_t songtitle_ode_to_joy = {
+const MySONG_song_t songtitle_ode_to_joy = {
     .song_len = sizeof(ode_to_joy_notes) / sizeof(ode_to_joy_notes[0]),
     .song_bpm = 110,
     .song     = ode_to_joy_notes
@@ -68,8 +65,9 @@ static const MySONG_chunk_t super_mario_notes[] = {
     {64, 1}, {0, 1}, {60, 1}, {62, 1}, {59, 1}, {0, 2}
 };
 
-const assets_song_t songtitle_super_mario = {
+const MySONG_song_t songtitle_super_mario = {
     .song_len = sizeof(super_mario_notes) / sizeof(super_mario_notes[0]),
     .song_bpm = 100,
     .song     = super_mario_notes
 };
+
