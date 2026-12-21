@@ -35,8 +35,12 @@ extern uint8_t ScaleFlag; // <- ScaleFlag needs to visible in order for the emul
   Main Program
  *----------------------------------------------------------------------------*/
 
-extern char morse_decode(uint8_t code, uint8_t length);
-extern void UI_RunTestSuite(void);
+static void sync_handler(void) {
+	ITM_SendChar('S');
+}
+static void interrupt_handler(void) {
+	ITM_SendChar('I');
+}
 
 int main (void) {
   	
@@ -81,11 +85,22 @@ int main (void) {
 	
 	// UI_RunTestSuite();
 
-	//////////////////////////////////////////////////////////////////////////////
+	/*
+	MyTIME_vtimer_t sync_vtimer = MyTIME_create_vtimer(
+		MYTIME_SYNC,
+		true,
+		2,
+		sync_handler
+	);
+	MyTIME_vtimer_t interrupt_vtimer = MyTIME_create_vtimer(
+		MYTIME_INTERRUPT,
+		true,
+		2,
+		interrupt_handler
+	);
 	
-	// LPC_SC->PCON |= 0x1;									/* power-down	mode										*/
-	// LPC_SC->PCON &= ~(0x2);								
-	// SCB->SCR |= 0x2;										/* set SLEEPONEXIT */
+	MyTIME_start_vtimer(sync_vtimer);
+	MyTIME_start_vtimer(interrupt_vtimer);
 	
 	while (1) {
 		// HandleEvents // OPTIONAL
@@ -94,6 +109,7 @@ int main (void) {
 		// HandleRendering
 		__ASM("wfi");
 	}
-
+	
+	*/
 }
 

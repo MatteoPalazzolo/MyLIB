@@ -1,5 +1,7 @@
 #pragma once
 #include <stdint.h>
+#include <stddef.h>
+#include <GLCD.h>
 
 #define DISP_ORIENTATION  0  /* angle 0 or 90 */ 
 
@@ -100,5 +102,10 @@ void UI_PutChar(uint16_t Xpos, uint16_t Ypos, char ASCI, uint16_t charColor, uin
 
 void UI_Clear(uint16_t color);
 
-
-
+void UI_draw_sprite(UI_Sprite *sprite,
+                              uint32_t x,
+                              uint32_t y,
+                              uint32_t x_offset,
+                              uint32_t y_offset,
+                              uint32_t x_size,
+                              uint32_t y_size);

@@ -472,3 +472,30 @@ void UI_DrawFilledRectBorder(uint16_t x, uint16_t y, uint16_t w, uint16_t h,
     }
 }
 
+void UI_draw_sprite(UI_Sprite *sprite,
+                              uint32_t x,
+                              uint32_t y,
+                              uint32_t x_offset,
+                              uint32_t y_offset,
+                              uint32_t x_size,
+                              uint32_t y_size)
+{
+    if (sprite == NULL || sprite->buffer_ptr == NULL)
+    {
+        return;
+    }
+
+    if (x_offset >= (uint32_t)sprite->w || y_offset >= (uint32_t)sprite->h)
+    {
+        return;
+    }
+
+    const uint16_t *offset_ptr =
+        &sprite->buffer_ptr[y_offset * (uint32_t)sprite->w + x_offset];
+
+    LCD_DrawSprite((int32_t)x,
+                   (int32_t)y,
+                   (uint16_t)x_size,
+                   (uint16_t)y_size,
+                   offset_ptr);
+}
