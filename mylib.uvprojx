@@ -465,16 +465,6 @@
               <FileType>5</FileType>
               <FilePath>.\Source\MyENGINE\MyRENDERING\MyRENDERING.h</FilePath>
             </File>
-            <File>
-              <FileName>MyRENDERING_test_suite.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\MyENGINE\MyRENDERING\MyRENDERING_test_suite.c</FilePath>
-            </File>
-            <File>
-              <FileName>MyRENDERING_test_suite.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\MyENGINE\MyRENDERING\MyRENDERING_test_suite.h</FilePath>
-            </File>
           </Files>
         </Group>
         <Group>
@@ -1197,16 +1187,6 @@
               <FileName>MyRENDERING.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Source\MyENGINE\MyRENDERING\MyRENDERING.h</FilePath>
-            </File>
-            <File>
-              <FileName>MyRENDERING_test_suite.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\MyENGINE\MyRENDERING\MyRENDERING_test_suite.c</FilePath>
-            </File>
-            <File>
-              <FileName>MyRENDERING_test_suite.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\MyENGINE\MyRENDERING\MyRENDERING_test_suite.h</FilePath>
             </File>
           </Files>
         </Group>

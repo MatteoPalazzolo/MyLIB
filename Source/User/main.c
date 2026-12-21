@@ -3,8 +3,7 @@
 #include "MyLIB.h"
 #include "MyGRAPHICS.h"
 #include "MyTOUCH.h"
-#include "MyRENDERING_test_suite.h"
-#include "MyTIME.h"
+//#include "MyTIME.h"
 #include "MySYSTICK.h"
 
 #ifdef SIMULATOR
@@ -42,8 +41,8 @@ int main (void) {
   	
 	SystemInit();  												// System Initialization (i.e., PLL)
 	MySYSTICK_init(MYSYSTICK_MS_TIMESCALE);
-	
-	
+
+	/*
 	MyTIME_vtimer_t sync_vtimer = MyTIME_create_vtimer(
 		MYTIME_SYNC,
 		true,
@@ -63,5 +62,7 @@ int main (void) {
 	while (1) {
 		MyTIME_sync_handler();
 	}
+	
+	*/
 }
 
