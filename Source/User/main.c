@@ -1,7 +1,22 @@
 #include <stdio.h>
-#include "LPC17xx.h"                    /* external LPC17xx definitions */
+#include <assert.h>
+#include "LPC17xx.h"
+
+int fputc(int ch, FILE *f) {
+    (void)f;
+    return ITM_SendChar(ch);
+}
+
+void __aeabi_assert(const char *expr, const char *file, int line) {
+    printf("Assert fallita: %s in %s:%d\n", expr, file, line);
+    __BKPT(0);
+    while (1) {
+    }
+}
+
 #include "MyLIB.h"
 #include "MyENGINE.h"
+#include "MyCOLLISIONS_test_suite.h"
 #include "assets_songs.h"
 
 #ifdef SIMULATOR
@@ -14,15 +29,7 @@ extern uint8_t ScaleFlag; // <- ScaleFlag needs to visible in order for the emul
 #define CELL_LINE_COLOR RGB_HEX(0x0e6ba8)
 #define CELL_FILL_COLOR RGB_HEX(0xd2f3fa)
 
-#if !defined(__MICROLIB)
-    #define printf(...) ((void)0)
-#endif
 
-/* Reindirizza l'output della printf */
-//int fputc(int ch, FILE *f) {
-    /* Opzione 1: invio tramite canale di debug SWO/ITM */
-    // return ITM_SendChar(ch);
-//}
 
 /*----------------------------------------------------------------------------
   Main Program
@@ -35,9 +42,11 @@ int main (void) {
   	
 	SystemInit();  												// System Initialization (i.e., PLL)
   
-	MySONG_init();
-	MySONG_play(songtitle_my_rabbies_ronnies.song, songtitle_my_rabbies_ronnies.song_len, songtitle_my_rabbies_ronnies.song_bpm*4, true);
+	// MySONG_init();
+	// MySONG_play(songtitle_my_rabbies_ronnies.song, songtitle_my_rabbies_ronnies.song_len, songtitle_my_rabbies_ronnies.song_bpm*4, true);
 	// MySONG_play_song(&songtitle_my_rabbies_ronnies, true);
+	
+	MyCOLLISIONS_run_test_suite();
 	
 	// MySYNTH_init();
 	// MySYNTH_play_note(440, 1000);

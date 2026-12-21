@@ -339,7 +339,7 @@
             <v6Rtti>0</v6Rtti>
             <VariousControls>
               <MiscControls></MiscControls>
-              <Define></Define>
+              <Define>NDEBUG</Define>
               <Undefine></Undefine>
               <IncludePath>.\Source;.\Source\Assets;.\Source\CMSIS_core;.\Source\MyENGINE;.\Source\MyENGINE\MyAUDIO;.\Source\MyENGINE\MyCOLLISIONS;.\Source\MyENGINE\MyRENDERING;.\Source\MyENGINE\MyUTILS;.\Source\MyGAME;.\Source\MyLIB;.\Source\MyLIB\MyADC;.\Source\MyLIB\MyBUTTON;.\Source\MyLIB\MyDAC;.\Source\MyLIB\MyEVENTS;.\Source\MyLIB\MyGRAPHICS;.\Source\MyLIB\MyJOYSTICK;.\Source\MyLIB\MyLED;.\Source\MyLIB\MyRIT;.\Source\MyLIB\MySYSTICK;.\Source\MyLIB\MyTIMER;.\Source\MyLIB\MyTOUCH;.\Source\System;.\Source\User</IncludePath>
             </VariousControls>
@@ -386,14 +386,14 @@
           <GroupName>Assets</GroupName>
           <Files>
             <File>
-              <FileName>assets_songs.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\Assets\assets_songs.h</FilePath>
-            </File>
-            <File>
               <FileName>assets_songs.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Source\Assets\assets_songs.c</FilePath>
+            </File>
+            <File>
+              <FileName>assets_songs.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\Assets\assets_songs.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -431,6 +431,11 @@
           <GroupName>MyENGINE</GroupName>
           <Files>
             <File>
+              <FileName>MyENGINE_types.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyENGINE_types.h</FilePath>
+            </File>
+            <File>
               <FileName>MyENGINE.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Source\MyENGINE\MyENGINE.h</FilePath>
@@ -446,16 +451,6 @@
               <FilePath>.\Source\MyENGINE\MyAUDIO\MyAUDIO.h</FilePath>
             </File>
             <File>
-              <FileName>MySYNTH.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\MyENGINE\MyAUDIO\MySYNTH.c</FilePath>
-            </File>
-            <File>
-              <FileName>MySYNTH.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\MyENGINE\MyAUDIO\MySYNTH.h</FilePath>
-            </File>
-            <File>
               <FileName>MySONG.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Source\MyENGINE\MyAUDIO\MySONG.c</FilePath>
@@ -465,11 +460,31 @@
               <FileType>5</FileType>
               <FilePath>.\Source\MyENGINE\MyAUDIO\MySONG.h</FilePath>
             </File>
+            <File>
+              <FileName>MySYNTH.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyENGINE\MyAUDIO\MySYNTH.c</FilePath>
+            </File>
+            <File>
+              <FileName>MySYNTH.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyAUDIO\MySYNTH.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
           <GroupName>MyENGINE/MyCOLLISIONS</GroupName>
           <Files>
+            <File>
+              <FileName>MyCOLLISIONS_test_suite.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyCOLLISIONS_test_suite.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyCOLLISIONS_test_suite.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyCOLLISIONS_test_suite.h</FilePath>
+            </File>
             <File>
               <FileName>MyCOLLISIONS.c</FileName>
               <FileType>1</FileType>
@@ -479,6 +494,16 @@
               <FileName>MyCOLLISIONS.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyCOLLISIONS.h</FilePath>
+            </File>
+            <File>
+              <FileName>MyPRIMITIVES.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyPRIMITIVES.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyPRIMITIVES.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyPRIMITIVES.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -949,7 +974,7 @@
             <hadIRAM2>1</hadIRAM2>
             <hadIROM2>0</hadIROM2>
             <StupSel>8</StupSel>
-            <useUlib>0</useUlib>
+            <useUlib>1</useUlib>
             <EndSel>0</EndSel>
             <uLtcg>0</uLtcg>
             <nSecure>0</nSecure>
@@ -1144,14 +1169,14 @@
           <GroupName>Assets</GroupName>
           <Files>
             <File>
-              <FileName>assets_songs.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\Assets\assets_songs.h</FilePath>
-            </File>
-            <File>
               <FileName>assets_songs.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Source\Assets\assets_songs.c</FilePath>
+            </File>
+            <File>
+              <FileName>assets_songs.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\Assets\assets_songs.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -1189,6 +1214,11 @@
           <GroupName>MyENGINE</GroupName>
           <Files>
             <File>
+              <FileName>MyENGINE_types.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyENGINE_types.h</FilePath>
+            </File>
+            <File>
               <FileName>MyENGINE.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Source\MyENGINE\MyENGINE.h</FilePath>
@@ -1204,16 +1234,6 @@
               <FilePath>.\Source\MyENGINE\MyAUDIO\MyAUDIO.h</FilePath>
             </File>
             <File>
-              <FileName>MySYNTH.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\MyENGINE\MyAUDIO\MySYNTH.c</FilePath>
-            </File>
-            <File>
-              <FileName>MySYNTH.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\MyENGINE\MyAUDIO\MySYNTH.h</FilePath>
-            </File>
-            <File>
               <FileName>MySONG.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Source\MyENGINE\MyAUDIO\MySONG.c</FilePath>
@@ -1223,11 +1243,31 @@
               <FileType>5</FileType>
               <FilePath>.\Source\MyENGINE\MyAUDIO\MySONG.h</FilePath>
             </File>
+            <File>
+              <FileName>MySYNTH.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyENGINE\MyAUDIO\MySYNTH.c</FilePath>
+            </File>
+            <File>
+              <FileName>MySYNTH.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyAUDIO\MySYNTH.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
           <GroupName>MyENGINE/MyCOLLISIONS</GroupName>
           <Files>
+            <File>
+              <FileName>MyCOLLISIONS_test_suite.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyCOLLISIONS_test_suite.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyCOLLISIONS_test_suite.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyCOLLISIONS_test_suite.h</FilePath>
+            </File>
             <File>
               <FileName>MyCOLLISIONS.c</FileName>
               <FileType>1</FileType>
@@ -1237,6 +1277,16 @@
               <FileName>MyCOLLISIONS.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyCOLLISIONS.h</FilePath>
+            </File>
+            <File>
+              <FileName>MyPRIMITIVES.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyPRIMITIVES.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyPRIMITIVES.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyPRIMITIVES.h</FilePath>
             </File>
           </Files>
         </Group>
