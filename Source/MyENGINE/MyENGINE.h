@@ -1,4 +1,8 @@
 #pragma once
-#include "MySYNTH.h"
+#include "MyAUDIO.h"
+#include "MySYNTH.h"    
 #include "MySONG.h"
+#include "MyCOLLISIONS.h"
+
+
 

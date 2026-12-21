@@ -1,6 +1,6 @@
+#include "LPC17xx.h"
 #include <stdio.h>
 #include <assert.h>
-#include "LPC17xx.h"
 
 int fputc(int ch, FILE *f) {
     (void)f;
@@ -43,10 +43,10 @@ int main (void) {
 	SystemInit();  												// System Initialization (i.e., PLL)
   
 	// MySONG_init();
-	// MySONG_play(songtitle_my_rabbies_ronnies.song, songtitle_my_rabbies_ronnies.song_len, songtitle_my_rabbies_ronnies.song_bpm*4, true);
-	// MySONG_play_song(&songtitle_my_rabbies_ronnies, true);
+	// MySONG_play(songtitle_super_mario.song, songtitle_super_mario.song_len, songtitle_super_mario.song_bpm*2, true);
+	// MySONG_play_song(&songtitle_super_mario, true);
 	
-	MyCOLLISIONS_run_test_suite();
+	// MyCOLLISIONS_run_test_suite();
 	
 	// MySYNTH_init();
 	// MySYNTH_play_note(440, 1000);
