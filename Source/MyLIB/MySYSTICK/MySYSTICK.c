@@ -1,6 +1,7 @@
 #include "LPC17xx.h"
 #include "MySYSTICK.h"
 #include <stddef.h>
+#include <stdbool.h>
 
 #define SystemCoreClock 100000000
 

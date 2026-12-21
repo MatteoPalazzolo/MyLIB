@@ -23,29 +23,17 @@ void __aeabi_assert(const char *expr, const char *file, int line) {
 extern uint8_t ScaleFlag; // <- ScaleFlag needs to visible in order for the emulator to find the symbol (can be placed also inside system_LPC17xx.h but since it is RO, it needs more work)
 #endif
 
-#define BG_COLOR RGB_HEX(0x1b5da8)
-#define TX_COLOR RGB_HEX(0xe0f7ff)
-#define LN_COLOR RGB_HEX(0xcccccc)
-#define CELL_LINE_COLOR RGB_HEX(0x0e6ba8)
-#define CELL_FILL_COLOR RGB_HEX(0xd2f3fa)
-
-
-
 /*----------------------------------------------------------------------------
   Main Program
  *----------------------------------------------------------------------------*/
 
-static void sync_handler(void) {
-	ITM_SendChar('S');
-}
-static void interrupt_handler(void) {
-	ITM_SendChar('I');
-}
-
 int main (void) {
-  	
-	SystemInit();  												// System Initialization (i.e., PLL)
-  
+
+	SystemInit();
+	MySYSTICK_wait(1000, MYSYSTICK_MS_TIMESCALE);
+	// for (volatile uint32_t i = 0; i < 10000000; i++);
+	printf("I guess bro\n");
+	
 	// MySONG_init();
 	// MySONG_play(songtitle_super_mario.song, songtitle_super_mario.song_len, songtitle_super_mario.song_bpm*2, true);
 	// MySONG_play_song(&songtitle_super_mario, true);
@@ -66,7 +54,6 @@ int main (void) {
 	// GUI_TextWrap(150, 280, (uint8_t *) " touch here : 1 sec to clear ", Black, Red);
 	
 	// MyLED_init();
-	// printf("i guess bro\n");
 	
 	// MyBUTTON_init(MyBUTTON_KEY1, 0 /*MyBUTTON_KEY1*/);
 	// MyBUTTON_bind(MyBUTTON_KEY1, MyBUTTON_ONCLICK  , on_button_click);
@@ -101,6 +88,7 @@ int main (void) {
 	
 	MyTIME_start_vtimer(sync_vtimer);
 	MyTIME_start_vtimer(interrupt_vtimer);
+	*/
 	
 	while (1) {
 		// HandleEvents // OPTIONAL
@@ -110,6 +98,5 @@ int main (void) {
 		__ASM("wfi");
 	}
 	
-	*/
 }
 
