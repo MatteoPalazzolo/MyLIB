@@ -43,6 +43,13 @@
 /* Colore sentinella per trasparenza (sprite e testo/sfondo) */
 #define UI_TRANSPARENT       RGB_HEX(0xFF00FFu)
 
+typedef uint16_t MyGRAPHICS_color_t;
+typedef uint16_t MyGRAPHICS_palette_t[16];
+
+typedef enum {
+	MyGRAPHICS_FONT_SYSTEM = 0,
+	MyGRAPHICS_FONT_GOTHIC,
+} MyGRAPHICS_font_t;
 
 typedef enum {
     UI_ALIGN_LEFT = 0,

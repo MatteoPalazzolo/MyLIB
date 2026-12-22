@@ -30,8 +30,8 @@ extern uint8_t ScaleFlag; // <- ScaleFlag needs to visible in order for the emul
 int main (void) {
 
 	SystemInit();
-	MySYSTICK_wait(1000, MYSYSTICK_MS_TIMESCALE);
-	// for (volatile uint32_t i = 0; i < 10000000; i++);
+	// MySYSTICK_wait(1000, MYSYSTICK_MS_TIMESCALE);
+	for (volatile uint32_t i = 0; i < 10000000; i++);
 	printf("I guess bro\n");
 	
 	// MySONG_init();
@@ -71,24 +71,6 @@ int main (void) {
 	// MyTIMER_set_match(MyTIMER_T1, MyTIMER_MR0, 2000 /*  2s */, MyTIMER_MODE_INT | MyTIMER_MODE_RESET | MyTIMER_MODE_STOP, commit_world);
 	
 	// UI_RunTestSuite();
-
-	/*
-	MyTIME_vtimer_t sync_vtimer = MyTIME_create_vtimer(
-		MYTIME_SYNC,
-		true,
-		2,
-		sync_handler
-	);
-	MyTIME_vtimer_t interrupt_vtimer = MyTIME_create_vtimer(
-		MYTIME_INTERRUPT,
-		true,
-		2,
-		interrupt_handler
-	);
-	
-	MyTIME_start_vtimer(sync_vtimer);
-	MyTIME_start_vtimer(interrupt_vtimer);
-	*/
 	
 	while (1) {
 		// HandleEvents // OPTIONAL

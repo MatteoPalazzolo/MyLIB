@@ -656,6 +656,11 @@
               <FilePath>.\Source\MyLIB\MyGRAPHICS\MyGRAPHICS_test_suite.c</FilePath>
             </File>
             <File>
+              <FileName>MyGRAPHICS_test_suite.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyGRAPHICS\MyGRAPHICS_test_suite.h</FilePath>
+            </File>
+            <File>
               <FileName>MyGRAPHICS.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Source\MyLIB\MyGRAPHICS\MyGRAPHICS.c</FilePath>
@@ -1452,6 +1457,11 @@
               <FileName>MyGRAPHICS_test_suite.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Source\MyLIB\MyGRAPHICS\MyGRAPHICS_test_suite.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyGRAPHICS_test_suite.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyGRAPHICS\MyGRAPHICS_test_suite.h</FilePath>
             </File>
             <File>
               <FileName>MyGRAPHICS.c</FileName>
