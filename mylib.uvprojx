@@ -520,6 +520,11 @@
               <FileType>5</FileType>
               <FilePath>.\Source\MyENGINE\MyRENDERING\MyRENDERING.h</FilePath>
             </File>
+            <File>
+              <FileName>my_rendering_tests.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\my_rendering_tests.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -931,11 +936,11 @@
             <UseTargetDll>1</UseTargetDll>
             <UseExternalTool>0</UseExternalTool>
             <RunIndependent>0</RunIndependent>
-            <UpdateFlashBeforeDebugging>0</UpdateFlashBeforeDebugging>
+            <UpdateFlashBeforeDebugging>1</UpdateFlashBeforeDebugging>
             <Capability>1</Capability>
             <DriverSelection>4096</DriverSelection>
           </Flash1>
-          <bUseTDR>0</bUseTDR>
+          <bUseTDR>1</bUseTDR>
           <Flash2>BIN\UL2CM3.DLL</Flash2>
           <Flash3>"" ()</Flash3>
           <Flash4></Flash4>
@@ -1317,6 +1322,11 @@
               <FileName>MyRENDERING.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Source\MyENGINE\MyRENDERING\MyRENDERING.h</FilePath>
+            </File>
+            <File>
+              <FileName>my_rendering_tests.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\my_rendering_tests.c</FilePath>
             </File>
           </Files>
         </Group>

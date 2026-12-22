@@ -49,6 +49,7 @@ typedef struct {
 } MyTIMER_state_t;
 
 typedef void (*MyTIMER_callback_t)(MyTIMER_handle_t*, MyTIMER_match_id_t);
+typedef void *type_name;
 
 /* Recupero dell'handle + inizializzazione */
 MyTIMER_handle_t *MyTIMER_get_handle(MyTIMER_id_t id);

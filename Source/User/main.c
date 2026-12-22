@@ -26,13 +26,16 @@ extern uint8_t ScaleFlag; // <- ScaleFlag needs to visible in order for the emul
 /*----------------------------------------------------------------------------
   Main Program
  *----------------------------------------------------------------------------*/
+extern void UI_Test_Clear1Sec(void);
+
 
 int main (void) {
 
 	SystemInit();
-	MySYSTICK_wait(1000, MYSYSTICK_MS_TIMESCALE);
-	// for (volatile uint32_t i = 0; i < 10000000; i++);
+	//MySYSTICK_wait(1000, MYSYSTICK_MS_TIMESCALE);
+	//for (volatile uint32_t i = 0; i < 10000000; i++);
 	printf("I guess bro\n");
+	UI_Test_Clear1Sec();
 	
 	// MySONG_init();
 	// MySONG_play(songtitle_super_mario.song, songtitle_super_mario.song_len, songtitle_super_mario.song_bpm*2, true);
