@@ -10,6 +10,8 @@ typedef enum : uint8_t {
     MYRIT_CLK_DIV8 = 0b11U 		// 12.5MHz 0b11: CCLK/8
 } MyRIT_clock_divider_t;
 
+
+
 void MyRIT_init(MyRIT_clock_divider_t clock_divider);
 
 void MyRIT_start(void);

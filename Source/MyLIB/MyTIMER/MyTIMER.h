@@ -27,12 +27,6 @@ typedef enum {
 } MyTIMER_interrupt_flag_t;
 
 typedef enum {
-	MICROSECONDS = 1000000,
-	MILLISECONDS = 1000,
-	SECONDS = 1
-} MyTIMER_timescale_t;
-
-typedef enum {
 	FULL = 1,
 	HALF = 2,
 	FORTH = 0,
@@ -45,16 +39,14 @@ typedef struct timer_ctx MyTIMER_handle_t;
 typedef struct {
 	bool initialized;
 	bool running;
-	bool paused;
 } MyTIMER_state_t;
-
-typedef void (*MyTIMER_callback_t)(MyTIMER_handle_t*, MyTIMER_match_id_t);
 
 /* Recupero dell'handle + inizializzazione */
 MyTIMER_handle_t *MyTIMER_get_handle(MyTIMER_id_t id);
 
 /* Imposta la timescale a cui opera il timer */
-MyLIB_err_t MyTIMER_init_timescale(MyTIMER_handle_t *handle, MyTIMER_timescale_t time_scale, MyTIMER_divider_t divider);
+MyLIB_err_t MyTIMER_set_timescale_unit(MyTIMER_handle_t *handle, MyLIB_timescale_t timescale, MyTIMER_divider_t divider);
+MyLIB_err_t MyTIMER_set_timescale_raw(MyTIMER_handle_t *handle, uint32_t prescaler, MyTIMER_divider_t divider);
 
 /* Imposta uno degli interrupt del timer. Il timer viene fermato quando questa funzione viene eseguita*/
 MyLIB_err_t MyTIMER_init_match(
@@ -64,13 +56,15 @@ MyLIB_err_t MyTIMER_init_match(
 	uint8_t interrupt_flags
 );
 
-MyLIB_err_t MyTIMER_set_match_callback(MyTIMER_handle_t *handle, MyTIMER_match_id_t match_id, MyTIMER_callback_t callback);
+MyLIB_err_t MyTIMER_set_match_callback(MyTIMER_handle_t *handle, MyTIMER_match_id_t match_id, void_callback_t callback);
 
-/* Riavvia il timer se già avviato */
+/** NO RESET **/
 MyLIB_err_t MyTIMER_start(MyTIMER_handle_t *handle);
-MyLIB_err_t MyTIMER_pause(MyTIMER_handle_t *handle);
-MyLIB_err_t MyTIMER_resume(MyTIMER_handle_t *handle);
+/** NO RESET **/
 MyLIB_err_t MyTIMER_stop(MyTIMER_handle_t *handle);
+MyLIB_err_t MyTIMER_reset(MyTIMER_handle_t *handle);
+/** RESET + START **/
+MyLIB_err_t MyTIMER_restart(MyTIMER_handle_t *handle);
 
 MyTIMER_state_t MyTIMER_get_state(MyTIMER_handle_t *handle);
 

@@ -52,7 +52,8 @@ static void _MyTIME_handle_vtimer_callback(MyTIME_vtimer_t vtimer) {
 }
 
 static void _MyTIME_handle_callbacks_interrupt(void) {
-	uint32_t current_time_ms = MySYSTICK_get_time(MYSYSTICK_MS_TIMESCALE);
+	MySYSTICK_handle_t *handle = MySYSTICK_get_handle();
+	uint32_t current_time_ms = MySYSTICK_get_time(handle, MYLIB_MILLISECONDS);
 	for (int i = 0; i < max_active_counter; i++) {
 		uint32_t elapsed = current_time_ms - vtimers_obj_pool[i].start_time;
 		if (vtimers_obj_pool[i].active && vtimers_obj_pool[i].running && vtimers_obj_pool[i].mode == MYTIME_INTERRUPT && vtimers_obj_pool[i].interval >= elapsed) {
@@ -61,14 +62,15 @@ static void _MyTIME_handle_callbacks_interrupt(void) {
 	}
 }
 static void _MyTIME_handle_callbacks_sync(void) {
-	uint32_t current_time_ms = MySYSTICK_get_time(MYSYSTICK_MS_TIMESCALE);
+	MySYSTICK_handle_t *handle = MySYSTICK_get_handle();
+	uint32_t current_time_ms = MySYSTICK_get_time(handle, MYLIB_MILLISECONDS);
 	uint32_t execution_time_ms = 0;
 	for (int i = 0; i < max_active_counter; i++) {
 		uint32_t elapsed = current_time_ms - vtimers_obj_pool[i].start_time;
 		if (vtimers_obj_pool[i].active && vtimers_obj_pool[i].running && vtimers_obj_pool[i].mode == MYTIME_SYNC && elapsed >= vtimers_obj_pool[i].interval) {
-			uint32_t time_ms_before = MySYSTICK_get_time(MYSYSTICK_MS_TIMESCALE);
+			uint32_t time_ms_before = MySYSTICK_get_time(handle, MYLIB_MILLISECONDS);
 			_MyTIME_handle_vtimer_callback(&(vtimers_obj_pool[i]));
-			execution_time_ms += (MySYSTICK_get_time(MYSYSTICK_MS_TIMESCALE) - time_ms_before);
+			execution_time_ms += (MySYSTICK_get_time(handle, MYLIB_MILLISECONDS) - time_ms_before);
 			if (execution_time_ms >= MYTIME_MAX_CALLBACK_EXECUTION_TIME_MS) return;
 		}
 	}
@@ -104,7 +106,8 @@ MyLIB_err_t MyTIME_destroy_vtimer(MyTIME_vtimer_t vtimer) {
 }
 
 MyLIB_err_t MyTIME_start_vtimer(MyTIME_vtimer_t vtimer) {
-	vtimer->start_time = MySYSTICK_get_time(MYSYSTICK_MS_TIMESCALE);
+	MySYSTICK_handle_t *handle = MySYSTICK_get_handle();
+	vtimer->start_time = MySYSTICK_get_time(handle, MYLIB_MILLISECONDS);
 	vtimer->running = true;
 	return MYLIB_OK;
 }
@@ -118,7 +121,8 @@ static uint32_t previous_frame_time_ms = 0;
 static uint32_t delta_time;
 
 void MyTIME_sync_handler(void) {
-	uint32_t current_time_ms = MySYSTICK_get_time(MYSYSTICK_MS_TIMESCALE);
+	MySYSTICK_handle_t *handle = MySYSTICK_get_handle();
+	uint32_t current_time_ms = MySYSTICK_get_time(handle, MYLIB_MILLISECONDS);
 	delta_time = current_time_ms - previous_frame_time_ms;
 	previous_frame_time_ms = current_time_ms;
 	_MyTIME_handle_callbacks_sync();

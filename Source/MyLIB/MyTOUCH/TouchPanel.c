@@ -23,7 +23,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "GLCD.h"
 #include "MyGRAPHICS.h"
-#include "MyTOUCH.h"
+#include "TouchPanel.h"
 
 
 /* Private variables ---------------------------------------------------------*/

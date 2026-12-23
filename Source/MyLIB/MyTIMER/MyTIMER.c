@@ -3,11 +3,9 @@
 #include <stdbool.h>
 #include "LPC17xx.h"
 
-#define CORE_CLOCK_SPEED 100000000
-
 typedef struct interrupt_ctx {
 	volatile uint32_t *interrupt_register; // Registro dell'interrupt (MR0-MR3)
-	MyTIMER_callback_t callback;
+	void_callback_t callback;
 } interrupt_ctx_t ;
 
 struct timer_ctx {
@@ -19,8 +17,6 @@ struct timer_ctx {
 	interrupt_ctx_t interrupts[MYTIMER_NUM_INTERRUPTS];
 	
 	bool initialized;
-	volatile bool running;
-	volatile bool paused;
 };
 
 static struct timer_ctx timers[] = {
@@ -48,10 +44,7 @@ static struct timer_ctx timers[] = {
 				.callback = NULL
 			}
 		},
-		
-		.initialized = false,
-		.running = false,
-		.paused = false
+		.initialized = false
 	},
 	{
 		.timer_register_struct = LPC_TIM1,
@@ -77,10 +70,7 @@ static struct timer_ctx timers[] = {
 				.callback = NULL
 			}
 		},
-		
-		.initialized = false,
-		.running = false,
-		.paused = false
+		.initialized = false
 	},
 	{
 		.timer_register_struct = LPC_TIM2,
@@ -106,10 +96,7 @@ static struct timer_ctx timers[] = {
 				.callback = NULL
 			}
 		},
-		
-		.initialized = false,
-		.running = false,
-		.paused = false
+		.initialized = false
 	},
 	{
 		.timer_register_struct = LPC_TIM3,
@@ -135,14 +122,11 @@ static struct timer_ctx timers[] = {
 				.callback = NULL
 			}
 		},
-		
-		.initialized = false,
-		.running = false,
-		.paused = false
+		.initialized = false
 	}
 };
 
-void _MyTIMER_init(MyTIMER_handle_t *handle) {
+static void _MyTIMER_init(MyTIMER_handle_t *handle) {
 	LPC_SC->PCONP |= handle->pcomp_bitmask; // Power up timer
 	handle->timer_register_struct->TCR = (1UL << 1); // Reset timer (bit 1 = 1) e stop timer (bit 0 = 0)
 	handle->timer_register_struct->CTCR = 0; // Inizializza il timer in timer mode
@@ -154,15 +138,35 @@ void _MyTIMER_init(MyTIMER_handle_t *handle) {
 	NVIC_ClearPendingIRQ(handle->irq_ptr); // Rimuove gli IRQ rimanenti
 }
 
-void _MyTIMER_reset(MyTIMER_handle_t *handle) {
+static void _MyTIMER_reset(MyTIMER_handle_t *handle) {
+	NVIC_DisableIRQ(handle->irq_ptr); // Disabilita gli interrupt
 	handle->timer_register_struct->TCR = (1UL << 1); // Reset timer (bit 1 = 1) e stop timer (bit 0 = 0)
 	// Clear degli interrupt (bit 0-5)
+	handle->timer_register_struct->TCR = 0; // Rilascia il bit di reset
+	handle->timer_register_struct->TC = 0;
+	handle->timer_register_struct->PC = 0;
+	
 	handle->timer_register_struct->IR = (1UL) | (1UL << 1) | (1UL << 2) | (1UL << 3) | (1UL << 4) | (1UL << 5);
 	handle->timer_register_struct->MCR = 0; // Disabilita tutti gli interrupt
+	
 	NVIC_ClearPendingIRQ(handle->irq_ptr); // Rimuove gli IRQ rimanenti
+	NVIC_EnableIRQ(handle->irq_ptr); // Abilita gli interrupt
+}
+static void _MyTIMER_reset_no_interrupt(MyTIMER_handle_t *handle) {
+	NVIC_DisableIRQ(handle->irq_ptr); // Disabilita gli interrupt
+	handle->timer_register_struct->TCR = (1UL << 1); // Reset timer (bit 1 = 1) e stop timer (bit 0 = 0)
+	// Clear degli interrupt (bit 0-5)
+	handle->timer_register_struct->TCR = 0; // Rilascia il bit di reset
+	handle->timer_register_struct->TC = 0;
+	handle->timer_register_struct->PC = 0;
+	
+	handle->timer_register_struct->IR = (1UL) | (1UL << 1) | (1UL << 2) | (1UL << 3) | (1UL << 4) | (1UL << 5);
+	
+	NVIC_ClearPendingIRQ(handle->irq_ptr); // Rimuove gli IRQ rimanenti
+	NVIC_EnableIRQ(handle->irq_ptr); // Abilita gli interrupt
 }
 
-void _MyTIMER_stop(MyTIMER_handle_t *handle) {
+static void _MyTIMER_stop(MyTIMER_handle_t *handle) {
 	handle->timer_register_struct->TCR = (1UL << 1); // Reset timer (bit 1 = 1) e stop timer (bit 0 = 0)
 	// Clear degli interrupt (bit 0-5)
 	handle->timer_register_struct->IR = (1UL) | (1UL << 1) | (1UL << 2) | (1UL << 3) | (1UL << 4) | (1UL << 5);
@@ -179,7 +183,7 @@ MyTIMER_handle_t *MyTIMER_get_handle(MyTIMER_id_t id) {
 	return handle;
 };
 
-MyLIB_err_t MyTIMER_init_timescale(MyTIMER_handle_t *handle, MyTIMER_timescale_t time_scale, MyTIMER_divider_t divider) {
+MyLIB_err_t MyTIMER_set_timescale_unit(MyTIMER_handle_t *handle, MyLIB_timescale_t timescale, MyTIMER_divider_t divider) {
 	uint32_t clk_div;
     switch (divider) {
         case FULL:   clk_div = 1U; break;
@@ -189,17 +193,26 @@ MyLIB_err_t MyTIMER_init_timescale(MyTIMER_handle_t *handle, MyTIMER_timescale_t
         default:     return MYLIB_ERR_INVALID_ARG;
     }
 	
-	uint32_t pclk = CORE_CLOCK_SPEED / clk_div;
-    if (pclk < (uint32_t)time_scale) {
+	uint32_t pclk = SystemCoreClock / clk_div;
+    if (pclk < (uint32_t)timescale) {
         return MYLIB_ERR_INVALID_ARG;
     }
-    uint32_t pr_value = (pclk / (uint32_t)time_scale) - 1U;
+    uint32_t pr_value = (pclk / (uint32_t)timescale) - 1U;
 	
-	if (handle->running || handle->paused) {
-		_MyTIMER_reset(handle);
-		handle->running = false;
-		handle->paused = false;
-	}
+	return MyTIMER_set_timescale_raw(handle, pr_value, divider);
+}
+
+MyLIB_err_t MyTIMER_set_timescale_raw(MyTIMER_handle_t *handle, uint32_t prescaler, MyTIMER_divider_t divider) {
+	uint32_t clk_div;
+    switch (divider) {
+        case FULL:   clk_div = 1U; break;
+        case HALF:   clk_div = 2U; break;
+        case FORTH:  clk_div = 4U; break;
+        case EIGHTH: clk_div = 8U; break;
+        default:     return MYLIB_ERR_INVALID_ARG;
+    }
+	
+    _MyTIMER_reset(handle);
 	
 	uint32_t shift = handle->pclk_divider_bit_pos;
     uint32_t reg   = *handle->pclk_divider_ptr;
@@ -207,7 +220,7 @@ MyLIB_err_t MyTIMER_init_timescale(MyTIMER_handle_t *handle, MyTIMER_timescale_t
     reg |=  ((uint32_t)divider << shift);
     *handle->pclk_divider_ptr = reg;
 	
-	handle->timer_register_struct->PR = pr_value;
+	handle->timer_register_struct->PR = prescaler;
 	return MYLIB_OK;
 }
 
@@ -227,11 +240,7 @@ MyLIB_err_t MyTIMER_init_match(
 		return MYLIB_ERR_INVALID_ARG;
 	}
 	
-	if (handle->running || handle->paused) {
-		_MyTIMER_stop(handle);
-		handle->running = false;
-		handle->paused = false;
-	}
+	_MyTIMER_reset_no_interrupt(handle);
 	
 	uint32_t mask = (uint32_t)0b111 << mask_pos;
 	handle->timer_register_struct->MCR = (handle->timer_register_struct->MCR & ~mask) |
@@ -242,55 +251,38 @@ MyLIB_err_t MyTIMER_init_match(
 	return MYLIB_OK;
 }
 
-MyLIB_err_t MyTIMER_set_match_callback(MyTIMER_handle_t *handle, MyTIMER_match_id_t match_id, MyTIMER_callback_t callback) {
+MyLIB_err_t MyTIMER_set_match_callback(MyTIMER_handle_t *handle, MyTIMER_match_id_t match_id, void_callback_t callback) {
 	if (match_id < 0 || match_id >= MYTIMER_NUM_INTERRUPTS) return MYLIB_ERR_INVALID_ARG;
 	handle->interrupts[match_id].callback = callback;
 	return MYLIB_OK;
 }
 
 MyLIB_err_t MyTIMER_start(MyTIMER_handle_t *handle) {
-	if (handle->running || handle->paused) {
-		_MyTIMER_stop(handle);
-		handle->running = false;
-		handle->paused = false;
-	}
 	handle->timer_register_struct->TCR = (1 << 0); // Timer start (bit 0 = 1)
-	handle->running = true;
 	return MYLIB_OK;
 }
-MyLIB_err_t MyTIMER_pause(MyTIMER_handle_t *handle) {
-	if (!handle->running) return MYLIB_OK;
-	if (handle->paused) return MYLIB_OK;
-	handle->timer_register_struct->TCR = 0; // Timer pause (bit 0 = 0)
-	handle->paused = true;
-	return MYLIB_OK;
-}
-MyLIB_err_t MyTIMER_resume(MyTIMER_handle_t *handle) {
-	if (!handle->running) return MYLIB_OK;
-	if (!handle->paused) return MYLIB_OK;
-	handle->timer_register_struct->TCR = (1 << 0); // Timer start (bit 0 = 1)
-	handle->paused = false;
-	return MYLIB_OK;
-}
-
 MyLIB_err_t MyTIMER_stop(MyTIMER_handle_t *handle) {
-	if (!handle->running) return MYLIB_OK;
-	_MyTIMER_stop(handle);
-	handle->running = false;
-	handle->paused = false;
+	handle->timer_register_struct->TCR = 0; // Timer pause (bit 0 = 0)
+	return MYLIB_OK;
+}
+MyLIB_err_t MyTIMER_reset(MyTIMER_handle_t *handle) {
+	_MyTIMER_reset_no_interrupt(handle);
+	return MYLIB_OK;
+}
+MyLIB_err_t MyTIMER_restart(MyTIMER_handle_t *handle) {
+	_MyTIMER_reset_no_interrupt(handle);
+	handle->timer_register_struct->TCR = (1 << 0); // Timer start (bit 0 = 1)
 	return MYLIB_OK;
 }
 
 void MyTIMER_handle_interrupt(MyTIMER_handle_t *handle) {
 	int i;
 	for (i = 0; i < MYTIMER_NUM_INTERRUPTS; i++) {
-		if ((handle->timer_register_struct->IR >> i) & 1) {
-			if (handle->interrupts[i].callback != NULL) handle->interrupts[i].callback(handle, (MyTIMER_match_id_t)i);
-			handle->timer_register_struct->IR = (1UL << i);
-			uint8_t stop_flag_pos = (i * 3) + 2;
-			if ((handle->timer_register_struct->MCR >> stop_flag_pos) & 1) {
-				handle->running = false;
-				handle->paused = false;
+		uint32_t mask = (1UL << i);
+		if (handle->timer_register_struct->IR & mask) {
+			handle->timer_register_struct->IR = mask; // Clear del singolo interrupt (write-1-to-clear)
+			if (handle->interrupts[i].callback != NULL) {
+				handle->interrupts[i].callback();
 			}
 		}
 	}
@@ -299,8 +291,7 @@ void MyTIMER_handle_interrupt(MyTIMER_handle_t *handle) {
 MyTIMER_state_t MyTIMER_get_state(MyTIMER_handle_t *handle) {
 	return (MyTIMER_state_t){
 		.initialized = handle->initialized,
-		.paused = handle->paused,
-		.running = handle->running
+		.running = (handle->timer_register_struct->TCR) & 1
 	};
 }
 

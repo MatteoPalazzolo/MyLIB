@@ -81,8 +81,8 @@ static void play_current_note(void) {
     MyTIMER_start(s_timer);
 }
 
-static void music_callback(struct timer_ctx *timer, MyTIMER_match_id_t match_id) {
-	MyTIMER_stop(timer);
+static void music_callback() {
+	MyTIMER_stop(s_timer);
 	
     if (!s_playing || s_song == NULL) return;
 
@@ -113,7 +113,7 @@ void MySONG_play(const MySONG_chunk_t *song_start, uint32_t song_len, uint16_t b
 	// if no timer, get one
     if (s_timer == NULL) {
         s_timer = MyTIMER_get_handle(0);
-        MyTIMER_init_timescale(s_timer, MILLISECONDS, FULL);
+        MyTIMER_set_timescale_unit(s_timer, MYLIB_MILLISECONDS, FULL);
         MyTIMER_set_match_callback(s_timer, INTERRUPT_0, music_callback);
     } 
     // ensure timer is not running during params update

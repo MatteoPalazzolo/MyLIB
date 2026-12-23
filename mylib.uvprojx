@@ -613,21 +613,6 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>MyLIB/MyEVENTS</GroupName>
-          <Files>
-            <File>
-              <FileName>MyEVENTS.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\MyLIB\MyEVENTS\MyEVENTS.c</FilePath>
-            </File>
-            <File>
-              <FileName>MyEVENTS.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\MyLIB\MyEVENTS\MyEVENTS.h</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
           <GroupName>MyLIB/MyGRAPHICS</GroupName>
           <Files>
             <File>
@@ -730,6 +715,16 @@
               <FileType>5</FileType>
               <FilePath>.\Source\MyLIB\MySYSTICK\MySYSTICK.h</FilePath>
             </File>
+            <File>
+              <FileName>MySYSTICK_test_suite.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MySYSTICK\MySYSTICK_test_suite.c</FilePath>
+            </File>
+            <File>
+              <FileName>MySYSTICK_test_suite.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MySYSTICK\MySYSTICK_test_suite.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -761,14 +756,19 @@
           <GroupName>MyLIB/MyTOUCH</GroupName>
           <Files>
             <File>
-              <FileName>MyTOUCH.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\MyLIB\MyTOUCH\MyTOUCH.h</FilePath>
-            </File>
-            <File>
               <FileName>TouchPanel.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Source\MyLIB\MyTOUCH\TouchPanel.c</FilePath>
+            </File>
+            <File>
+              <FileName>TouchPanel.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyTOUCH\TouchPanel.h</FilePath>
+            </File>
+            <File>
+              <FileName>MyTOUCH.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyTOUCH\MyTOUCH.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -1411,21 +1411,6 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>MyLIB/MyEVENTS</GroupName>
-          <Files>
-            <File>
-              <FileName>MyEVENTS.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\MyLIB\MyEVENTS\MyEVENTS.c</FilePath>
-            </File>
-            <File>
-              <FileName>MyEVENTS.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\MyLIB\MyEVENTS\MyEVENTS.h</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
           <GroupName>MyLIB/MyGRAPHICS</GroupName>
           <Files>
             <File>
@@ -1528,6 +1513,16 @@
               <FileType>5</FileType>
               <FilePath>.\Source\MyLIB\MySYSTICK\MySYSTICK.h</FilePath>
             </File>
+            <File>
+              <FileName>MySYSTICK_test_suite.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyLIB\MySYSTICK\MySYSTICK_test_suite.c</FilePath>
+            </File>
+            <File>
+              <FileName>MySYSTICK_test_suite.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MySYSTICK\MySYSTICK_test_suite.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -1559,14 +1554,19 @@
           <GroupName>MyLIB/MyTOUCH</GroupName>
           <Files>
             <File>
-              <FileName>MyTOUCH.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\MyLIB\MyTOUCH\MyTOUCH.h</FilePath>
-            </File>
-            <File>
               <FileName>TouchPanel.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Source\MyLIB\MyTOUCH\TouchPanel.c</FilePath>
+            </File>
+            <File>
+              <FileName>TouchPanel.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyTOUCH\TouchPanel.h</FilePath>
+            </File>
+            <File>
+              <FileName>MyTOUCH.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyTOUCH\MyTOUCH.h</FilePath>
             </File>
           </Files>
         </Group>
