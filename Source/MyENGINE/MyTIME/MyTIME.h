@@ -1,5 +1,5 @@
 #pragma once
-#include "MyLIB.h"
+#include "MyDRIVER.h"
 
 #define MYTIME_MAX_VTIMERS 32
 #define MYTIME_MAX_VTIMER_CALLBACKS 16

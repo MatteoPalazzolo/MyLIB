@@ -81,7 +81,7 @@ static void play_current_note(void) {
     MyTIMER_start(s_timer);
 }
 
-static void music_callback() {
+static void music_callback(void) {
 	MyTIMER_stop(s_timer);
 	
     if (!s_playing || s_song == NULL) return;
