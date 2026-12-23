@@ -18,6 +18,7 @@ void __aeabi_assert(const char *expr, const char *file, int line) {
 #include "MyENGINE.h"
 #include "MyCOLLISIONS_test_suite.h"
 #include "assets_songs.h"
+#include "MyOBJECT.h"
 
 #ifdef SIMULATOR
 extern uint8_t ScaleFlag; // <- ScaleFlag needs to visible in order for the emulator to find the symbol (can be placed also inside system_LPC17xx.h but since it is RO, it needs more work)
@@ -27,12 +28,46 @@ extern uint8_t ScaleFlag; // <- ScaleFlag needs to visible in order for the emul
   Main Program
  *----------------------------------------------------------------------------*/
 
+typedef enum {
+	LAYER_WALL 	  = (1U << 0),
+	LAYER_PLAYER  = (1U << 0),
+} MAIN_collision_layers;
+
 int main (void) {
 
 	SystemInit();
+	
 	// MySYSTICK_wait(1000, MYSYSTICK_MS_TIMESCALE);
-	for (volatile uint32_t i = 0; i < 10000000; i++);
-	printf("I guess bro\n");
+	//for (volatile uint32_t i = 0; i < 10000000; i++);
+	//printf("I guess bro\n");
+	
+	/* NOTES:
+	 * - DRAWABLE feels like a material
+	 * - COLLISIONS feels like a collision
+	 * - OBJECT looks good
+	 */
+	
+	MyDRAWABLE_drawable_t sprite = MyDRAWABLE_create_color(UI_COLOR_BLUE, 0);
+	
+	MyCOLLISIONS_collider_t rect = MyCOLLISIONS_make_rect(
+		(vec2_uint16_t){0, 0}, 
+		(vec2_uint16_t){16, 16},
+		LAYER_PLAYER, LAYER_WALL | LAYER_PLAYER
+    );
+
+    MyOBJECT_handle_t player = MyOBJECT_create(
+        (vec2_uint16_t){100, 100}, (vec2_uint16_t){100, 100}, &rect, &sprite
+    );
+
+    while (1) {	
+        MyOBJECT_move(player, (vec2_uint16_t){1,0});
+
+        // 2. Rendering (full redraw all'inizio)
+        // MyGRAPHICS_clear(COLOR_BLACK);
+        // MyOBJECTS_for_each(draw_object_cb, NULL);
+        // MyGRAPHICS_present();
+    
+	}
 	
 	// MySONG_init();
 	// MySONG_play(songtitle_super_mario.song, songtitle_super_mario.song_len, songtitle_super_mario.song_bpm*2, true);

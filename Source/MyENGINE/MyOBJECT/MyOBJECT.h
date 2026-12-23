@@ -1,0 +1,20 @@
+#pragma once
+#include "MyCOLLISIONS.h"
+#include "MyDRAWABLE.h"
+#include "MyCOMMON.h"
+
+#define MyOBJECT_MAX_OBJECTS 64
+
+typedef struct ctx_object *MyOBJECT_handle_t;
+
+MyOBJECT_handle_t MyOBJECT_create(
+	vec2_uint16_t pos,
+	vec2_uint16_t size,
+	MyCOLLISIONS_collider_t *collider,
+	MyDRAWABLE_drawable_t  *drawable
+);
+
+void MyOBJECT_set_pos(MyOBJECT_handle_t handle, vec2_uint16_t new_pos);
+void MyOBJECT_move(MyOBJECT_handle_t handle, vec2_uint16_t delta_pos);
+vec2_uint16_t MyOBJECT_get_pos(MyOBJECT_handle_t handle);
+

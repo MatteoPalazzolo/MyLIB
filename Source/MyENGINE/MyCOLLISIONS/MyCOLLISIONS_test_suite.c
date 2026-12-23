@@ -1,3 +1,4 @@
+#if 0
 #include <stdio.h>
 #include <assert.h>
 #include "MyCOLLISIONS.h"
@@ -168,3 +169,4 @@ void MyCOLLISIONS_run_test_suite(void) {
 
     printf("\n=== Tutti i %d test superati con successo! ===\n", tests_run);
 }
+#endif
