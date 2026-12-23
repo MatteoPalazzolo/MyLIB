@@ -25,7 +25,6 @@ static uint16_t free_stack_counter = 0;
 static uint16_t vtimers_free_stack[MYTIME_MAX_VTIMERS] = {};
 
 
-
 static MyTIME_vtimer_t _MyTIME_create_vtimer(
 	uint16_t idx,
 	MyTIME_vtimer_mode_t vtimer_mode,

@@ -101,7 +101,8 @@ static MyCOLLISIONS_rect_t aabb_from_center_radius(vec2_uint16_t center, uint16_
 }
 
 /* factories */
-MyCOLLISIONS_collider_t MyCOLLISIONS_make_rect(MyCOLLISIONS_rect_t rect, uint16_t layer, uint16_t mask) {
+MyCOLLISIONS_collider_t MyCOLLISIONS_make_rect(vec2_uint16_t pos, vec2_uint16_t size, uint16_t layer, uint16_t mask) {
+    MyCOLLISIONS_rect_t rect = { .pos = pos, .size = size };
     return (MyCOLLISIONS_collider_t){
         .shape = {
             .type = MYCOLLISIONS_SHAPE_RECT,
@@ -121,32 +122,34 @@ MyCOLLISIONS_collider_t MyCOLLISIONS_make_point(vec2_uint16_t point, uint16_t la
         },
         .aabb = {
             .pos  = point,
-            .size = { .x = 1, .y = 1 } /* evita che MyCOLLISIONS_is_rect_empty() lo consideri vuoto */
+            .size = { .x = 1, .y = 1 }
         },
         .layer = layer,
         .mask  = mask
     };
 }
 
-MyCOLLISIONS_collider_t MyCOLLISIONS_make_circle(MyCOLLISIONS_circle_t circle, uint16_t layer, uint16_t mask) {
+MyCOLLISIONS_collider_t MyCOLLISIONS_make_circle(vec2_uint16_t pos, uint16_t radius, uint16_t layer, uint16_t mask) {
+    MyCOLLISIONS_circle_t circle = { .pos = pos, .radius = radius };
     return (MyCOLLISIONS_collider_t){
         .shape = {
             .type = MYCOLLISIONS_SHAPE_CIRCLE,
             .data.circle = circle
         },
-        .aabb  = aabb_from_center_radius(circle.pos, circle.radius),
+        .aabb  = aabb_from_center_radius(pos, radius),
         .layer = layer,
         .mask  = mask
     };
 }
 
-MyCOLLISIONS_collider_t MyCOLLISIONS_make_diamond(MyCOLLISIONS_diamond_t diamond, uint16_t layer, uint16_t mask) {
+MyCOLLISIONS_collider_t MyCOLLISIONS_make_diamond(vec2_uint16_t pos, uint16_t radius, uint16_t layer, uint16_t mask) {
+    MyCOLLISIONS_diamond_t diamond = { .pos = pos, .radius = radius };
     return (MyCOLLISIONS_collider_t){
         .shape = {
             .type = MYCOLLISIONS_SHAPE_DIAMOND,
             .data.diamond = diamond
         },
-        .aabb  = aabb_from_center_radius(diamond.pos, diamond.radius),
+        .aabb  = aabb_from_center_radius(pos, radius),
         .layer = layer,
         .mask  = mask
     };

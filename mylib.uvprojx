@@ -341,7 +341,7 @@
               <MiscControls></MiscControls>
               <Define>NDEBUG</Define>
               <Undefine></Undefine>
-              <IncludePath>.\Source;.\Source\Assets;.\Source\CMSIS_core;.\Source\MyENGINE;.\Source\MyENGINE\MyAUDIO;.\Source\MyENGINE\MyCOLLISIONS;.\Source\MyENGINE\MyRENDERING;.\Source\MyENGINE\MyTIME;.\Source\MyENGINE\MyUTILS;.\Source\MyLIB;.\Source\MyLIB\MyADC;.\Source\MyLIB\MyBUTTON;.\Source\MyLIB\MyDAC;.\Source\MyLIB\MyEVENTS;.\Source\MyLIB\MyGRAPHICS;.\Source\MyLIB\MyJOYSTICK;.\Source\MyLIB\MyLED;.\Source\MyLIB\MyRIT;.\Source\MyLIB\MySYSTICK;.\Source\MyLIB\MyTIMER;.\Source\MyLIB\MyTOUCH;.\Source\System;.\Source\User</IncludePath>
+              <IncludePath>.\Source;.\Source\Assets;.\Source\CMSIS_core;.\Source\MyENGINE;.\Source\MyENGINE\MyAUDIO;.\Source\MyENGINE\MyCOLLISIONS;.\Source\MyENGINE\MyOBJECT;.\Source\MyENGINE\MyRENDERING;.\Source\MyENGINE\MyTIME;.\Source\MyENGINE\MyUTILS;.\Source\MyLIB;.\Source\MyLIB\MyADC;.\Source\MyLIB\MyBUTTON;.\Source\MyLIB\MyDAC;.\Source\MyLIB\MyEVENTS;.\Source\MyLIB\MyGRAPHICS;.\Source\MyLIB\MyJOYSTICK;.\Source\MyLIB\MyLED;.\Source\MyLIB\MyRIT;.\Source\MyLIB\MySYSTICK;.\Source\MyLIB\MyTIMER;.\Source\MyLIB\MyTOUCH;.\Source\System;.\Source\User</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -508,17 +508,47 @@
           </Files>
         </Group>
         <Group>
+          <GroupName>MyENGINE/MyOBJECT</GroupName>
+          <Files>
+            <File>
+              <FileName>MyOBJECT.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyENGINE\MyOBJECT\MyOBJECT.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyOBJECT.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyOBJECT\MyOBJECT.h</FilePath>
+            </File>
+            <File>
+              <FileName>MyOBJECT_internal.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyOBJECT\MyOBJECT_internal.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
           <GroupName>MyENGINE/MyRENDERING</GroupName>
           <Files>
             <File>
-              <FileName>MyRENDERING.c</FileName>
+              <FileName>MyDRAWABLE.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Source\MyENGINE\MyRENDERING\MyRENDERING.c</FilePath>
+              <FilePath>.\Source\MyENGINE\MyRENDERING\MyDRAWABLE.c</FilePath>
             </File>
             <File>
-              <FileName>MyRENDERING.h</FileName>
+              <FileName>MyDRAWABLE.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\Source\MyENGINE\MyRENDERING\MyRENDERING.h</FilePath>
+              <FilePath>.\Source\MyENGINE\MyRENDERING\MyDRAWABLE.h</FilePath>
+            </File>
+            <File>
+              <FileName>MyRENDERER.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyENGINE\MyRENDERING\MyRENDERER.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyRENDERER.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyRENDERING\MyRENDERER.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -639,6 +669,11 @@
               <FileName>MyGRAPHICS_test_suite.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Source\MyLIB\MyGRAPHICS\MyGRAPHICS_test_suite.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyGRAPHICS_test_suite.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyGRAPHICS\MyGRAPHICS_test_suite.h</FilePath>
             </File>
             <File>
               <FileName>MyGRAPHICS.c</FileName>
@@ -1139,7 +1174,7 @@
               <MiscControls></MiscControls>
               <Define>SIMULATOR</Define>
               <Undefine></Undefine>
-              <IncludePath>.\Source;.\Source\Assets;.\Source\CMSIS_core;.\Source\MyENGINE;.\Source\MyENGINE\MyAUDIO;.\Source\MyENGINE\MyCOLLISIONS;.\Source\MyENGINE\MyRENDERING;.\Source\MyENGINE\MyTIME;.\Source\MyENGINE\MyUTILS;.\Source\MyLIB;.\Source\MyLIB\MyADC;.\Source\MyLIB\MyBUTTON;.\Source\MyLIB\MyDAC;.\Source\MyLIB\MyEVENTS;.\Source\MyLIB\MyGRAPHICS;.\Source\MyLIB\MyJOYSTICK;.\Source\MyLIB\MyLED;.\Source\MyLIB\MyRIT;.\Source\MyLIB\MySYSTICK;.\Source\MyLIB\MyTIMER;.\Source\MyLIB\MyTOUCH;.\Source\System;.\Source\User</IncludePath>
+              <IncludePath>.\Source;.\Source\Assets;.\Source\CMSIS_core;.\Source\MyENGINE;.\Source\MyENGINE\MyAUDIO;.\Source\MyENGINE\MyCOLLISIONS;.\Source\MyENGINE\MyOBJECT;.\Source\MyENGINE\MyRENDERING;.\Source\MyENGINE\MyTIME;.\Source\MyENGINE\MyUTILS;.\Source\MyLIB;.\Source\MyLIB\MyADC;.\Source\MyLIB\MyBUTTON;.\Source\MyLIB\MyDAC;.\Source\MyLIB\MyEVENTS;.\Source\MyLIB\MyGRAPHICS;.\Source\MyLIB\MyJOYSTICK;.\Source\MyLIB\MyLED;.\Source\MyLIB\MyRIT;.\Source\MyLIB\MySYSTICK;.\Source\MyLIB\MyTIMER;.\Source\MyLIB\MyTOUCH;.\Source\System;.\Source\User</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -1306,17 +1341,47 @@
           </Files>
         </Group>
         <Group>
+          <GroupName>MyENGINE/MyOBJECT</GroupName>
+          <Files>
+            <File>
+              <FileName>MyOBJECT.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyENGINE\MyOBJECT\MyOBJECT.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyOBJECT.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyOBJECT\MyOBJECT.h</FilePath>
+            </File>
+            <File>
+              <FileName>MyOBJECT_internal.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyOBJECT\MyOBJECT_internal.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
           <GroupName>MyENGINE/MyRENDERING</GroupName>
           <Files>
             <File>
-              <FileName>MyRENDERING.c</FileName>
+              <FileName>MyDRAWABLE.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Source\MyENGINE\MyRENDERING\MyRENDERING.c</FilePath>
+              <FilePath>.\Source\MyENGINE\MyRENDERING\MyDRAWABLE.c</FilePath>
             </File>
             <File>
-              <FileName>MyRENDERING.h</FileName>
+              <FileName>MyDRAWABLE.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\Source\MyENGINE\MyRENDERING\MyRENDERING.h</FilePath>
+              <FilePath>.\Source\MyENGINE\MyRENDERING\MyDRAWABLE.h</FilePath>
+            </File>
+            <File>
+              <FileName>MyRENDERER.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyENGINE\MyRENDERING\MyRENDERER.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyRENDERER.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyRENDERING\MyRENDERER.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -1437,6 +1502,11 @@
               <FileName>MyGRAPHICS_test_suite.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Source\MyLIB\MyGRAPHICS\MyGRAPHICS_test_suite.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyGRAPHICS_test_suite.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyLIB\MyGRAPHICS\MyGRAPHICS_test_suite.h</FilePath>
             </File>
             <File>
               <FileName>MyGRAPHICS.c</FileName>

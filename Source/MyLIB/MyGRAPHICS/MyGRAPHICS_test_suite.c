@@ -1,3 +1,4 @@
+#include "MyGRAPHICS_test_suite.h"
 #include "MyGRAPHICS.h"
 #include <stdint.h>
 #include <stddef.h>
