@@ -126,6 +126,8 @@ int main (void) {
 		// HandleMovementsAndCollisions
 		
 		MyRENDERER_render();
+		
+		break;
 		__ASM("wfi");
 	}
 	

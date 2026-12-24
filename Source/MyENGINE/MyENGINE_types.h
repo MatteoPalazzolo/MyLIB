@@ -2,8 +2,8 @@
 #include <stdint.h>
 
 typedef struct {
-	uint16_t x;
-	uint16_t y;
+	int16_t x;
+	int16_t y;
 } vec2_int16_t;
 
 typedef struct {
