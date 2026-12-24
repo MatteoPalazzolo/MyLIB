@@ -21,4 +21,3 @@ typedef struct {
 	uint32_t y;
 } vec2_uint32_t;
 
-

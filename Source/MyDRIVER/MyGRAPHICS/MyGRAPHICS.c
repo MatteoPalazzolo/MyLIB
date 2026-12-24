@@ -15,15 +15,25 @@ void MyGRAPHICS_draw_line(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1, ui
 	LCD_DrawLine(x0, y0, x1, y1, color);
 }
 
-void MyGRAPHICS_draw_rect(uint16_t x, uint16_t y, uint16_t w, uint16_t h, uint16_t color) {
-	LCD_DrawRect(x, y, w, h, color);
+void MyGRAPHICS_draw_rect(int32_t x, int32_t y, int32_t w, int32_t h, uint16_t color) {
+	/* Clip su schermo: LCD_DrawRect accetta solo coordinate non negative */
+	if (w <= 0 || h <= 0) return;
+
+	int32_t x0 = (x < 0) ? 0 : x;
+	int32_t y0 = (y < 0) ? 0 : y;
+	int32_t x1 = (x + w > (int32_t)MAX_X) ? (int32_t)MAX_X : (x + w);
+	int32_t y1 = (y + h > (int32_t)MAX_Y) ? (int32_t)MAX_Y : (y + h);
+
+	if (x0 >= x1 || y0 >= y1) return;
+
+	LCD_DrawRect((uint16_t)x0, (uint16_t)y0, (uint16_t)(x1 - x0), (uint16_t)(y1 - y0), color);
 }			
 
 void MyGRAPHICS_put_char(uint16_t Xpos, uint16_t Ypos, char ASCI, uint16_t charColor, uint16_t bkColor) {
 	LCD_PutChar(Xpos, Ypos, ASCI, charColor, bkColor);
 }
 
-void MyGRAPHICS_draw_sprite(uint16_t x, uint16_t y, uint16_t w, uint16_t h, const uint16_t *buffer_ptr) {
+void MyGRAPHICS_draw_sprite(int32_t x, int32_t y, uint16_t w, uint16_t h, const uint16_t *buffer_ptr) {
 	if (buffer_ptr == NULL) return;
 	LCD_DrawSprite(x, y, w, h, buffer_ptr);
 }

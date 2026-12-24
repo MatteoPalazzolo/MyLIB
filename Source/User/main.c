@@ -92,7 +92,7 @@ int main (void) {
 		MyDRAWABLE_drawable_t sprite = MyDRAWABLE_create_color(MYGRAPHICS_COLOR_BLUE, 0);
 		
 		MyCOLLIDER_collider_t rect = MyCOLLIDER_make_rect(
-			(vec2_uint16_t){0, 0}, 
+			(vec2_int16_t){0, 0}, 
 			(vec2_uint16_t){16, 16},
 			LAYER_PLAYER, LAYER_WALL | LAYER_PLAYER
 		);
@@ -107,7 +107,7 @@ int main (void) {
 		MyDRAWABLE_drawable_t sprite = MyDRAWABLE_create_color(MYGRAPHICS_COLOR_RED, 1);
 		
 		MyCOLLIDER_collider_t rect = MyCOLLIDER_make_rect(
-			(vec2_uint16_t){0, 0}, 
+			(vec2_int16_t){0, 0}, 
 			(vec2_uint16_t){24, 24},
 			LAYER_PLAYER, LAYER_WALL | LAYER_PLAYER
 		);

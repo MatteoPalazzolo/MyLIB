@@ -26,9 +26,9 @@ static int tests_run = 0;
 static void test_mask_phase(void) {
     printf("\n--- Test Mask Phase ---\n");
 
-    MyCOLLIDER_collider_t player = MyCOLLIDER_make_point((vec2_uint16_t){10, 10}, LAYER_PLAYER, LAYER_ENEMY | LAYER_WALL);
-    MyCOLLIDER_collider_t enemy  = MyCOLLIDER_make_point((vec2_uint16_t){10, 10}, LAYER_ENEMY,  LAYER_PLAYER);
-    MyCOLLIDER_collider_t wall   = MyCOLLIDER_make_point((vec2_uint16_t){10, 10}, LAYER_WALL,   LAYER_ENEMY); /* ignora player */
+    MyCOLLIDER_collider_t player = MyCOLLIDER_make_point((vec2_int16_t){10, 10}, LAYER_PLAYER, LAYER_ENEMY | LAYER_WALL);
+    MyCOLLIDER_collider_t enemy  = MyCOLLIDER_make_point((vec2_int16_t){10, 10}, LAYER_ENEMY,  LAYER_PLAYER);
+    MyCOLLIDER_collider_t wall   = MyCOLLIDER_make_point((vec2_int16_t){10, 10}, LAYER_WALL,   LAYER_ENEMY); /* ignora player */
 
     TEST_ASSERT( MyCOLLIDER_is_colliding_mask_phase(&player, &enemy), "Mask: player <-> enemy compatibili");
     TEST_ASSERT(!MyCOLLIDER_is_colliding_mask_phase(&player, &wall),  "Mask: player <-> wall asimmetrico (fallisce con &&)");
@@ -54,8 +54,8 @@ static void test_narrow_phase(void) {
     MyCOLLIDER_collider_t rect_ok = MyCOLLIDER_make_rect   ((MySHAPE_rect_t)   {{25, 25}, {20, 20}}, LAYER_ALL, LAYER_ALL);
     MyCOLLIDER_collider_t rect_no = MyCOLLIDER_make_rect   ((MySHAPE_rect_t)   {{31, 10}, {10, 10}}, LAYER_ALL, LAYER_ALL);
 
-    MyCOLLIDER_collider_t pt_in   = MyCOLLIDER_make_point  ((vec2_uint16_t)         {15, 20},             LAYER_ALL, LAYER_ALL);
-    MyCOLLIDER_collider_t pt_out  = MyCOLLIDER_make_point  ((vec2_uint16_t)         {31, 20},             LAYER_ALL, LAYER_ALL);
+    MyCOLLIDER_collider_t pt_in   = MyCOLLIDER_make_point  ((vec2_int16_t)         {15, 20},             LAYER_ALL, LAYER_ALL);
+    MyCOLLIDER_collider_t pt_out  = MyCOLLIDER_make_point  ((vec2_int16_t)         {31, 20},             LAYER_ALL, LAYER_ALL);
 
     MyCOLLIDER_collider_t cir_hit = MyCOLLIDER_make_circle ((MySHAPE_circle_t) {{35, 20}, 5},        LAYER_ALL, LAYER_ALL);
     MyCOLLIDER_collider_t cir_no  = MyCOLLIDER_make_circle ((MySHAPE_circle_t) {{36, 20}, 5},        LAYER_ALL, LAYER_ALL);
@@ -78,12 +78,12 @@ static void test_narrow_phase(void) {
     TEST_ASSERT(!MyCOLLIDER_is_colliding_narrow_phase(&dia_no.shape,  &rect.shape), "Narrow: Diamond-Rect simmetria MISS");
 
     /* Point vs Point / Circle / Diamond */
-    MyCOLLIDER_collider_t p1 = MyCOLLIDER_make_point  ((vec2_uint16_t)         {56, 58},      LAYER_ALL, LAYER_ALL);
-    MyCOLLIDER_collider_t p2 = MyCOLLIDER_make_point  ((vec2_uint16_t)         {56, 58},      LAYER_ALL, LAYER_ALL);
-    MyCOLLIDER_collider_t p3 = MyCOLLIDER_make_point  ((vec2_uint16_t)         {57, 58},      LAYER_ALL, LAYER_ALL);
+    MyCOLLIDER_collider_t p1 = MyCOLLIDER_make_point  ((vec2_int16_t)         {56, 58},      LAYER_ALL, LAYER_ALL);
+    MyCOLLIDER_collider_t p2 = MyCOLLIDER_make_point  ((vec2_int16_t)         {56, 58},      LAYER_ALL, LAYER_ALL);
+    MyCOLLIDER_collider_t p3 = MyCOLLIDER_make_point  ((vec2_int16_t)         {57, 58},      LAYER_ALL, LAYER_ALL);
     MyCOLLIDER_collider_t c  = MyCOLLIDER_make_circle ((MySHAPE_circle_t) {{50, 50}, 10}, LAYER_ALL, LAYER_ALL);
     MyCOLLIDER_collider_t d  = MyCOLLIDER_make_diamond((MySHAPE_diamond_t){{50, 50}, 10}, LAYER_ALL, LAYER_ALL);
-    MyCOLLIDER_collider_t pd = MyCOLLIDER_make_point  ((vec2_uint16_t)         {56, 54},      LAYER_ALL, LAYER_ALL);
+    MyCOLLIDER_collider_t pd = MyCOLLIDER_make_point  ((vec2_int16_t)         {56, 54},      LAYER_ALL, LAYER_ALL);
 
     TEST_ASSERT( MyCOLLIDER_is_colliding_narrow_phase(&p1.shape, &p2.shape), "Narrow: Point-Point HIT");
     TEST_ASSERT(!MyCOLLIDER_is_colliding_narrow_phase(&p1.shape, &p3.shape), "Narrow: Point-Point MISS");
@@ -157,6 +157,37 @@ static void test_rect_intersection(void) {
     TEST_ASSERT(MySHAPE_is_rect_empty(empty), "Intersection: rettangoli separati -> vuota");
 }
 
+static void test_negative_coords_and_translate(void) {
+    printf("\n--- Test Coordinate Negative e Translate ---\n");
+
+    /* Rettangoli locali negativi */
+    MyCOLLIDER_collider_t a = MyCOLLIDER_make_rect((MySHAPE_rect_t){{-20, -10}, {10, 10}}, LAYER_ALL, LAYER_ALL);
+    MyCOLLIDER_collider_t b = MyCOLLIDER_make_rect((MySHAPE_rect_t){{-15, -5}, {10, 10}}, LAYER_ALL, LAYER_ALL);
+    MyCOLLIDER_collider_t c = MyCOLLIDER_make_rect((MySHAPE_rect_t){{10, 10}, {10, 10}}, LAYER_ALL, LAYER_ALL);
+
+    TEST_ASSERT( MyCOLLIDER_check_colliders(&a, &b), "Negativi: due rect locali negativi si sovrappongono");
+    TEST_ASSERT(!MyCOLLIDER_check_colliders(&a, &c), "Negativi: rect lontani non collidono");
+
+    /* Intersection con coordinate negative */
+    MySHAPE_rect_t inter = MySHAPE_intersect_rect_rect(a.shape.data.rect, b.shape.data.rect);
+    TEST_ASSERT(inter.pos.x == -15 && inter.pos.y == -5 &&
+                inter.size.x == 5 && inter.size.y == 5, "Negativi: intersection esatta");
+
+    /* Traslazione: il collider originale resta locale, la copia traslata collide in mondo */
+    MyCOLLIDER_collider_t world_a = MyCOLLIDER_translate(a, (vec2_int16_t){100, 100});
+    MyCOLLIDER_collider_t world_c = MyCOLLIDER_translate(c, (vec2_int16_t){60, 60});
+    TEST_ASSERT(world_a.aabb.pos.x == 80 && world_a.aabb.pos.y == 90, "Translate: AABB traslato");
+    TEST_ASSERT(a.aabb.pos.x == -20 && a.aabb.pos.y == -10, "Translate: originale non modificato");
+    TEST_ASSERT(!MyCOLLIDER_check_colliders(&world_a, &world_c), "Translate: collisione in coordinate mondo MISS");
+
+    MyCOLLIDER_collider_t world_b = MyCOLLIDER_translate(b, (vec2_int16_t){108, 105});
+    TEST_ASSERT(MyCOLLIDER_check_colliders(&world_a, &world_b), "Translate: collisione in coordinate mondo HIT");
+
+    /* Cerchio con centro negativo: AABB locale esteso in negativo */
+    MyCOLLIDER_collider_t circle = MyCOLLIDER_make_circle((vec2_int16_t){-5, -5}, 10, LAYER_ALL, LAYER_ALL);
+    TEST_ASSERT(circle.aabb.pos.x == -15 && circle.aabb.size.x == 20, "Negativi: AABB cerchio locale");
+}
+
 void MyCOLLIDER_run_test_suite(void) {
     tests_run = 0;
     printf("=== Avvio MyCOLLIDER Test Suite ===\n");
@@ -166,6 +197,7 @@ void MyCOLLIDER_run_test_suite(void) {
     test_narrow_phase();
     test_check_colliders_pipeline();
     test_rect_intersection();
+    test_negative_coords_and_translate();
 
     printf("\n=== Tutti i %d test superati con successo! ===\n", tests_run);
 }

@@ -102,9 +102,9 @@ void MyGRAPHICS_draw_point(uint16_t Xpos,uint16_t Ypos,uint16_t point);
 
 void MyGRAPHICS_draw_line(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1, uint16_t color);
 
-void MyGRAPHICS_draw_rect(uint16_t x, uint16_t y, uint16_t w, uint16_t h, uint16_t color);
+void MyGRAPHICS_draw_rect(int32_t x, int32_t y, int32_t w, int32_t h, uint16_t color);
 
-void MyGRAPHICS_draw_sprite(uint16_t x, uint16_t y, uint16_t w, uint16_t h, const uint16_t *buffer_ptr);
+void MyGRAPHICS_draw_sprite(int32_t x, int32_t y, uint16_t w, uint16_t h, const uint16_t *buffer_ptr);
 
 void MyGRAPHICS_put_char(uint16_t Xpos, uint16_t Ypos, char ASCI, uint16_t charColor, uint16_t bkColor);
 

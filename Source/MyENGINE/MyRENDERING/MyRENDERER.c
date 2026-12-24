@@ -75,7 +75,7 @@ void MyRENDERER_render(void) {
 	// iterate on each cell
 	for (size_t i = 0; i < CELL_NUMS; i++) {
 		MySHAPE_rect_t cell = (MySHAPE_rect_t){
-			(vec2_uint16_t){
+			(vec2_int16_t){
 				(i % CELL_COLS) * CELL_SIZE, 
 				(i / CELL_COLS) * CELL_SIZE
 			},
