@@ -7,30 +7,30 @@
 #define MYTIMER_NUM_INTERRUPTS 4
 
 typedef enum {
-	TIMER_0 = 0,
-	TIMER_1 = 1,
-	TIMER_2 = 2,
-	TIMER_3 = 3
+	MYTIMER_ID_0 = 0,
+	MYTIMER_ID_1 = 1,
+	MYTIMER_ID_2 = 2,
+	MYTIMER_ID_3 = 3
 } MyTIMER_id_t;
 
 typedef enum {
-	INTERRUPT_0 = 0,
-	INTERRUPT_1 = 1,
-	INTERRUPT_2 = 2,
-	INTERRUPT_3 = 3
+	MYTIMER_MATCH_0 = 0,
+	MYTIMER_MATCH_1 = 1,
+	MYTIMER_MATCH_2 = 2,
+	MYTIMER_MATCH_3 = 3
 } MyTIMER_match_id_t;
 
 typedef enum {
-	GENERATE_INTERRUPT = (1 << 0),
-	RESET_AFTER = (1 << 1),
-	STOP_AFTER = (1 << 2)
-} MyTIMER_interrupt_flag_t;
+	MYTIMER_GENERATE_INTERRUPT = (1 << 0),
+	MYTIMER_RESET_AFTER = (1 << 1),
+	MYTIMER_STOP_AFTER = (1 << 2)
+} MyTIMER_match_flag_t;
 
 typedef enum {
-	FULL = 1,
-	HALF = 2,
-	FORTH = 0,
-	EIGHTH = 3
+	MYTIMER_DIVIDER_FULL = 1,
+	MYTIMER_DIVIDER_HALF = 2,
+	MYTIMER_DIVIDER_FORTH = 0,
+	MYTIMER_DIVIDER_EIGHTH = 3
 } MyTIMER_divider_t; 
 
 /* timer handle */

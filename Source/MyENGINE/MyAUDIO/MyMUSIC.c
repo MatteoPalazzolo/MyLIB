@@ -77,7 +77,7 @@ static void play_current_note(void) {
     }
 	
 	// schedule next note start
-    MyTIMER_init_match(s_timer, INTERRUPT_0, duration_ms, GENERATE_INTERRUPT);
+    MyTIMER_init_match(s_timer, MYTIMER_MATCH_0, duration_ms, MYTIMER_GENERATE_INTERRUPT);
     MyTIMER_start(s_timer);
 }
 
@@ -113,8 +113,8 @@ void MyMUSIC_play(const MyMUSIC_chunk_t *song_start, uint32_t song_len, uint16_t
 	// if no timer, get one
     if (s_timer == NULL) {
         s_timer = MyTIMER_get_handle(0);
-        MyTIMER_set_timescale_unit(s_timer, MYLIB_MILLISECONDS, FULL);
-        MyTIMER_set_match_callback(s_timer, INTERRUPT_0, music_callback);
+        MyTIMER_set_timescale_unit(s_timer, MYLIB_MILLISECONDS, MYTIMER_DIVIDER_FULL);
+        MyTIMER_set_match_callback(s_timer, MYTIMER_MATCH_0, music_callback);
     } 
     // ensure timer is not running during params update
 	MyTIMER_stop(s_timer);

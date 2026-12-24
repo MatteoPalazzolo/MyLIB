@@ -186,10 +186,10 @@ MyTIMER_handle_t *MyTIMER_get_handle(MyTIMER_id_t id) {
 MyLIB_err_t MyTIMER_set_timescale_unit(MyTIMER_handle_t *handle, MyLIB_timescale_t timescale, MyTIMER_divider_t divider) {
 	uint32_t clk_div;
     switch (divider) {
-        case FULL:   clk_div = 1U; break;
-        case HALF:   clk_div = 2U; break;
-        case FORTH:  clk_div = 4U; break;
-        case EIGHTH: clk_div = 8U; break;
+        case MYTIMER_DIVIDER_FULL:   clk_div = 1U; break;
+        case MYTIMER_DIVIDER_HALF:   clk_div = 2U; break;
+        case MYTIMER_DIVIDER_FORTH:  clk_div = 4U; break;
+        case MYTIMER_DIVIDER_EIGHTH: clk_div = 8U; break;
         default:     return MYLIB_ERR_INVALID_ARG;
     }
 	
@@ -205,10 +205,10 @@ MyLIB_err_t MyTIMER_set_timescale_unit(MyTIMER_handle_t *handle, MyLIB_timescale
 MyLIB_err_t MyTIMER_set_timescale_raw(MyTIMER_handle_t *handle, uint32_t prescaler, MyTIMER_divider_t divider) {
 	uint32_t clk_div;
     switch (divider) {
-        case FULL:   clk_div = 1U; break;
-        case HALF:   clk_div = 2U; break;
-        case FORTH:  clk_div = 4U; break;
-        case EIGHTH: clk_div = 8U; break;
+        case MYTIMER_DIVIDER_FULL:   clk_div = 1U; break;
+        case MYTIMER_DIVIDER_HALF:   clk_div = 2U; break;
+        case MYTIMER_DIVIDER_FORTH:  clk_div = 4U; break;
+        case MYTIMER_DIVIDER_EIGHTH: clk_div = 8U; break;
         default:     return MYLIB_ERR_INVALID_ARG;
     }
 	
@@ -295,7 +295,7 @@ MyTIMER_state_t MyTIMER_get_state(MyTIMER_handle_t *handle) {
 	};
 }
 
-void TIMER0_IRQHandler(void) { MyTIMER_handle_interrupt(&(timers[TIMER_0])); }
-void TIMER1_IRQHandler(void) { MyTIMER_handle_interrupt(&(timers[TIMER_1])); }
-void TIMER2_IRQHandler(void) { MyTIMER_handle_interrupt(&(timers[TIMER_2])); }
-void TIMER3_IRQHandler(void) { MyTIMER_handle_interrupt(&(timers[TIMER_3])); }
+void TIMER0_IRQHandler(void) { MyTIMER_handle_interrupt(&(timers[MYTIMER_ID_0])); }
+void TIMER1_IRQHandler(void) { MyTIMER_handle_interrupt(&(timers[MYTIMER_ID_1])); }
+void TIMER2_IRQHandler(void) { MyTIMER_handle_interrupt(&(timers[MYTIMER_ID_2])); }
+void TIMER3_IRQHandler(void) { MyTIMER_handle_interrupt(&(timers[MYTIMER_ID_3])); }

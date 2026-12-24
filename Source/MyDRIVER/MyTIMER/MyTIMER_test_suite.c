@@ -31,7 +31,7 @@ static void cb_counter_0(void) {
 
 static void cb_counter_1(void) {
     if (g_cb_count_0 > 0) {
-        g_order_ok = true; // INTERRUPT_0 fired before INTERRUPT_1
+        g_order_ok = true; // MYTIMER_MATCH_0 fired before MYTIMER_MATCH_1
     }
     g_cb_count_1++;
 }
@@ -55,9 +55,9 @@ static bool test_validation(void) {
         return false;
     }
 
-    MyTIMER_handle_t *t0 = MyTIMER_get_handle(TIMER_0);
+    MyTIMER_handle_t *t0 = MyTIMER_get_handle(MYTIMER_ID_0);
     if (t0 == NULL) {
-        printf("  [ERR] get_handle(TIMER_0) == NULL\n");
+        printf("  [ERR] get_handle(MYTIMER_ID_0) == NULL\n");
         return false;
     }
 
@@ -79,14 +79,14 @@ static bool test_validation(void) {
     }
 
     /* Invalid match ID */
-    if (MyTIMER_init_match(t0, (MyTIMER_match_id_t)-1, 10, GENERATE_INTERRUPT) != MYLIB_ERR_INVALID_ARG ||
-        MyTIMER_init_match(t0, (MyTIMER_match_id_t)MYTIMER_NUM_INTERRUPTS, 10, GENERATE_INTERRUPT) != MYLIB_ERR_INVALID_ARG) {
+    if (MyTIMER_init_match(t0, (MyTIMER_match_id_t)-1, 10, MYTIMER_GENERATE_INTERRUPT) != MYLIB_ERR_INVALID_ARG ||
+        MyTIMER_init_match(t0, (MyTIMER_match_id_t)MYTIMER_NUM_INTERRUPTS, 10, MYTIMER_GENERATE_INTERRUPT) != MYLIB_ERR_INVALID_ARG) {
         printf("  [ERR] init_match ha accettato un match_id non valido\n");
         return false;
     }
 
     /* Invalid flags (> 0x7) */
-    if (MyTIMER_init_match(t0, INTERRUPT_0, 10, 0x08) != MYLIB_ERR_INVALID_ARG) {
+    if (MyTIMER_init_match(t0, MYTIMER_MATCH_0, 10, 0x08) != MYLIB_ERR_INVALID_ARG) {
         printf("  [ERR] init_match ha accettato flags non validi (0x08)\n");
         return false;
     }
@@ -102,17 +102,17 @@ static bool test_validation(void) {
 }
 
 /* =========================================================================
- * Test 2: One-shot timer (GENERATE_INTERRUPT | STOP_AFTER) on TIMER_0
+ * Test 2: One-shot timer (MYTIMER_GENERATE_INTERRUPT | MYTIMER_STOP_AFTER) on MYTIMER_ID_0
  * ========================================================================= */
 static bool test_oneshot(void) {
-    MyTIMER_handle_t *t0 = MyTIMER_get_handle(TIMER_0);
+    MyTIMER_handle_t *t0 = MyTIMER_get_handle(MYTIMER_ID_0);
     if (t0 == NULL) return false;
 
     g_cb_count_0 = 0;
 
-    if (MyTIMER_set_timescale_unit(t0, MYLIB_MILLISECONDS, FORTH) != MYLIB_OK) return false;
-    if (MyTIMER_init_match(t0, INTERRUPT_0, 10, GENERATE_INTERRUPT | STOP_AFTER) != MYLIB_OK) return false;
-    if (MyTIMER_set_match_callback(t0, INTERRUPT_0, cb_counter_0) != MYLIB_OK) return false;
+    if (MyTIMER_set_timescale_unit(t0, MYLIB_MILLISECONDS, MYTIMER_DIVIDER_FORTH) != MYLIB_OK) return false;
+    if (MyTIMER_init_match(t0, MYTIMER_MATCH_0, 10, MYTIMER_GENERATE_INTERRUPT | MYTIMER_STOP_AFTER) != MYLIB_OK) return false;
+    if (MyTIMER_set_match_callback(t0, MYTIMER_MATCH_0, cb_counter_0) != MYLIB_OK) return false;
 
     if (MyTIMER_start(t0) != MYLIB_OK) return false;
     if (!MyTIMER_get_state(t0).running) {
@@ -132,7 +132,7 @@ static bool test_oneshot(void) {
     }
 
     if (MyTIMER_get_state(t0).running) {
-        printf("  [ERR] il timer risulta ancora in esecuzione dopo STOP_AFTER\n");
+        printf("  [ERR] il timer risulta ancora in esecuzione dopo MYTIMER_STOP_AFTER\n");
         MyTIMER_stop(t0);
         return false;
     }
@@ -150,17 +150,17 @@ static bool test_oneshot(void) {
 }
 
 /* =========================================================================
- * Test 3: Periodic timer (GENERATE_INTERRUPT | RESET_AFTER) + Stop on TIMER_1
+ * Test 3: Periodic timer (MYTIMER_GENERATE_INTERRUPT | MYTIMER_RESET_AFTER) + Stop on MYTIMER_ID_1
  * ========================================================================= */
 static bool test_periodic_and_stop(void) {
-    MyTIMER_handle_t *t1 = MyTIMER_get_handle(TIMER_1);
+    MyTIMER_handle_t *t1 = MyTIMER_get_handle(MYTIMER_ID_1);
     if (t1 == NULL) return false;
 
     g_cb_count_0 = 0;
 
-    if (MyTIMER_set_timescale_unit(t1, MYLIB_MILLISECONDS, FORTH) != MYLIB_OK) return false;
-    if (MyTIMER_init_match(t1, INTERRUPT_0, 5, GENERATE_INTERRUPT | RESET_AFTER) != MYLIB_OK) return false;
-    if (MyTIMER_set_match_callback(t1, INTERRUPT_0, cb_counter_0) != MYLIB_OK) return false;
+    if (MyTIMER_set_timescale_unit(t1, MYLIB_MILLISECONDS, MYTIMER_DIVIDER_FORTH) != MYLIB_OK) return false;
+    if (MyTIMER_init_match(t1, MYTIMER_MATCH_0, 5, MYTIMER_GENERATE_INTERRUPT | MYTIMER_RESET_AFTER) != MYLIB_OK) return false;
+    if (MyTIMER_set_match_callback(t1, MYTIMER_MATCH_0, cb_counter_0) != MYLIB_OK) return false;
 
     if (MyTIMER_start(t1) != MYLIB_OK) return false;
 
@@ -192,17 +192,17 @@ static bool test_periodic_and_stop(void) {
 }
 
 /* =========================================================================
- * Test 4: Stop (pause, NO RESET) and Start (resume, NO RESET) on TIMER_2
+ * Test 4: Stop (pause, NO RESET) and Start (resume, NO RESET) on MYTIMER_ID_2
  * ========================================================================= */
 static bool test_pause_and_resume(void) {
-    MyTIMER_handle_t *t2 = MyTIMER_get_handle(TIMER_2);
+    MyTIMER_handle_t *t2 = MyTIMER_get_handle(MYTIMER_ID_2);
     if (t2 == NULL) return false;
 
     g_cb_count_0 = 0;
 
-    if (MyTIMER_set_timescale_unit(t2, MYLIB_MILLISECONDS, FORTH) != MYLIB_OK) return false;
-    if (MyTIMER_init_match(t2, INTERRUPT_0, 5, GENERATE_INTERRUPT | RESET_AFTER) != MYLIB_OK) return false;
-    if (MyTIMER_set_match_callback(t2, INTERRUPT_0, cb_counter_0) != MYLIB_OK) return false;
+    if (MyTIMER_set_timescale_unit(t2, MYLIB_MILLISECONDS, MYTIMER_DIVIDER_FORTH) != MYLIB_OK) return false;
+    if (MyTIMER_init_match(t2, MYTIMER_MATCH_0, 5, MYTIMER_GENERATE_INTERRUPT | MYTIMER_RESET_AFTER) != MYLIB_OK) return false;
+    if (MyTIMER_set_match_callback(t2, MYTIMER_MATCH_0, cb_counter_0) != MYLIB_OK) return false;
 
     if (MyTIMER_start(t2) != MYLIB_OK) return false;
 
@@ -223,7 +223,7 @@ static bool test_pause_and_resume(void) {
 
     uint32_t count_while_paused = g_cb_count_0;
 
-    /* Verifica che il contatore non avanzi mentre il timer è fermo */
+    /* Verifica che il contatore non avanzi mentre il timer ï¿½ fermo */
     busy_delay(TEST_TIMEOUT_LOOPS / 10);
     if (g_cb_count_0 != count_while_paused) {
         printf("  [ERR] count cambiato in pausa: %lu -> %lu\n",
@@ -253,24 +253,24 @@ static bool test_pause_and_resume(void) {
 }
 
 /* =========================================================================
- * Test 5: Multiple Match Registers (INTERRUPT_0 and INTERRUPT_1) on TIMER_3
+ * Test 5: Multiple Match Registers (INTERRUPT_0 and MYTIMER_MATCH_1) on MYTIMER_ID_3
  * ========================================================================= */
 static bool test_multiple_match_channels(void) {
-    MyTIMER_handle_t *t3 = MyTIMER_get_handle(TIMER_3);
+    MyTIMER_handle_t *t3 = MyTIMER_get_handle(MYTIMER_ID_3);
     if (t3 == NULL) return false;
 
     g_cb_count_0 = 0;
     g_cb_count_1 = 0;
     g_order_ok = false;
 
-    if (MyTIMER_set_timescale_unit(t3, MYLIB_MILLISECONDS, FORTH) != MYLIB_OK) return false;
+    if (MyTIMER_set_timescale_unit(t3, MYLIB_MILLISECONDS, MYTIMER_DIVIDER_FORTH) != MYLIB_OK) return false;
 
-    /* INTERRUPT_0 a 5ms (solo interrupt), INTERRUPT_1 a 12ms (interrupt + stop) */
-    if (MyTIMER_init_match(t3, INTERRUPT_0, 5, GENERATE_INTERRUPT) != MYLIB_OK) return false;
-    if (MyTIMER_init_match(t3, INTERRUPT_1, 12, GENERATE_INTERRUPT | STOP_AFTER) != MYLIB_OK) return false;
+    /* INTERRUPT_0 a 5ms (solo interrupt), MYTIMER_MATCH_1 a 12ms (interrupt + stop) */
+    if (MyTIMER_init_match(t3, MYTIMER_MATCH_0, 5, MYTIMER_GENERATE_INTERRUPT) != MYLIB_OK) return false;
+    if (MyTIMER_init_match(t3, MYTIMER_MATCH_1, 12, MYTIMER_GENERATE_INTERRUPT | MYTIMER_STOP_AFTER) != MYLIB_OK) return false;
 
-    if (MyTIMER_set_match_callback(t3, INTERRUPT_0, cb_counter_0) != MYLIB_OK) return false;
-    if (MyTIMER_set_match_callback(t3, INTERRUPT_1, cb_counter_1) != MYLIB_OK) return false;
+    if (MyTIMER_set_match_callback(t3, MYTIMER_MATCH_0, cb_counter_0) != MYLIB_OK) return false;
+    if (MyTIMER_set_match_callback(t3, MYTIMER_MATCH_1, cb_counter_1) != MYLIB_OK) return false;
 
     if (MyTIMER_start(t3) != MYLIB_OK) return false;
 
@@ -294,15 +294,15 @@ static bool test_multiple_match_channels(void) {
  * Test 6: MyTIMER_reset & MyTIMER_restart (TCR/TC/PC reset + MCR preserved)
  * ========================================================================= */
 static bool test_reset_and_restart(void) {
-    MyTIMER_handle_t *t0 = MyTIMER_get_handle(TIMER_0);
+    MyTIMER_handle_t *t0 = MyTIMER_get_handle(MYTIMER_ID_0);
     if (t0 == NULL) return false;
 
     g_cb_count_0 = 0;
 
-    if (MyTIMER_set_timescale_unit(t0, MYLIB_MILLISECONDS, FORTH) != MYLIB_OK) return false;
+    if (MyTIMER_set_timescale_unit(t0, MYLIB_MILLISECONDS, MYTIMER_DIVIDER_FORTH) != MYLIB_OK) return false;
     /* Intervallo da 20ms: lascia margine per resettare prima del primo match */
-    if (MyTIMER_init_match(t0, INTERRUPT_0, 20, GENERATE_INTERRUPT | RESET_AFTER) != MYLIB_OK) return false;
-    if (MyTIMER_set_match_callback(t0, INTERRUPT_0, cb_counter_0) != MYLIB_OK) return false;
+    if (MyTIMER_init_match(t0, MYTIMER_MATCH_0, 20, MYTIMER_GENERATE_INTERRUPT | MYTIMER_RESET_AFTER) != MYLIB_OK) return false;
+    if (MyTIMER_set_match_callback(t0, MYTIMER_MATCH_0, cb_counter_0) != MYLIB_OK) return false;
 
     if (MyTIMER_start(t0) != MYLIB_OK) return false;
 
@@ -357,34 +357,34 @@ static bool test_reset_and_restart(void) {
  * Test 7: MyTIMER_set_timescale_raw (PCLKSEL, PR, MCR reset & match)
  * ========================================================================= */
 static bool test_timescale_raw(void) {
-    MyTIMER_handle_t *t1 = MyTIMER_get_handle(TIMER_1);
+    MyTIMER_handle_t *t1 = MyTIMER_get_handle(MYTIMER_ID_1);
     if (t1 == NULL) return false;
 
     g_cb_count_0 = 0;
 
-    /* Imposta prima HALF (!= 0) per verificare la pulizia dei bit PCLKSEL0[5:4] */
-    if (MyTIMER_set_timescale_raw(t1, 100U, HALF) != MYLIB_OK) return false;
+    /* Imposta prima MYTIMER_DIVIDER_HALF (!= 0) per verificare la pulizia dei bit PCLKSEL0[5:4] */
+    if (MyTIMER_set_timescale_raw(t1, 100U, MYTIMER_DIVIDER_HALF) != MYLIB_OK) return false;
     uint32_t sel_half = (LPC_SC->PCLKSEL0 >> 4) & 0x3UL;
-    if (sel_half != (uint32_t)HALF) {
+    if (sel_half != (uint32_t)MYTIMER_DIVIDER_HALF) {
         printf("  [ERR] PCLKSEL0[5:4] atteso=%u ottenuto=%lu\n",
-               (unsigned)HALF, (unsigned long)sel_half);
+               (unsigned)MYTIMER_DIVIDER_HALF, (unsigned long)sel_half);
         return false;
     }
 
     /* Imposta un match, poi cambia timescale: MCR deve tornare a 0 */
-    if (MyTIMER_init_match(t1, INTERRUPT_0, 5, GENERATE_INTERRUPT | STOP_AFTER) != MYLIB_OK) return false;
+    if (MyTIMER_init_match(t1, MYTIMER_MATCH_0, 5, MYTIMER_GENERATE_INTERRUPT | MYTIMER_STOP_AFTER) != MYLIB_OK) return false;
 
-    uint32_t pclk = SystemCoreClock / 4U; // divider = FORTH
+    uint32_t pclk = SystemCoreClock / 4U; // divider = MYTIMER_DIVIDER_FORTH
     if (pclk < 1000U) {
         printf("  [ERR] pclk troppo basso: %lu\n", (unsigned long)pclk);
         return false;
     }
     uint32_t pr_1ms = (pclk / 1000U) - 1U;
 
-    if (MyTIMER_set_timescale_raw(t1, pr_1ms, FORTH) != MYLIB_OK) return false;
+    if (MyTIMER_set_timescale_raw(t1, pr_1ms, MYTIMER_DIVIDER_FORTH) != MYLIB_OK) return false;
 
     uint32_t sel_forth = (LPC_SC->PCLKSEL0 >> 4) & 0x3UL;
-    if (sel_forth != (uint32_t)FORTH || LPC_TIM1->PR != pr_1ms ||
+    if (sel_forth != (uint32_t)MYTIMER_DIVIDER_FORTH || LPC_TIM1->PR != pr_1ms ||
         LPC_TIM1->MCR != 0 || LPC_TIM1->TCR != 0 ||
         LPC_TIM1->TC != 0 || LPC_TIM1->PC != 0) {
         printf("  [ERR] registri errati dopo set_timescale_raw: PCLKSEL=%lu PR=%lu MCR=0x%lX TCR=0x%lX TC=%lu PC=%lu\n",
@@ -395,8 +395,8 @@ static bool test_timescale_raw(void) {
     }
 
     /* Verifica funzionamento effettivo con prescaler calcolato manualmente (5 ms) */
-    if (MyTIMER_init_match(t1, INTERRUPT_0, 5, GENERATE_INTERRUPT | STOP_AFTER) != MYLIB_OK) return false;
-    if (MyTIMER_set_match_callback(t1, INTERRUPT_0, cb_counter_0) != MYLIB_OK) return false;
+    if (MyTIMER_init_match(t1, MYTIMER_MATCH_0, 5, MYTIMER_GENERATE_INTERRUPT | MYTIMER_STOP_AFTER) != MYLIB_OK) return false;
+    if (MyTIMER_set_match_callback(t1, MYTIMER_MATCH_0, cb_counter_0) != MYLIB_OK) return false;
     if (MyTIMER_start(t1) != MYLIB_OK) return false;
 
     uint32_t timeout = TEST_TIMEOUT_LOOPS;
