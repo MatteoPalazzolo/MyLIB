@@ -9,7 +9,7 @@ struct ctx_object *MyOBJECT_get_object_pool_ptr(void) {
 	return object_obj_pool;
 }
 
-MyOBJECT_handle_t MyOBJECT_create(vec2_uint16_t pos, vec2_uint16_t size, MyCOLLISIONS_collider_t *collider, MyDRAWABLE_drawable_t *drawable) {
+MyOBJECT_handle_t MyOBJECT_create(vec2_uint16_t pos, vec2_uint16_t size, MyCOLLIDER_collider_t *collider, MyDRAWABLE_drawable_t *drawable) {
 
 	// module-scoped static buffer allocation
 	for (uint32_t i = 0; i < MyOBJECT_MAX_OBJECTS; i++) {

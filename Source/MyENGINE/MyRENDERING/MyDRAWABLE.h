@@ -2,7 +2,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include "MyGRAPHICS.h"
-#include "MyPRIMITIVES.h"
+#include "MySHAPE.h"
 #include "MyENGINE_types.h"
 
 typedef enum {

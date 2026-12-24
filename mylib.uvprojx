@@ -701,34 +701,34 @@
           <GroupName>MyENGINE/MyCOLLISIONS</GroupName>
           <Files>
             <File>
-              <FileName>MyCOLLISIONS_test_suite.c</FileName>
+              <FileName>MyCOLLIDER_test_suite.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyCOLLISIONS_test_suite.c</FilePath>
+              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyCOLLIDER_test_suite.c</FilePath>
             </File>
             <File>
-              <FileName>MyCOLLISIONS_test_suite.h</FileName>
+              <FileName>MyCOLLIDER_test_suite.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyCOLLISIONS_test_suite.h</FilePath>
+              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyCOLLIDER_test_suite.h</FilePath>
             </File>
             <File>
-              <FileName>MyCOLLISIONS.c</FileName>
+              <FileName>MyCOLLIDER.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyCOLLISIONS.c</FilePath>
+              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyCOLLIDER.c</FilePath>
             </File>
             <File>
-              <FileName>MyCOLLISIONS.h</FileName>
+              <FileName>MyCOLLIDER.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyCOLLISIONS.h</FilePath>
+              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyCOLLIDER.h</FilePath>
             </File>
             <File>
-              <FileName>MyPRIMITIVES.c</FileName>
+              <FileName>MySHAPE.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyPRIMITIVES.c</FilePath>
+              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MySHAPE.c</FilePath>
             </File>
             <File>
-              <FileName>MyPRIMITIVES.h</FileName>
+              <FileName>MySHAPE.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyPRIMITIVES.h</FilePath>
+              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MySHAPE.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -1534,34 +1534,34 @@
           <GroupName>MyENGINE/MyCOLLISIONS</GroupName>
           <Files>
             <File>
-              <FileName>MyCOLLISIONS_test_suite.c</FileName>
+              <FileName>MyCOLLIDER_test_suite.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyCOLLISIONS_test_suite.c</FilePath>
+              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyCOLLIDER_test_suite.c</FilePath>
             </File>
             <File>
-              <FileName>MyCOLLISIONS_test_suite.h</FileName>
+              <FileName>MyCOLLIDER_test_suite.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyCOLLISIONS_test_suite.h</FilePath>
+              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyCOLLIDER_test_suite.h</FilePath>
             </File>
             <File>
-              <FileName>MyCOLLISIONS.c</FileName>
+              <FileName>MyCOLLIDER.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyCOLLISIONS.c</FilePath>
+              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyCOLLIDER.c</FilePath>
             </File>
             <File>
-              <FileName>MyCOLLISIONS.h</FileName>
+              <FileName>MyCOLLIDER.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyCOLLISIONS.h</FilePath>
+              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyCOLLIDER.h</FilePath>
             </File>
             <File>
-              <FileName>MyPRIMITIVES.c</FileName>
+              <FileName>MySHAPE.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyPRIMITIVES.c</FilePath>
+              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MySHAPE.c</FilePath>
             </File>
             <File>
-              <FileName>MyPRIMITIVES.h</FileName>
+              <FileName>MySHAPE.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MyPRIMITIVES.h</FilePath>
+              <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MySHAPE.h</FilePath>
             </File>
           </Files>
         </Group>

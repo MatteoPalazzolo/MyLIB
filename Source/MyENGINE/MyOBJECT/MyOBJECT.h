@@ -1,5 +1,5 @@
 #pragma once
-#include "MyCOLLISIONS.h"
+#include "MyCOLLIDER.h"
 #include "MyDRAWABLE.h"
 #include "MyCOMMON.h"
 
@@ -10,7 +10,7 @@ typedef struct ctx_object *MyOBJECT_handle_t;
 MyOBJECT_handle_t MyOBJECT_create(
 	vec2_uint16_t pos,
 	vec2_uint16_t size,
-	MyCOLLISIONS_collider_t *collider,
+	MyCOLLIDER_collider_t *collider,
 	MyDRAWABLE_drawable_t  *drawable
 );
 

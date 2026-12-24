@@ -16,7 +16,7 @@ void __aeabi_assert(const char *expr, const char *file, int line) {
 
 #include "MyDRIVER.h"
 #include "MyENGINE.h"
-#include "MyCOLLISIONS_test_suite.h"
+#include "MyCOLLIDER_test_suite.h"
 #include "assets_songs.h"
 #include "MyOBJECT.h"
 
@@ -50,7 +50,7 @@ int main (void) {
 	/*
 	MyDRAWABLE_drawable_t sprite = MyDRAWABLE_create_color(UI_COLOR_BLUE, 0);
 	
-	MyCOLLISIONS_collider_t rect = MyCOLLISIONS_make_rect(
+	MyCOLLIDER_collider_t rect = MyCOLLIDER_make_rect(
 		(vec2_uint16_t){0, 0}, 
 		(vec2_uint16_t){16, 16},
 		LAYER_PLAYER, LAYER_WALL | LAYER_PLAYER
@@ -75,7 +75,7 @@ int main (void) {
 	// MyMUSIC_play(songtitle_ode_to_joy.song, songtitle_ode_to_joy.song_len, songtitle_ode_to_joy.song_bpm*2, true);
 	MyMUSIC_play_song(&songtitle_super_mario, true);
 	
-	// MyCOLLISIONS_run_test_suite();
+	// MyCOLLIDER_run_test_suite();
 	
 	// MySYNTH_init();
 	// MySYNTH_play_note(440, 1000);
