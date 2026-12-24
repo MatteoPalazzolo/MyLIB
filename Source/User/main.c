@@ -73,7 +73,7 @@ int main (void) {
 	
 	MyMUSIC_init();
 	// MyMUSIC_play(songtitle_ode_to_joy.song, songtitle_ode_to_joy.song_len, songtitle_ode_to_joy.song_bpm*2, true);
-	MyMUSIC_play_song(&songtitle_super_mario, true);
+	MyMUSIC_play_song(&songtitle_super_mario, 2, true);
 	
 	// MyCOLLIDER_run_test_suite();
 	

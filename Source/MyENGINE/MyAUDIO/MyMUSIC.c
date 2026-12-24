@@ -73,7 +73,7 @@ static void play_current_note(void) {
     if (freq == 0) {
         MySYNTH_play_note(0, 0);
     } else {
-        MySYNTH_play_note(freq, duration_ms);
+        MySYNTH_play_note(freq, 0);
     }
 	
 	// schedule next note start
@@ -133,6 +133,6 @@ void MyMUSIC_play(const MyMUSIC_chunk_t *song_start, uint32_t song_len, uint16_t
 	
 }
 
-inline void MyMUSIC_play_song(const MyMUSIC_song_t *song, bool loop) {
-	MyMUSIC_play(song->song, song->song_len, song->song_bpm, loop);
+inline void MyMUSIC_play_song(const MyMUSIC_song_t *song, uint8_t bpm_scaler, bool loop) {
+	MyMUSIC_play(song->song, song->song_len, song->song_bpm * bpm_scaler, loop);
 }

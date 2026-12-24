@@ -47,14 +47,13 @@ static void forge_sin_wave(void) {
 void MySYNTH_play_note(uint16_t freq, uint32_t time_ms) {
 	MyRIT_stop();
 	uint32_t step_period = freq ? PRECOMP_TICKS/freq : 0;
-	if (step_period > 0 && time_ms > 0) {
+	if (step_period > 0) {
 		MyRIT_set_match_safe(step_period, 0);
 		MyRIT_set_callback(forge_sin_wave);
 		ticks=0;
 		cycles=0;
-		target_cycles = freq * time_ms / 1000;
+		target_cycles = time_ms > 0 ? freq * time_ms / 1000 : UINT32_MAX;
 		MyRIT_reset();
 		MyRIT_start();
 	}
-
 }

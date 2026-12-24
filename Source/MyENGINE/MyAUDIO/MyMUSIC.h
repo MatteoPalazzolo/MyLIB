@@ -19,5 +19,5 @@ void MyMUSIC_init(void);
 void MyMUSIC_stop(void);
 bool MyMUSIC_is_playing(void);
 void MyMUSIC_play(const MyMUSIC_chunk_t *song_start, uint32_t song_len, uint16_t bpm, bool loop);
-void MyMUSIC_play_song(const MyMUSIC_song_t *song, bool loop);
+void MyMUSIC_play_song(const MyMUSIC_song_t *song, uint8_t bpm_scaler, bool loop);
 
