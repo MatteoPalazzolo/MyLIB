@@ -3,7 +3,7 @@
 #include <stdbool.h>
 #include "MyOBJECT_internal.h"
 
-static struct ctx_object object_obj_pool[MyOBJECT_MAX_OBJECTS];
+static struct ctx_object object_obj_pool[MYOBJECT_MAX_OBJECTS];
 
 struct ctx_object *MyOBJECT_get_object_pool_ptr(void) {
 	return object_obj_pool;
@@ -12,7 +12,7 @@ struct ctx_object *MyOBJECT_get_object_pool_ptr(void) {
 MyOBJECT_handle_t MyOBJECT_create(vec2_int16_t pos, vec2_uint16_t size, MyCOLLIDER_collider_t *collider, MyDRAWABLE_drawable_t *drawable) {
 
 	// module-scoped static buffer allocation
-	for (uint32_t i = 0; i < MyOBJECT_MAX_OBJECTS; i++) {
+	for (uint32_t i = 0; i < MYOBJECT_MAX_OBJECTS; i++) {
 		struct ctx_object *obj = object_obj_pool + i;
 		if (obj->active) continue;
 		

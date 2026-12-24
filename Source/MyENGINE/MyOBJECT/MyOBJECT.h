@@ -3,7 +3,7 @@
 #include "MyDRAWABLE.h"
 #include "MyCOMMON.h"
 
-#define MyOBJECT_MAX_OBJECTS 64
+#define MYOBJECT_MAX_OBJECTS 64
 
 typedef struct ctx_object *MyOBJECT_handle_t;
 

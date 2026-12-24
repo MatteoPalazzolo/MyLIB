@@ -2,7 +2,7 @@
 #include <stdint.h>
 #include "LPC17xx.h"
 
-#define MyLED_NUM 8U
+#define MYLED_NUM 8U
 
 void MyLED_init(void);
 void MyLED_deinit(void);

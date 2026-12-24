@@ -11,13 +11,13 @@ typedef enum {
 } MyTIME_vtimer_mode_t;
 
 typedef struct vtimer_ctx *MyTIME_vtimer_t;
-typedef void (*MyTIME_vtimer_callback)(void);
+typedef void (*MyTIME_vtimer_callback_t)(void);
 
 MyTIME_vtimer_t MyTIME_create_vtimer(
 	MyTIME_vtimer_mode_t vtimer_mode,
 	bool repeat,
 	uint32_t interval,
-	MyTIME_vtimer_callback callback
+	MyTIME_vtimer_callback_t callback
 );
 MyLIB_err_t MyTIME_destroy_vtimer(MyTIME_vtimer_t vtimer);
 

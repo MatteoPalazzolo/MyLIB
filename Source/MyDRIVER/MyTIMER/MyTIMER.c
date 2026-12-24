@@ -126,7 +126,7 @@ static struct timer_ctx timers[] = {
 	}
 };
 
-static void _MyTIMER_init(MyTIMER_handle_t *handle) {
+static void timer_init(MyTIMER_handle_t *handle) {
 	LPC_SC->PCONP |= handle->pcomp_bitmask; // Power up timer
 	handle->timer_register_struct->TCR = (1UL << 1); // Reset timer (bit 1 = 1) e stop timer (bit 0 = 0)
 	handle->timer_register_struct->CTCR = 0; // Inizializza il timer in timer mode
@@ -138,7 +138,7 @@ static void _MyTIMER_init(MyTIMER_handle_t *handle) {
 	NVIC_ClearPendingIRQ(handle->irq_ptr); // Rimuove gli IRQ rimanenti
 }
 
-static void _MyTIMER_reset(MyTIMER_handle_t *handle) {
+static void timer_reset(MyTIMER_handle_t *handle) {
 	NVIC_DisableIRQ(handle->irq_ptr); // Disabilita gli interrupt
 	handle->timer_register_struct->TCR = (1UL << 1); // Reset timer (bit 1 = 1) e stop timer (bit 0 = 0)
 	// Clear degli interrupt (bit 0-5)
@@ -152,7 +152,7 @@ static void _MyTIMER_reset(MyTIMER_handle_t *handle) {
 	NVIC_ClearPendingIRQ(handle->irq_ptr); // Rimuove gli IRQ rimanenti
 	NVIC_EnableIRQ(handle->irq_ptr); // Abilita gli interrupt
 }
-static void _MyTIMER_reset_no_interrupt(MyTIMER_handle_t *handle) {
+static void timer_reset_no_interrupt(MyTIMER_handle_t *handle) {
 	NVIC_DisableIRQ(handle->irq_ptr); // Disabilita gli interrupt
 	handle->timer_register_struct->TCR = (1UL << 1); // Reset timer (bit 1 = 1) e stop timer (bit 0 = 0)
 	// Clear degli interrupt (bit 0-5)
@@ -166,7 +166,7 @@ static void _MyTIMER_reset_no_interrupt(MyTIMER_handle_t *handle) {
 	NVIC_EnableIRQ(handle->irq_ptr); // Abilita gli interrupt
 }
 
-static void _MyTIMER_stop(MyTIMER_handle_t *handle) {
+static void timer_stop(MyTIMER_handle_t *handle) {
 	handle->timer_register_struct->TCR = (1UL << 1); // Reset timer (bit 1 = 1) e stop timer (bit 0 = 0)
 	// Clear degli interrupt (bit 0-5)
 	handle->timer_register_struct->IR = (1UL) | (1UL << 1) | (1UL << 2) | (1UL << 3) | (1UL << 4) | (1UL << 5);
@@ -177,7 +177,7 @@ MyTIMER_handle_t *MyTIMER_get_handle(MyTIMER_id_t id) {
 	if (id >= MYTIMER_NUM_TIMERS || id < 0) return NULL;
 	MyTIMER_handle_t *handle = &timers[id];
 	if (!handle->initialized) {
-		_MyTIMER_init(handle);
+		timer_init(handle);
 		handle->initialized = true;
 	}
 	return handle;
@@ -188,7 +188,7 @@ MyLIB_err_t MyTIMER_set_timescale_unit(MyTIMER_handle_t *handle, MyLIB_timescale
     switch (divider) {
         case MYTIMER_DIVIDER_FULL:   clk_div = 1U; break;
         case MYTIMER_DIVIDER_HALF:   clk_div = 2U; break;
-        case MYTIMER_DIVIDER_FORTH:  clk_div = 4U; break;
+        case MYTIMER_DIVIDER_FOURTH:  clk_div = 4U; break;
         case MYTIMER_DIVIDER_EIGHTH: clk_div = 8U; break;
         default:     return MYLIB_ERR_INVALID_ARG;
     }
@@ -207,12 +207,12 @@ MyLIB_err_t MyTIMER_set_timescale_raw(MyTIMER_handle_t *handle, uint32_t prescal
     switch (divider) {
         case MYTIMER_DIVIDER_FULL:   clk_div = 1U; break;
         case MYTIMER_DIVIDER_HALF:   clk_div = 2U; break;
-        case MYTIMER_DIVIDER_FORTH:  clk_div = 4U; break;
+        case MYTIMER_DIVIDER_FOURTH:  clk_div = 4U; break;
         case MYTIMER_DIVIDER_EIGHTH: clk_div = 8U; break;
         default:     return MYLIB_ERR_INVALID_ARG;
     }
 	
-    _MyTIMER_reset(handle);
+    timer_reset(handle);
 	
 	uint32_t shift = handle->pclk_divider_bit_pos;
     uint32_t reg   = *handle->pclk_divider_ptr;
@@ -240,7 +240,7 @@ MyLIB_err_t MyTIMER_init_match(
 		return MYLIB_ERR_INVALID_ARG;
 	}
 	
-	_MyTIMER_reset_no_interrupt(handle);
+	timer_reset_no_interrupt(handle);
 	
 	uint32_t mask = (uint32_t)0b111 << mask_pos;
 	handle->timer_register_struct->MCR = (handle->timer_register_struct->MCR & ~mask) |
@@ -266,11 +266,11 @@ MyLIB_err_t MyTIMER_stop(MyTIMER_handle_t *handle) {
 	return MYLIB_OK;
 }
 MyLIB_err_t MyTIMER_reset(MyTIMER_handle_t *handle) {
-	_MyTIMER_reset_no_interrupt(handle);
+	timer_reset_no_interrupt(handle);
 	return MYLIB_OK;
 }
 MyLIB_err_t MyTIMER_restart(MyTIMER_handle_t *handle) {
-	_MyTIMER_reset_no_interrupt(handle);
+	timer_reset_no_interrupt(handle);
 	handle->timer_register_struct->TCR = (1 << 0); // Timer start (bit 0 = 1)
 	return MYLIB_OK;
 }

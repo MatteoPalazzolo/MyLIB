@@ -33,9 +33,9 @@ struct adc_channel_ctx {
 	MyADC_callback_t callback;
 };
 
-static struct adc_channel_ctx channels[ADC_CHANNELS] = {
+static struct adc_channel_ctx channels[MYADC_CHANNEL_COUNT] = {
 	{
-		.id = ADC_CHANNEL_0,
+		.id = MYADC_CHANNEL_0,
 		.data_register = &(LPC_ADC->ADDR0),
 		.pinsel_register = &(LPC_PINCON->PINSEL1),
 		.pinmode_register = &(LPC_PINCON->PINMODE1),
@@ -46,7 +46,7 @@ static struct adc_channel_ctx channels[ADC_CHANNELS] = {
 		.callback = NULL
 	},
 	{
-		.id = ADC_CHANNEL_1,
+		.id = MYADC_CHANNEL_1,
 		.data_register = &(LPC_ADC->ADDR1),
 		.pinsel_register = &(LPC_PINCON->PINSEL1),
 		.pinmode_register = &(LPC_PINCON->PINMODE1),
@@ -57,7 +57,7 @@ static struct adc_channel_ctx channels[ADC_CHANNELS] = {
 		.callback = NULL
 	},
 	{
-		.id = ADC_CHANNEL_2,
+		.id = MYADC_CHANNEL_2,
 		.data_register = &(LPC_ADC->ADDR2),
 		.pinsel_register = &(LPC_PINCON->PINSEL1),
 		.pinmode_register = &(LPC_PINCON->PINMODE1),
@@ -68,7 +68,7 @@ static struct adc_channel_ctx channels[ADC_CHANNELS] = {
 		.callback = NULL
 	},
 	{
-		.id = ADC_CHANNEL_3,
+		.id = MYADC_CHANNEL_3,
 		.data_register = &(LPC_ADC->ADDR3),
 		.pinsel_register = &(LPC_PINCON->PINSEL1),
 		.pinmode_register = &(LPC_PINCON->PINMODE1),
@@ -79,7 +79,7 @@ static struct adc_channel_ctx channels[ADC_CHANNELS] = {
 		.callback = NULL
 	},
 	{
-		.id = ADC_CHANNEL_4,
+		.id = MYADC_CHANNEL_4,
 		.data_register = &(LPC_ADC->ADDR4),
 		.pinsel_register = &(LPC_PINCON->PINSEL3),
 		.pinmode_register = &(LPC_PINCON->PINMODE3),
@@ -90,7 +90,7 @@ static struct adc_channel_ctx channels[ADC_CHANNELS] = {
 		.callback = NULL
 	},
 	{
-		.id = ADC_CHANNEL_5,
+		.id = MYADC_CHANNEL_5,
 		.data_register = &(LPC_ADC->ADDR5),
 		.pinsel_register = &(LPC_PINCON->PINSEL3),
 		.pinmode_register = &(LPC_PINCON->PINMODE3),
@@ -101,7 +101,7 @@ static struct adc_channel_ctx channels[ADC_CHANNELS] = {
 		.callback = NULL
 	},
 	{
-		.id = ADC_CHANNEL_6,
+		.id = MYADC_CHANNEL_6,
 		.data_register = &(LPC_ADC->ADDR6),
 		.pinsel_register = &(LPC_PINCON->PINSEL0),
 		.pinmode_register = &(LPC_PINCON->PINMODE0),
@@ -112,7 +112,7 @@ static struct adc_channel_ctx channels[ADC_CHANNELS] = {
 		.callback = NULL
 	},
 	{
-		.id = ADC_CHANNEL_7,
+		.id = MYADC_CHANNEL_7,
 		.data_register = &(LPC_ADC->ADDR7),
 		.pinsel_register = &(LPC_PINCON->PINSEL0),
 		.pinmode_register = &(LPC_PINCON->PINMODE0),
@@ -124,7 +124,7 @@ static struct adc_channel_ctx channels[ADC_CHANNELS] = {
 	}
 };
 
-void _MyADC_enable_pin(MyADC_channel_handle_t *handle) {
+static void adc_enable_pin(MyADC_channel_handle_t *handle) {
 	// Set pin to ADC alternate function
 	uint32_t sel = *(handle->pinsel_register);
 	sel &= ~(3UL << handle->pin_shift);
@@ -138,7 +138,7 @@ void _MyADC_enable_pin(MyADC_channel_handle_t *handle) {
 	*(handle->pinmode_register) = mode;
 }
 
-void _MyADC_disable_pin(MyADC_channel_handle_t *handle) {
+static void adc_disable_pin(MyADC_channel_handle_t *handle) {
 	// Reset pin back to default GPIO function (0b00)
 	*(handle->pinsel_register) &= ~(3UL << handle->pin_shift);
 
@@ -149,27 +149,27 @@ void _MyADC_disable_pin(MyADC_channel_handle_t *handle) {
 	*(handle->pinmode_register) = mode;
 }
 
-void _MyADC_enable_channel(MyADC_channel_handle_t *handle) {
+static void adc_enable_channel(MyADC_channel_handle_t *handle) {
 	LPC_ADC->ADCR |= (1UL << handle->id);
 }
-void _MyADC_disable_channel(MyADC_channel_handle_t *handle) {
+static void adc_disable_channel(MyADC_channel_handle_t *handle) {
 	LPC_ADC->ADCR &= ~(1UL << handle->id);
 }
 
-void _MyADC_enable_interrupt(MyADC_channel_handle_t *handle) {
+static void adc_enable_interrupt(MyADC_channel_handle_t *handle) {
 	LPC_ADC->ADINTEN |= (1UL << handle->id);
 }
-void _MyADC_disable_interrupt(MyADC_channel_handle_t *handle) {
+static void adc_disable_interrupt(MyADC_channel_handle_t *handle) {
 	LPC_ADC->ADINTEN &= ~(1UL << handle->id);
 }
 
 MyLIB_err_t MyADC_init(MyADC_divider_t divider, MyADC_interrupt_mode_t interrupt_mode) {
 	uint32_t clk_div;
     switch (divider) {
-        case MyADC_FULL:   clk_div = 1U; break;
-        case MyADC_HALF:   clk_div = 2U; break;
-        case MyADC_FOURTH:  clk_div = 4U; break;
-        case MyADC_EIGHTH: clk_div = 8U; break;
+        case MYADC_DIVIDER_FULL:   clk_div = 1U; break;
+        case MYADC_DIVIDER_HALF:   clk_div = 2U; break;
+        case MYADC_DIVIDER_FOURTH:  clk_div = 4U; break;
+        case MYADC_DIVIDER_EIGHTH: clk_div = 8U; break;
         default:     return MYLIB_ERR_INVALID_ARG;
     }
 	
@@ -201,10 +201,10 @@ MyLIB_err_t MyADC_init(MyADC_divider_t divider, MyADC_interrupt_mode_t interrupt
 	adinten &= ~(0xFF); // Disabilita tutti gli interrupt sui canali
 	
 	switch (interrupt_mode) {
-		case MyADC_GLOBAL_INTERRUPT:
+		case MYADC_INTERRUPT_MODE_GLOBAL:
 			adinten |= (1UL << MYADC_ADINTEN_INTERRUPT_MODE_BIT);
 			break;
-		case MyADC_CHANNEL_INTERRUPT:
+		case MYADC_INTERRUPT_MODE_CHANNEL:
 			adinten &= ~(1UL << MYADC_ADINTEN_INTERRUPT_MODE_BIT);
 			break;
 	}
@@ -213,7 +213,7 @@ MyLIB_err_t MyADC_init(MyADC_divider_t divider, MyADC_interrupt_mode_t interrupt
 	NVIC_EnableIRQ(ADC_IRQn); // Abilita gli interrupt dell'ADC
 	
 	int i;
-	for (i = 0; i < ADC_CHANNELS; i++) {
+	for (i = 0; i < MYADC_CHANNEL_COUNT; i++) {
 		channels[i].enabled = false;
 		channels[i].generates_interrupt = false;
 	}
@@ -242,7 +242,7 @@ MyLIB_err_t MyADC_convert() {
 }
 
 MyADC_channel_handle_t *MyADC_get_channel_handle(MyADC_channel_id_t id) {
-	if (id < 0 || id >= ADC_CHANNELS) return NULL;
+	if (id < 0 || id >= MYADC_CHANNEL_COUNT) return NULL;
 	return &(channels[id]);
 }
 
@@ -263,16 +263,16 @@ MyADC_read_result_t MyADC_read_channel(MyADC_channel_handle_t *handle) {
 
 MyLIB_err_t MyADC_enable_channel(MyADC_channel_handle_t *handle) {
 	if (!handle->enabled) {
-		_MyADC_enable_pin(handle);
-		_MyADC_enable_channel(handle);
+		adc_enable_pin(handle);
+		adc_enable_channel(handle);
 		handle->enabled = true;
 	}
 	return MYLIB_OK;
 }
 MyLIB_err_t MyADC_disable_channel(MyADC_channel_handle_t *handle) {
 	if (handle->enabled) {
-		_MyADC_disable_channel(handle);
-		_MyADC_disable_pin(handle);
+		adc_disable_channel(handle);
+		adc_disable_pin(handle);
 		handle->enabled = false;
 	}
 	return MYLIB_OK;
@@ -280,14 +280,14 @@ MyLIB_err_t MyADC_disable_channel(MyADC_channel_handle_t *handle) {
 
 MyLIB_err_t MyADC_enable_channel_interrupt(MyADC_channel_handle_t *handle) {
 	if (!handle->generates_interrupt) {
-		_MyADC_enable_interrupt(handle);
+		adc_enable_interrupt(handle);
 		handle->generates_interrupt = true;
 	}
 	return MYLIB_OK;
 }
 MyLIB_err_t MyADC_disable_channel_interrupt(MyADC_channel_handle_t *handle) {
 	if (handle->generates_interrupt) {
-		_MyADC_disable_interrupt(handle);
+		adc_disable_interrupt(handle);
 		handle->generates_interrupt = false;
 	}
 	return MYLIB_OK;
@@ -300,7 +300,7 @@ MyLIB_err_t MyADC_set_channel_callback(MyADC_channel_handle_t *handle, MyADC_cal
 
 void ADC_IRQHandler(void) {
 	int i;
-	for (i = 0; i < ADC_CHANNELS; i++) {
+	for (i = 0; i < MYADC_CHANNEL_COUNT; i++) {
 		MyADC_channel_handle_t *handle = &(channels[i]);
 		bool done = (LPC_ADC->ADSTAT >> i) & 1;
 		if (handle->generates_interrupt && done && handle->callback != NULL) {

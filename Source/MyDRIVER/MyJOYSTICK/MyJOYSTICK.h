@@ -11,22 +11,22 @@ typedef struct {
 	bool is_left;
 	bool is_right;
 	bool is_up;
-} MyJOYSTICK_raw_state;
+} MyJOYSTICK_raw_state_t;
 
 typedef struct {
 	bool is_select;
 	struct {
 		int8_t x, y;
 	} dir;
-} MyJOYSTICK_state;
+} MyJOYSTICK_state_t;
 
 
 /* FUNCTIONS */
 
 void MyJOYSTICK_init(void);
 
-MyJOYSTICK_raw_state MyJOYSTICK_get_raw_state(void);
+MyJOYSTICK_raw_state_t MyJOYSTICK_get_raw_state(void);
 
-MyJOYSTICK_state MyJOYSTICK_get_state(void);
+MyJOYSTICK_state_t MyJOYSTICK_get_state(void);
 
 

@@ -4,7 +4,7 @@
 #include "MyOBJECT_internal.h"
 
 //py: __import__("math").gcd(320,240) == 80
-#define MyRENDERER_GRID_RESOLUTION 40
+#define MYRENDERER_GRID_RESOLUTION 40
 
 #define SCREEN_WIDTH  240
 #define SCREEN_HEIGHT 320
@@ -18,12 +18,12 @@ static void demo_full_screen_redraw() {
 	struct ctx_object *object_pool = MyOBJECT_get_object_pool_ptr();
 	
 	MyGRAPHICS_clear_screen(MYGRAPHICS_COLOR_CYAN);	
-	for (size_t i = 0; i < MyOBJECT_MAX_OBJECTS; i++) {
+	for (size_t i = 0; i < MYOBJECT_MAX_OBJECTS; i++) {
 		struct ctx_object *obj = &object_pool[i];
 		if (obj->active && obj->has_drawable) {
 			switch (obj->drawable.component_type) {
 				
-				case MyDRAWABLE_COMPONENT_RAW_IMAGE:
+				case MYDRAWABLE_COMPONENT_RAW_IMAGE:
 					MyGRAPHICS_draw_sprite(
 						obj->transform.pos.x, 
 						obj->transform.pos.y,
@@ -32,7 +32,7 @@ static void demo_full_screen_redraw() {
 						obj->drawable.component.raw_image_ptr.bitstream_ptr);
 					break;
 			
-				case MyDRAWABLE_COMPONENT_COLOR:
+				case MYDRAWABLE_COMPONENT_COLOR:
 					MyGRAPHICS_draw_rect(
 						obj->transform.pos.x, 
 						obj->transform.pos.y,
@@ -50,13 +50,13 @@ static void demo_full_screen_redraw() {
 
 }
 
-const uint16_t object_pool_len = MyOBJECT_MAX_OBJECTS;	
+const uint16_t object_pool_len = MYOBJECT_MAX_OBJECTS;	
 struct ctx_object *object_pool_ptr = NULL;
 static uint16_t dirty_grid[CELL_NUMS] = {0};
 
 static void foreach_cell(MySHAPE_rect_t cell) {
 	// check all sprites and see if their object size and pos overlap with the current cell
-	for (size_t i = 0; i < MyOBJECT_MAX_OBJECTS; i++) {
+	for (size_t i = 0; i < MYOBJECT_MAX_OBJECTS; i++) {
 		if (!object_pool_ptr[i].active) continue;
 		
 		bool colliding = MySHAPE_is_colliding_rect_rect(cell, (MySHAPE_rect_t){

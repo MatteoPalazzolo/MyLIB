@@ -20,7 +20,7 @@ MyDRAWABLE_drawable_t MyDRAWABLE_create_indexed_image(
     uint16_t                    z_index
 ) {
     MyDRAWABLE_drawable_t drawable = MyDRAWABLE_make_base(
-        MyDRAWABLE_COMPONENT_INDEXED_IMAGE,
+        MYDRAWABLE_COMPONENT_INDEXED_IMAGE,
         z_index
     );
 
@@ -39,7 +39,7 @@ MyDRAWABLE_drawable_t MyDRAWABLE_create_indexed_video(
     uint16_t                    z_index
 ) {
     MyDRAWABLE_drawable_t drawable = MyDRAWABLE_make_base(
-        MyDRAWABLE_COMPONENT_INDEXED_VIDEO,
+        MYDRAWABLE_COMPONENT_INDEXED_VIDEO,
         z_index
     );
 
@@ -57,7 +57,7 @@ MyDRAWABLE_drawable_t MyDRAWABLE_create_raw_image(
     uint16_t                    z_index
 ) {
     MyDRAWABLE_drawable_t drawable = MyDRAWABLE_make_base(
-        MyDRAWABLE_COMPONENT_RAW_IMAGE,
+        MYDRAWABLE_COMPONENT_RAW_IMAGE,
         z_index
     );
 
@@ -74,7 +74,7 @@ MyDRAWABLE_drawable_t MyDRAWABLE_create_raw_video(
     uint16_t                    z_index
 ) {
     MyDRAWABLE_drawable_t drawable = MyDRAWABLE_make_base(
-        MyDRAWABLE_COMPONENT_RAW_VIDEO,
+        MYDRAWABLE_COMPONENT_RAW_VIDEO,
         z_index
     );
 
@@ -95,7 +95,7 @@ MyDRAWABLE_drawable_t MyDRAWABLE_create_text(
     uint16_t                    z_index
 ) {
     MyDRAWABLE_drawable_t drawable = MyDRAWABLE_make_base(
-        MyDRAWABLE_COMPONENT_TEXT,
+        MYDRAWABLE_COMPONENT_TEXT,
         z_index
     );
 
@@ -114,7 +114,7 @@ MyDRAWABLE_drawable_t MyDRAWABLE_create_color(
     uint16_t                    z_index
 ) {
     MyDRAWABLE_drawable_t drawable = MyDRAWABLE_make_base(
-        MyDRAWABLE_COMPONENT_COLOR,
+        MYDRAWABLE_COMPONENT_COLOR,
         z_index
     );
 

@@ -33,8 +33,8 @@ P1.28 Right
 P1.29 Up
 */
 
-MyJOYSTICK_raw_state MyJOYSTICK_get_raw_state(void) {
-	return (MyJOYSTICK_raw_state){
+MyJOYSTICK_raw_state_t MyJOYSTICK_get_raw_state(void) {
+	return (MyJOYSTICK_raw_state_t){
 		.is_select 	= !(LPC_GPIO1->FIOPIN & (0b1<<25)),
 		.is_down 	= !(LPC_GPIO1->FIOPIN & (0b1<<26)),
 		.is_left 	= !(LPC_GPIO1->FIOPIN & (0b1<<27)),
@@ -43,9 +43,9 @@ MyJOYSTICK_raw_state MyJOYSTICK_get_raw_state(void) {
 	};
 }
 
-MyJOYSTICK_state MyJOYSTICK_get_state(void) {
-	MyJOYSTICK_raw_state s = MyJOYSTICK_get_raw_state();
-	return (MyJOYSTICK_state){
+MyJOYSTICK_state_t MyJOYSTICK_get_state(void) {
+	MyJOYSTICK_raw_state_t s = MyJOYSTICK_get_raw_state();
+	return (MyJOYSTICK_state_t){
 		.is_select 	= s.is_select,
 		.dir = {
 			.x = s.is_right - s.is_left,

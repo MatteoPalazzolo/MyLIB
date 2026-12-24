@@ -13,17 +13,17 @@ void MyLED_deinit(void) {
 }
 
 void MyLED_on(uint8_t index) {
-    if (index >= MyLED_NUM) return;
+    if (index >= MYLED_NUM) return;
     LPC_GPIO2->FIOSET = (1UL << index);
 }
 
 void MyLED_off(uint8_t index) {
-    if (index >= MyLED_NUM) return;
+    if (index >= MYLED_NUM) return;
     LPC_GPIO2->FIOCLR = (1UL << index);
 }
 
 void MyLED_toggle(uint8_t index) {
-    if (index >= MyLED_NUM) return;
+    if (index >= MYLED_NUM) return;
     if (LPC_GPIO2->FIOPIN & (1UL << index)) {
         MyLED_off(index);
     } else {

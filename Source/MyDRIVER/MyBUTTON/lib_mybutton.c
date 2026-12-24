@@ -22,7 +22,7 @@ typedef struct {
     MyBUTTON_callback_t on_release[MAX_CALLBACKS_PER_EVENT];
 } BUTTON_state_t;
 
-static volatile BUTTON_state_t buttons[NUM_BUTTON_IDS] = {
+static volatile BUTTON_state_t buttons[MYBUTTON_NUM_IDS] = {
     { PIN_INT0, 0U, 0U, 0U, {NULL}, {NULL} }, /* P2.10 -> INT0 */
     { PIN_KEY1, 0U, 0U, 0U, {NULL}, {NULL} }, /* P2.11 -> KEY1 */
     { PIN_KEY2, 0U, 0U, 0U, {NULL}, {NULL} }  /* P2.12 -> KEY2 */
@@ -37,7 +37,7 @@ static void invoke_callbacks(volatile MyBUTTON_callback_t *cb_list) {
 }
 
 static void button_debounce_task(void) {
-    for (uint8_t i = 0U; i < NUM_BUTTON_IDS; i++) {
+    for (uint8_t i = 0U; i < MYBUTTON_NUM_IDS; i++) {
         if (buttons[i].use_debounce && buttons[i].debounce_ticks > 0U) {
             buttons[i].debounce_ticks--;
 
@@ -62,7 +62,7 @@ static void button_debounce_task(void) {
 }
 
 MyLIB_err_t MyBUTTON_init(uint8_t button_flags, uint8_t debounce_flags) {
-    if (button_flags == 0U || (button_flags & (uint8_t)~MyBUTTON_ALL)) {
+    if (button_flags == 0U || (button_flags & (uint8_t)~MYBUTTON_ALL)) {
         return MYLIB_ERR_INVALID_ARG;
     }
     if (debounce_flags & (uint8_t)~button_flags) {
@@ -71,22 +71,22 @@ MyLIB_err_t MyBUTTON_init(uint8_t button_flags, uint8_t debounce_flags) {
 
     uint32_t gpio2_mask = 0UL;
 
-    if (button_flags & MyBUTTON_INT0) {
+    if (button_flags & MYBUTTON_INT0) {
         LPC_PINCON->PINSEL4 &= ~(0x03UL << 20);
         gpio2_mask |= PIN_INT0;
-        buttons[0].use_debounce = (debounce_flags & MyBUTTON_INT0) ? 1U : 0U;
+        buttons[0].use_debounce = (debounce_flags & MYBUTTON_INT0) ? 1U : 0U;
     }
 
-    if (button_flags & MyBUTTON_KEY1) {
+    if (button_flags & MYBUTTON_KEY1) {
         LPC_PINCON->PINSEL4 &= ~(0x03UL << 22);
         gpio2_mask |= PIN_KEY1;
-        buttons[1].use_debounce = (debounce_flags & MyBUTTON_KEY1) ? 1U : 0U;
+        buttons[1].use_debounce = (debounce_flags & MYBUTTON_KEY1) ? 1U : 0U;
     }
 
-    if (button_flags & MyBUTTON_KEY2) {
+    if (button_flags & MYBUTTON_KEY2) {
         LPC_PINCON->PINSEL4 &= ~(0x03UL << 24);
         gpio2_mask |= PIN_KEY2;
-        buttons[2].use_debounce = (debounce_flags & MyBUTTON_KEY2) ? 1U : 0U;
+        buttons[2].use_debounce = (debounce_flags & MYBUTTON_KEY2) ? 1U : 0U;
     }
 
     /* Aggancia il RIT solo se almeno un pulsante richiede il debouncing */
@@ -112,12 +112,12 @@ MyLIB_err_t MyBUTTON_init(uint8_t button_flags, uint8_t debounce_flags) {
 
 MyLIB_err_t MyBUTTON_bind(MyBUTTON_ids_t button_flags, MyBUTTON_events_t event_flags, MyBUTTON_callback_t callback) {
     if (callback == NULL) return MYLIB_ERR_NULL_PTR;
-    if (button_flags == 0 || (button_flags & (uint8_t)~MyBUTTON_ALL)) return MYLIB_ERR_INVALID_ARG;
-    if (event_flags == 0 || (event_flags & (uint8_t)~MyBUTTON_ONALL)) return MYLIB_ERR_INVALID_ARG;
+    if (button_flags == 0 || (button_flags & (uint8_t)~MYBUTTON_ALL)) return MYLIB_ERR_INVALID_ARG;
+    if (event_flags == 0 || (event_flags & (uint8_t)~MYBUTTON_ONALL)) return MYLIB_ERR_INVALID_ARG;
 
-    for (uint8_t b = 0U; b < NUM_BUTTON_IDS; b++) {
+    for (uint8_t b = 0U; b < MYBUTTON_NUM_IDS; b++) {
         if (button_flags & (1U << b)) {
-            for (uint8_t e = 0U; e < NUM_BUTTON_EVENTS; e++) {
+            for (uint8_t e = 0U; e < MYBUTTON_NUM_EVENTS; e++) {
                 if (event_flags & (1U << e)) {
                     volatile MyBUTTON_callback_t *ptr = (e == 0U) ? buttons[b].on_press : buttons[b].on_release;
                     uint8_t i = 0U;
@@ -137,7 +137,7 @@ void EINT3_IRQHandler(void) {
     const uint32_t rising  = LPC_GPIOINT->IO2IntStatR;
     const uint32_t pending = falling | rising;
 
-    for (uint8_t i = 0U; i < NUM_BUTTON_IDS; i++) {
+    for (uint8_t i = 0U; i < MYBUTTON_NUM_IDS; i++) {
         uint32_t mask = buttons[i].pin_mask;
 
         if (pending & mask) {

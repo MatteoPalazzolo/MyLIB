@@ -27,19 +27,19 @@ void SysTick_Handler(void) {
 	if (systick.handler_callback != NULL) systick.handler_callback();
 }
 
-static void _MySYSTICK_init(void) {
+static void systick_init(void) {
 	SysTick_Config(systick.prescaler);
 	systick.ticks = 0UL;
 	systick.initialized = true;
 }
-static uint32_t _MySYSTICK_get_scaled_ticks(MyLIB_timescale_t timescale) {
+static uint32_t systick_get_scaled_ticks(MyLIB_timescale_t timescale) {
 	uint64_t scaled = ((uint64_t)systick.ticks * (uint64_t)systick.prescaler * (uint64_t)timescale) / (uint64_t)SystemCoreClock;
 	return (uint32_t)scaled;
 }
 
 MySYSTICK_handle_t *MySYSTICK_get_handle(void) {
 	if (!systick.initialized) {
-		_MySYSTICK_init();
+		systick_init();
 	}
 	return &systick;
 }
@@ -63,16 +63,16 @@ MyLIB_err_t MySYSTICK_set_callback(MySYSTICK_handle_t *handle, void_callback_t c
 
 MyLIB_err_t MySYSTICK_wait(MySYSTICK_handle_t *handle, uint32_t interval, MyLIB_timescale_t timescale) {
 	if (!handle->initialized) return MYLIB_ERR_NOT_INITIALIZED;
-	uint32_t scaled_ticks = _MySYSTICK_get_scaled_ticks(timescale) + interval;
-	uint32_t current_ticks = _MySYSTICK_get_scaled_ticks(timescale);
+	uint32_t scaled_ticks = systick_get_scaled_ticks(timescale) + interval;
+	uint32_t current_ticks = systick_get_scaled_ticks(timescale);
 	while (scaled_ticks > current_ticks) {
 		__ASM("nop");
-		current_ticks = _MySYSTICK_get_scaled_ticks(timescale);
+		current_ticks = systick_get_scaled_ticks(timescale);
 	}
 	return MYLIB_OK;
 }
 
 uint32_t MySYSTICK_get_time(MySYSTICK_handle_t *handle, MyLIB_timescale_t timescale) {
 	if (!handle->initialized) return 0;
-	return _MySYSTICK_get_scaled_ticks(timescale);
+	return systick_get_scaled_ticks(timescale);
 }

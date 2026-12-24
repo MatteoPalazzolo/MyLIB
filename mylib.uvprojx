@@ -551,9 +551,9 @@
           <GroupName>MyDRIVER/MyLED</GroupName>
           <Files>
             <File>
-              <FileName>myled_lib.c</FileName>
+              <FileName>MyLED.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Source\MyDRIVER\MyLED\myled_lib.c</FilePath>
+              <FilePath>.\Source\MyDRIVER\MyLED\MyLED.c</FilePath>
             </File>
             <File>
               <FileName>MyLED.h</FileName>
@@ -1389,9 +1389,9 @@
           <GroupName>MyDRIVER/MyLED</GroupName>
           <Files>
             <File>
-              <FileName>myled_lib.c</FileName>
+              <FileName>MyLED.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Source\MyDRIVER\MyLED\myled_lib.c</FilePath>
+              <FilePath>.\Source\MyDRIVER\MyLED\MyLED.c</FilePath>
             </File>
             <File>
               <FileName>MyLED.h</FileName>

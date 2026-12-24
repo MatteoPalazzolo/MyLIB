@@ -27,9 +27,9 @@ extern uint8_t ScaleFlag; // <- ScaleFlag needs to visible in order for the emul
  *----------------------------------------------------------------------------*/
 
 typedef enum {
-	LAYER_WALL 	  = (1U << 0),
-	LAYER_PLAYER  = (1U << 0),
-} MAIN_collision_layers;
+	MAIN_COLLISION_LAYER_WALL 	  = (1U << 0),
+	MAIN_COLLISION_LAYER_PLAYER  = (1U << 1),
+} MAIN_collision_layer_t;
 
 int main (void) {
 
@@ -61,9 +61,9 @@ int main (void) {
 	
 	// MyLED_init();
 	
-	// MyBUTTON_init(MyBUTTON_KEY1, 0 /*MyBUTTON_KEY1*/);
-	// MyBUTTON_bind(MyBUTTON_KEY1, MyBUTTON_ONCLICK  , on_button_click);
-	// MyBUTTON_bind(MyBUTTON_KEY1, MyBUTTON_ONRELEASE, commit_char);
+	// MyBUTTON_init(MYBUTTON_KEY1, 0 /*MYBUTTON_KEY1*/);
+	// MyBUTTON_bind(MYBUTTON_KEY1, MYBUTTON_ONCLICK  , on_button_click);
+	// MyBUTTON_bind(MYBUTTON_KEY1, MYBUTTON_ONRELEASE, commit_char);
 	
 	// MyRIT_init();
 	// MyRIT_bind(do_led,    30,  0);
@@ -76,7 +76,7 @@ int main (void) {
 	// MyTIMER_set_match(MyTIMER_T0, MyTIMER_MR1,  300 /*300ms*/, MyTIMER_MODE_INT | MyTIMER_MODE_RESET | MyTIMER_MODE_STOP, on_t0_300ms);
 	// MyTIMER_set_match(MyTIMER_T1, MyTIMER_MR0, 2000 /*  2s */, MyTIMER_MODE_INT | MyTIMER_MODE_RESET | MyTIMER_MODE_STOP, commit_world);
 	
-	// UI_RunTestSuite();
+	// MyGRAPHICS_run_test_suite();
 	
 	MyMUSIC_init();
 	MyMUSIC_play_song(&songtitle_super_mario, 2, true);
@@ -94,7 +94,7 @@ int main (void) {
 		MyCOLLIDER_collider_t rect = MyCOLLIDER_make_rect(
 			(vec2_int16_t){0, 0}, 
 			(vec2_uint16_t){16, 16},
-			LAYER_PLAYER, LAYER_WALL | LAYER_PLAYER
+			MAIN_COLLISION_LAYER_PLAYER, MAIN_COLLISION_LAYER_WALL | MAIN_COLLISION_LAYER_PLAYER
 		);
 
 		player = MyOBJECT_create(
@@ -109,7 +109,7 @@ int main (void) {
 		MyCOLLIDER_collider_t rect = MyCOLLIDER_make_rect(
 			(vec2_int16_t){0, 0}, 
 			(vec2_uint16_t){24, 24},
-			LAYER_PLAYER, LAYER_WALL | LAYER_PLAYER
+			MAIN_COLLISION_LAYER_PLAYER, MAIN_COLLISION_LAYER_WALL | MAIN_COLLISION_LAYER_PLAYER
 		);
 
 		enemy = MyOBJECT_create(

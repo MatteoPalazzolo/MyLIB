@@ -4,8 +4,8 @@
 #include <stddef.h>
 #include <stdbool.h>
 
-#define UI_CHAR_W  8u
-#define UI_CHAR_H  16u
+#define MYGRAPHICS_CHAR_W  8u
+#define MYGRAPHICS_CHAR_H  16u
 
 
 /* --- Helper di clipping ---
@@ -43,18 +43,18 @@ static inline bool ui_clip_rect(int32_t x, int32_t y, int32_t w, int32_t h,
 
 /* --- Clipping linea (Cohen-Sutherland) --- */
 
-#define UI_OUT_LEFT   0x01u
-#define UI_OUT_RIGHT  0x02u
-#define UI_OUT_TOP    0x04u
-#define UI_OUT_BOTTOM 0x08u
+#define MYGRAPHICS_OUT_LEFT   0x01u
+#define MYGRAPHICS_OUT_RIGHT  0x02u
+#define MYGRAPHICS_OUT_TOP    0x04u
+#define MYGRAPHICS_OUT_BOTTOM 0x08u
 
 static uint8_t ui_line_outcode(int32_t x, int32_t y)
 {
     uint8_t code = 0u;
-    if (x < 0) code |= UI_OUT_LEFT;
-    else if (x >= (int32_t)MAX_X) code |= UI_OUT_RIGHT;
-    if (y < 0) code |= UI_OUT_TOP;
-    else if (y >= (int32_t)MAX_Y) code |= UI_OUT_BOTTOM;
+    if (x < 0) code |= MYGRAPHICS_OUT_LEFT;
+    else if (x >= (int32_t)MAX_X) code |= MYGRAPHICS_OUT_RIGHT;
+    if (y < 0) code |= MYGRAPHICS_OUT_TOP;
+    else if (y >= (int32_t)MAX_Y) code |= MYGRAPHICS_OUT_BOTTOM;
     return code;
 }
 
@@ -66,25 +66,25 @@ static void ui_clip_line_endpoint(int32_t *x, int32_t *y,
     int32_t ny = *y;
     int32_t edge;
 
-    if (code & UI_OUT_LEFT)
+    if (code & MYGRAPHICS_OUT_LEFT)
     {
         edge = 0;
         ny = other_y + (int32_t)(((int64_t)(ny - other_y) * (edge - other_x)) / (nx - other_x));
         nx = edge;
     }
-    else if (code & UI_OUT_RIGHT)
+    else if (code & MYGRAPHICS_OUT_RIGHT)
     {
         edge = (int32_t)MAX_X - 1;
         ny = other_y + (int32_t)(((int64_t)(ny - other_y) * (edge - other_x)) / (nx - other_x));
         nx = edge;
     }
-    else if (code & UI_OUT_TOP)
+    else if (code & MYGRAPHICS_OUT_TOP)
     {
         edge = 0;
         nx = other_x + (int32_t)(((int64_t)(nx - other_x) * (edge - other_y)) / (ny - other_y));
         ny = edge;
     }
-    else if (code & UI_OUT_BOTTOM)
+    else if (code & MYGRAPHICS_OUT_BOTTOM)
     {
         edge = (int32_t)MAX_Y - 1;
         nx = other_x + (int32_t)(((int64_t)(nx - other_x) * (edge - other_y)) / (ny - other_y));
@@ -189,7 +189,7 @@ static void ui_draw_char_clipped(int32_t x, int32_t y, char ch,
                                  int32_t min_x, int32_t min_y,
                                  int32_t max_x, int32_t max_y)
 {
-    uint8_t buffer[UI_CHAR_H];
+    uint8_t buffer[MYGRAPHICS_CHAR_H];
     uint16_t row, col;
 
     if (min_x < 0) min_x = 0;
@@ -208,8 +208,8 @@ static void ui_draw_char_clipped(int32_t x, int32_t y, char ch,
     }
 
     /* Rigetto rapido se l'intero glifo è fuori dal rettangolo di clip */
-    if (x + (int32_t)UI_CHAR_W <= min_x || x >= max_x ||
-        y + (int32_t)UI_CHAR_H <= min_y || y >= max_y)
+    if (x + (int32_t)MYGRAPHICS_CHAR_W <= min_x || x >= max_x ||
+        y + (int32_t)MYGRAPHICS_CHAR_H <= min_y || y >= max_y)
     {
         return;
     }
@@ -217,8 +217,8 @@ static void ui_draw_char_clipped(int32_t x, int32_t y, char ch,
     /* Fast-path: glifo interamente visibile e colori opachi */
     if (bkColor != MYGRAPHICS_TRANSPARENT && color != MYGRAPHICS_TRANSPARENT &&
         x >= min_x && y >= min_y &&
-        x + (int32_t)UI_CHAR_W <= max_x &&
-        y + (int32_t)UI_CHAR_H <= max_y)
+        x + (int32_t)MYGRAPHICS_CHAR_W <= max_x &&
+        y + (int32_t)MYGRAPHICS_CHAR_H <= max_y)
     {
         LCD_PutChar((uint16_t)x, (uint16_t)y, (uint8_t)ch, color, bkColor);
         return;
@@ -226,7 +226,7 @@ static void ui_draw_char_clipped(int32_t x, int32_t y, char ch,
 
     GetASCIICode(buffer, (uint8_t)ch);
 
-    for (row = 0u; row < UI_CHAR_H; row++)
+    for (row = 0u; row < MYGRAPHICS_CHAR_H; row++)
     {
         int32_t py = y + (int32_t)row;
         if (py < min_y)
@@ -238,7 +238,7 @@ static void ui_draw_char_clipped(int32_t x, int32_t y, char ch,
             break;
         }
 
-        for (col = 0u; col < UI_CHAR_W; col++)
+        for (col = 0u; col < MYGRAPHICS_CHAR_W; col++)
         {
             int32_t px = x + (int32_t)col;
             uint8_t bit_set;
@@ -308,14 +308,14 @@ void MyGRAPHICS_draw_text_wrap(int32_t x, int32_t y, const char *str,
     {
         ui_draw_char_screen(cur_x, cur_y, *str, color, bkColor);
 
-        if (cur_x + (int32_t)UI_CHAR_W < (int32_t)MAX_X)
+        if (cur_x + (int32_t)MYGRAPHICS_CHAR_W < (int32_t)MAX_X)
         {
-            cur_x += (int32_t)UI_CHAR_W;
+            cur_x += (int32_t)MYGRAPHICS_CHAR_W;
         }
-        else if (cur_y + (int32_t)UI_CHAR_H < (int32_t)MAX_Y)
+        else if (cur_y + (int32_t)MYGRAPHICS_CHAR_H < (int32_t)MAX_Y)
         {
             cur_x = 0;
-            cur_y += (int32_t)UI_CHAR_H;
+            cur_y += (int32_t)MYGRAPHICS_CHAR_H;
         }
         else
         {
@@ -353,7 +353,7 @@ void MyGRAPHICS_draw_text_bound(int32_t box_x, int32_t box_y, uint16_t box_w, ui
     if (clip_mode == MYGRAPHICS_CHAR_CLIP_WHOLE)
     {
         /* L'altezza del glifo (16 px) deve entrare per intero nel box visibile */
-        if (box_top + (int32_t)UI_CHAR_H > box_bottom)
+        if (box_top + (int32_t)MYGRAPHICS_CHAR_H > box_bottom)
         {
             return;
         }
@@ -361,7 +361,7 @@ void MyGRAPHICS_draw_text_bound(int32_t box_x, int32_t box_y, uint16_t box_w, ui
         cur_x = box_left;
         while (*str != '\0')
         {
-            if (cur_x + (int32_t)UI_CHAR_W > box_right)
+            if (cur_x + (int32_t)MYGRAPHICS_CHAR_W > box_right)
             {
                 break;
             }
@@ -369,7 +369,7 @@ void MyGRAPHICS_draw_text_bound(int32_t box_x, int32_t box_y, uint16_t box_w, ui
             ui_draw_char_clipped(cur_x, box_top, *str,
                                  color, bkColor,
                                  box_left, box_top, box_right, box_bottom);
-            cur_x += (int32_t)UI_CHAR_W;
+            cur_x += (int32_t)MYGRAPHICS_CHAR_W;
             str++;
         }
     }
@@ -391,7 +391,7 @@ void MyGRAPHICS_draw_text_bound(int32_t box_x, int32_t box_y, uint16_t box_w, ui
             ui_draw_char_clipped(cur_x, box_top, *str,
                                  color, bkColor,
                                  box_left, box_top, box_right, box_bottom);
-            cur_x += (int32_t)UI_CHAR_W;
+            cur_x += (int32_t)MYGRAPHICS_CHAR_W;
             str++;
         }
     }
@@ -429,7 +429,7 @@ void MyGRAPHICS_draw_text_box(int32_t box_x, int32_t box_y, uint16_t box_w, uint
     }
 
     len = ui_strlen_u16(str);
-    text_w = (int32_t)len * (int32_t)UI_CHAR_W;
+    text_w = (int32_t)len * (int32_t)MYGRAPHICS_CHAR_W;
 
     /* Allineamento orizzontale all'interno del box visibile */
     if (align_h == MYGRAPHICS_ALIGN_H_CENTER)
@@ -448,11 +448,11 @@ void MyGRAPHICS_draw_text_box(int32_t box_x, int32_t box_y, uint16_t box_w, uint
     /* Allineamento verticale all'interno del box visibile */
     if (align_v == MYGRAPHICS_ALIGN_V_MIDDLE)
     {
-        start_y = box_top + (eff_h - (int32_t)UI_CHAR_H) / 2;
+        start_y = box_top + (eff_h - (int32_t)MYGRAPHICS_CHAR_H) / 2;
     }
     else if (align_v == MYGRAPHICS_ALIGN_V_BOTTOM)
     {
-        start_y = box_top + eff_h - (int32_t)UI_CHAR_H;
+        start_y = box_top + eff_h - (int32_t)MYGRAPHICS_CHAR_H;
     }
     else
     {
@@ -469,13 +469,13 @@ void MyGRAPHICS_draw_text_box(int32_t box_x, int32_t box_y, uint16_t box_w, uint
     }
 
     if (start_x >= box_left + eff_w ||
-        start_y + (int32_t)UI_CHAR_H > box_top + eff_h)
+        start_y + (int32_t)MYGRAPHICS_CHAR_H > box_top + eff_h)
     {
         return;
     }
 
     MyGRAPHICS_draw_text_bound(start_x, start_y,
-                 (uint16_t)((box_left + eff_w) - start_x), (uint16_t)UI_CHAR_H,
+                 (uint16_t)((box_left + eff_w) - start_x), (uint16_t)MYGRAPHICS_CHAR_H,
                  str, color, bkColor, MYGRAPHICS_CHAR_CLIP_WHOLE);
 }
 
@@ -531,7 +531,7 @@ static void MyGRAPHICS_draw_rect_border(int32_t x, int32_t y, int32_t w, int32_t
     MyGRAPHICS_draw_rect(x + w - thickness, y + thickness, thickness, h - 2 * thickness, color);
 }
 
-void MyGRAPHICS_draw_filled_rectBorder(int32_t x, int32_t y, uint16_t w, uint16_t h,
+void MyGRAPHICS_draw_filled_rect_border(int32_t x, int32_t y, uint16_t w, uint16_t h,
                              uint16_t thickness, uint16_t fillColor, uint16_t borderColor)
 {
     if (w == 0u || h == 0u)

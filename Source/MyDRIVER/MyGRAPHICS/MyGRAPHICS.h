@@ -82,7 +82,7 @@ void MyGRAPHICS_draw_text_box(int32_t box_x, int32_t box_y, uint16_t box_w, uint
                 const char *str, uint16_t color, uint16_t bkColor,
                 MyGRAPHICS_align_h_t align_h, MyGRAPHICS_align_v_t align_v);
 
-void MyGRAPHICS_draw_filled_rectBorder(int32_t x, int32_t y, uint16_t w, uint16_t h,
+void MyGRAPHICS_draw_filled_rect_border(int32_t x, int32_t y, uint16_t w, uint16_t h,
                           uint16_t thickness, uint16_t fillColor, uint16_t borderColor);
 
 

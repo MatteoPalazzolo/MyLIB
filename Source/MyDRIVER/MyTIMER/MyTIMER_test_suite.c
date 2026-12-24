@@ -6,10 +6,10 @@
 #include <stdio.h>
 
 /* Timeout loop count (tarare in base a SystemCoreClock; ~100ms-500ms a 100MHz) */
-#define TEST_TIMEOUT_LOOPS    (5000000UL)
+#define MYTIMER_TEST_TIMEOUT_LOOPS    (5000000UL)
 
 /* --- Test Runner Macro --- */
-#define RUN_TEST(test_fn) do {                        \
+#define MYTIMER_RUN_TEST(test_fn) do {                        \
     printf("[RUN ] %s\n", #test_fn);                  \
     if ((test_fn)()) {                                \
         passed++;                                     \
@@ -110,7 +110,7 @@ static bool test_oneshot(void) {
 
     g_cb_count_0 = 0;
 
-    if (MyTIMER_set_timescale_unit(t0, MYLIB_MILLISECONDS, MYTIMER_DIVIDER_FORTH) != MYLIB_OK) return false;
+    if (MyTIMER_set_timescale_unit(t0, MYLIB_MILLISECONDS, MYTIMER_DIVIDER_FOURTH) != MYLIB_OK) return false;
     if (MyTIMER_init_match(t0, MYTIMER_MATCH_0, 10, MYTIMER_GENERATE_INTERRUPT | MYTIMER_STOP_AFTER) != MYLIB_OK) return false;
     if (MyTIMER_set_match_callback(t0, MYTIMER_MATCH_0, cb_counter_0) != MYLIB_OK) return false;
 
@@ -122,7 +122,7 @@ static bool test_oneshot(void) {
     }
 
     /* Attende il singolo interrupt */
-    uint32_t timeout = TEST_TIMEOUT_LOOPS;
+    uint32_t timeout = MYTIMER_TEST_TIMEOUT_LOOPS;
     while (g_cb_count_0 == 0 && --timeout > 0) {}
     if (g_cb_count_0 != 1) {
         printf("  [ERR] match one-shot errato: count=%lu\n",
@@ -138,7 +138,7 @@ static bool test_oneshot(void) {
     }
 
     /* Verifica che non scatti di nuovo (e che IR sia stato pulito) */
-    busy_delay(TEST_TIMEOUT_LOOPS / 10);
+    busy_delay(MYTIMER_TEST_TIMEOUT_LOOPS / 10);
     if (g_cb_count_0 != 1) {
         printf("  [ERR] interrupt ripetuto dopo one-shot: count=%lu\n",
                (unsigned long)g_cb_count_0);
@@ -158,14 +158,14 @@ static bool test_periodic_and_stop(void) {
 
     g_cb_count_0 = 0;
 
-    if (MyTIMER_set_timescale_unit(t1, MYLIB_MILLISECONDS, MYTIMER_DIVIDER_FORTH) != MYLIB_OK) return false;
+    if (MyTIMER_set_timescale_unit(t1, MYLIB_MILLISECONDS, MYTIMER_DIVIDER_FOURTH) != MYLIB_OK) return false;
     if (MyTIMER_init_match(t1, MYTIMER_MATCH_0, 5, MYTIMER_GENERATE_INTERRUPT | MYTIMER_RESET_AFTER) != MYLIB_OK) return false;
     if (MyTIMER_set_match_callback(t1, MYTIMER_MATCH_0, cb_counter_0) != MYLIB_OK) return false;
 
     if (MyTIMER_start(t1) != MYLIB_OK) return false;
 
     /* Attende almeno 3 interrupt periodici */
-    uint32_t timeout = TEST_TIMEOUT_LOOPS;
+    uint32_t timeout = MYTIMER_TEST_TIMEOUT_LOOPS;
     while (g_cb_count_0 < 3 && --timeout > 0) {}
     if (g_cb_count_0 < 3) {
         printf("  [ERR] timeout periodico: count=%lu (< 3)\n", (unsigned long)g_cb_count_0);
@@ -181,7 +181,7 @@ static bool test_periodic_and_stop(void) {
     }
 
     uint32_t count_after_stop = g_cb_count_0;
-    busy_delay(TEST_TIMEOUT_LOOPS / 10);
+    busy_delay(MYTIMER_TEST_TIMEOUT_LOOPS / 10);
     if (g_cb_count_0 != count_after_stop) {
         printf("  [ERR] interrupt ricevuti dopo stop: %lu -> %lu\n",
                (unsigned long)count_after_stop, (unsigned long)g_cb_count_0);
@@ -200,14 +200,14 @@ static bool test_pause_and_resume(void) {
 
     g_cb_count_0 = 0;
 
-    if (MyTIMER_set_timescale_unit(t2, MYLIB_MILLISECONDS, MYTIMER_DIVIDER_FORTH) != MYLIB_OK) return false;
+    if (MyTIMER_set_timescale_unit(t2, MYLIB_MILLISECONDS, MYTIMER_DIVIDER_FOURTH) != MYLIB_OK) return false;
     if (MyTIMER_init_match(t2, MYTIMER_MATCH_0, 5, MYTIMER_GENERATE_INTERRUPT | MYTIMER_RESET_AFTER) != MYLIB_OK) return false;
     if (MyTIMER_set_match_callback(t2, MYTIMER_MATCH_0, cb_counter_0) != MYLIB_OK) return false;
 
     if (MyTIMER_start(t2) != MYLIB_OK) return false;
 
     /* Attende il primo tick, poi mette in pausa con MyTIMER_stop (NO RESET) */
-    uint32_t timeout = TEST_TIMEOUT_LOOPS;
+    uint32_t timeout = MYTIMER_TEST_TIMEOUT_LOOPS;
     while (g_cb_count_0 < 1 && --timeout > 0) {}
     if (g_cb_count_0 < 1) {
         printf("  [ERR] timeout attesa primo tick\n");
@@ -224,7 +224,7 @@ static bool test_pause_and_resume(void) {
     uint32_t count_while_paused = g_cb_count_0;
 
     /* Verifica che il contatore non avanzi mentre il timer � fermo */
-    busy_delay(TEST_TIMEOUT_LOOPS / 10);
+    busy_delay(MYTIMER_TEST_TIMEOUT_LOOPS / 10);
     if (g_cb_count_0 != count_while_paused) {
         printf("  [ERR] count cambiato in pausa: %lu -> %lu\n",
                (unsigned long)count_while_paused, (unsigned long)g_cb_count_0);
@@ -239,7 +239,7 @@ static bool test_pause_and_resume(void) {
         return false;
     }
 
-    timeout = TEST_TIMEOUT_LOOPS;
+    timeout = MYTIMER_TEST_TIMEOUT_LOOPS;
     while (g_cb_count_0 <= count_while_paused && --timeout > 0) {}
 
     MyTIMER_stop(t2);
@@ -263,7 +263,7 @@ static bool test_multiple_match_channels(void) {
     g_cb_count_1 = 0;
     g_order_ok = false;
 
-    if (MyTIMER_set_timescale_unit(t3, MYLIB_MILLISECONDS, MYTIMER_DIVIDER_FORTH) != MYLIB_OK) return false;
+    if (MyTIMER_set_timescale_unit(t3, MYLIB_MILLISECONDS, MYTIMER_DIVIDER_FOURTH) != MYLIB_OK) return false;
 
     /* INTERRUPT_0 a 5ms (solo interrupt), MYTIMER_MATCH_1 a 12ms (interrupt + stop) */
     if (MyTIMER_init_match(t3, MYTIMER_MATCH_0, 5, MYTIMER_GENERATE_INTERRUPT) != MYLIB_OK) return false;
@@ -274,7 +274,7 @@ static bool test_multiple_match_channels(void) {
 
     if (MyTIMER_start(t3) != MYLIB_OK) return false;
 
-    uint32_t timeout = TEST_TIMEOUT_LOOPS;
+    uint32_t timeout = MYTIMER_TEST_TIMEOUT_LOOPS;
     while (g_cb_count_1 == 0 && --timeout > 0) {}
 
     bool still_running = MyTIMER_get_state(t3).running;
@@ -299,7 +299,7 @@ static bool test_reset_and_restart(void) {
 
     g_cb_count_0 = 0;
 
-    if (MyTIMER_set_timescale_unit(t0, MYLIB_MILLISECONDS, MYTIMER_DIVIDER_FORTH) != MYLIB_OK) return false;
+    if (MyTIMER_set_timescale_unit(t0, MYLIB_MILLISECONDS, MYTIMER_DIVIDER_FOURTH) != MYLIB_OK) return false;
     /* Intervallo da 20ms: lascia margine per resettare prima del primo match */
     if (MyTIMER_init_match(t0, MYTIMER_MATCH_0, 20, MYTIMER_GENERATE_INTERRUPT | MYTIMER_RESET_AFTER) != MYLIB_OK) return false;
     if (MyTIMER_set_match_callback(t0, MYTIMER_MATCH_0, cb_counter_0) != MYLIB_OK) return false;
@@ -307,7 +307,7 @@ static bool test_reset_and_restart(void) {
     if (MyTIMER_start(t0) != MYLIB_OK) return false;
 
     /* Attende che TC avanzi */
-    uint32_t timeout = TEST_TIMEOUT_LOOPS;
+    uint32_t timeout = MYTIMER_TEST_TIMEOUT_LOOPS;
     while (LPC_TIM0->TC == 0 && --timeout > 0) {}
     if (timeout == 0) {
         printf("  [ERR] timeout: TC non si e' incrementato dopo start\n");
@@ -326,7 +326,7 @@ static bool test_reset_and_restart(void) {
         return false;
     }
 
-    busy_delay(TEST_TIMEOUT_LOOPS / 10);
+    busy_delay(MYTIMER_TEST_TIMEOUT_LOOPS / 10);
     if (g_cb_count_0 != 0 || LPC_TIM0->TC != 0) {
         printf("  [ERR] il timer ha continuato a contare dopo reset: cb=%lu TC=%lu\n",
                (unsigned long)g_cb_count_0, (unsigned long)LPC_TIM0->TC);
@@ -341,7 +341,7 @@ static bool test_reset_and_restart(void) {
         return false;
     }
 
-    timeout = TEST_TIMEOUT_LOOPS;
+    timeout = MYTIMER_TEST_TIMEOUT_LOOPS;
     while (g_cb_count_0 == 0 && --timeout > 0) {}
     MyTIMER_stop(t0);
 
@@ -374,21 +374,21 @@ static bool test_timescale_raw(void) {
     /* Imposta un match, poi cambia timescale: MCR deve tornare a 0 */
     if (MyTIMER_init_match(t1, MYTIMER_MATCH_0, 5, MYTIMER_GENERATE_INTERRUPT | MYTIMER_STOP_AFTER) != MYLIB_OK) return false;
 
-    uint32_t pclk = SystemCoreClock / 4U; // divider = MYTIMER_DIVIDER_FORTH
+    uint32_t pclk = SystemCoreClock / 4U; // divider = MYTIMER_DIVIDER_FOURTH
     if (pclk < 1000U) {
         printf("  [ERR] pclk troppo basso: %lu\n", (unsigned long)pclk);
         return false;
     }
     uint32_t pr_1ms = (pclk / 1000U) - 1U;
 
-    if (MyTIMER_set_timescale_raw(t1, pr_1ms, MYTIMER_DIVIDER_FORTH) != MYLIB_OK) return false;
+    if (MyTIMER_set_timescale_raw(t1, pr_1ms, MYTIMER_DIVIDER_FOURTH) != MYLIB_OK) return false;
 
-    uint32_t sel_forth = (LPC_SC->PCLKSEL0 >> 4) & 0x3UL;
-    if (sel_forth != (uint32_t)MYTIMER_DIVIDER_FORTH || LPC_TIM1->PR != pr_1ms ||
+    uint32_t sel_fourth = (LPC_SC->PCLKSEL0 >> 4) & 0x3UL;
+    if (sel_fourth != (uint32_t)MYTIMER_DIVIDER_FOURTH || LPC_TIM1->PR != pr_1ms ||
         LPC_TIM1->MCR != 0 || LPC_TIM1->TCR != 0 ||
         LPC_TIM1->TC != 0 || LPC_TIM1->PC != 0) {
         printf("  [ERR] registri errati dopo set_timescale_raw: PCLKSEL=%lu PR=%lu MCR=0x%lX TCR=0x%lX TC=%lu PC=%lu\n",
-               (unsigned long)sel_forth, (unsigned long)LPC_TIM1->PR,
+               (unsigned long)sel_fourth, (unsigned long)LPC_TIM1->PR,
                (unsigned long)LPC_TIM1->MCR, (unsigned long)LPC_TIM1->TCR,
                (unsigned long)LPC_TIM1->TC, (unsigned long)LPC_TIM1->PC);
         return false;
@@ -399,7 +399,7 @@ static bool test_timescale_raw(void) {
     if (MyTIMER_set_match_callback(t1, MYTIMER_MATCH_0, cb_counter_0) != MYLIB_OK) return false;
     if (MyTIMER_start(t1) != MYLIB_OK) return false;
 
-    uint32_t timeout = TEST_TIMEOUT_LOOPS;
+    uint32_t timeout = MYTIMER_TEST_TIMEOUT_LOOPS;
     while (g_cb_count_0 == 0 && --timeout > 0) {}
 
     bool still_running = MyTIMER_get_state(t1).running;
@@ -421,13 +421,13 @@ void MyTIMER_run_test_suite(void) {
     uint32_t failed = 0;
 
     printf("=== Avvio MyTIMER test suite ===\n");
-    RUN_TEST(test_validation);
-    RUN_TEST(test_oneshot);
-    RUN_TEST(test_periodic_and_stop);
-    RUN_TEST(test_pause_and_resume);
-    RUN_TEST(test_multiple_match_channels);
-    RUN_TEST(test_reset_and_restart);
-    RUN_TEST(test_timescale_raw);
+    MYTIMER_RUN_TEST(test_validation);
+    MYTIMER_RUN_TEST(test_oneshot);
+    MYTIMER_RUN_TEST(test_periodic_and_stop);
+    MYTIMER_RUN_TEST(test_pause_and_resume);
+    MYTIMER_RUN_TEST(test_multiple_match_channels);
+    MYTIMER_RUN_TEST(test_reset_and_restart);
+    MYTIMER_RUN_TEST(test_timescale_raw);
     printf("=== Risultato: %lu/%lu superati (%lu falliti) ===\n",
            (unsigned long)passed, (unsigned long)(passed + failed),
            (unsigned long)failed);

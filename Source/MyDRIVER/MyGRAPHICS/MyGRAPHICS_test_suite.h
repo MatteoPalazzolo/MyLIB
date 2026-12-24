@@ -1,3 +1,3 @@
 #pragma once
 
-void UI_RunTestSuite(void);
+void MyGRAPHICS_run_test_suite(void);

@@ -4,6 +4,12 @@
 #include <stdint.h>
 #include <stddef.h>
 
+typedef struct {
+    uint16_t w;
+    uint16_t h;
+    const uint16_t *buffer_ptr;
+} MyGRAPHICS_test_sprite_t;
+
 /* Sfondo a scacchi (20x20 px) su 240x320 per verificare subito la trasparenza */
 static void draw_checker_bg(uint16_t c1, uint16_t c2)
 {
@@ -93,7 +99,7 @@ static void build_test_sprite(uint16_t *dst, uint16_t w, uint16_t h)
 }
 
 /* 1. Tutte le 4 permutazioni di MYGRAPHICS_TRANSPARENT su MyGRAPHICS_draw_text_wrap e MyGRAPHICS_draw_text_bound */
-void UI_Test_Permutations_Text(void)
+static void test_permutations_text(void)
 {
     draw_checker_bg(MYGRAPHICS_COLOR_BLACK, MYGRAPHICS_COLOR_CYAN);
 
@@ -117,37 +123,37 @@ void UI_Test_Permutations_Text(void)
     MyGRAPHICS_draw_text_wrap(8u, 240u, "POST-TEXT CHECK OK", MYGRAPHICS_COLOR_WHITE, MYGRAPHICS_COLOR_BLACK);
 }
 
-/* 2. Tutte le 4 permutazioni di MYGRAPHICS_TRANSPARENT su MyGRAPHICS_draw_filled_rectBorder */
-void UI_Test_Permutations_RectBorder(void)
+/* 2. Tutte le 4 permutazioni di MYGRAPHICS_TRANSPARENT su MyGRAPHICS_draw_filled_rect_border */
+static void test_permutations_rect_border(void)
 {
     draw_checker_bg(MYGRAPHICS_COLOR_BLACK, MYGRAPHICS_COLOR_WHITE);
 
     /* P1: fill != T, border != T */
-    MyGRAPHICS_draw_filled_rectBorder(12u, 12u, 96u, 64u, 3u, MYGRAPHICS_COLOR_GREEN, MYGRAPHICS_COLOR_RED);
+    MyGRAPHICS_draw_filled_rect_border(12u, 12u, 96u, 64u, 3u, MYGRAPHICS_COLOR_GREEN, MYGRAPHICS_COLOR_RED);
     MyGRAPHICS_draw_text_wrap(16u, 36u, "F:G B:R", MYGRAPHICS_COLOR_BLACK, MYGRAPHICS_TRANSPARENT);
 
     /* P2: fill != T, border == T */
-    MyGRAPHICS_draw_filled_rectBorder(128u, 12u, 96u, 64u, 3u, MYGRAPHICS_COLOR_BLUE, MYGRAPHICS_TRANSPARENT);
+    MyGRAPHICS_draw_filled_rect_border(128u, 12u, 96u, 64u, 3u, MYGRAPHICS_COLOR_BLUE, MYGRAPHICS_TRANSPARENT);
     MyGRAPHICS_draw_text_wrap(132u, 36u, "F:B B:T", MYGRAPHICS_COLOR_WHITE, MYGRAPHICS_TRANSPARENT);
 
     /* P3: fill == T, border != T */
-    MyGRAPHICS_draw_filled_rectBorder(12u, 96u, 96u, 64u, 3u, MYGRAPHICS_TRANSPARENT, MYGRAPHICS_COLOR_YELLOW);
+    MyGRAPHICS_draw_filled_rect_border(12u, 96u, 96u, 64u, 3u, MYGRAPHICS_TRANSPARENT, MYGRAPHICS_COLOR_YELLOW);
     MyGRAPHICS_draw_text_wrap(16u, 120u, "F:T B:Y", MYGRAPHICS_COLOR_WHITE, MYGRAPHICS_TRANSPARENT);
 
     /* P4: fill == T, border == T */
-    MyGRAPHICS_draw_filled_rectBorder(128u, 96u, 96u, 64u, 3u, MYGRAPHICS_TRANSPARENT, MYGRAPHICS_TRANSPARENT);
+    MyGRAPHICS_draw_filled_rect_border(128u, 96u, 96u, 64u, 3u, MYGRAPHICS_TRANSPARENT, MYGRAPHICS_TRANSPARENT);
     MyGRAPHICS_draw_text_wrap(132u, 120u, "F:T B:T", MYGRAPHICS_COLOR_RED, MYGRAPHICS_TRANSPARENT);
 
     /* Bordo 1px vs bordo spesso vicino al bordo destro/basso (ma dentro 240x320) */
-    MyGRAPHICS_draw_filled_rectBorder(12u, 180u, 212u, 48u, 1u, MYGRAPHICS_COLOR_CYAN, MYGRAPHICS_COLOR_BLACK);
-    MyGRAPHICS_draw_filled_rectBorder(12u, 240u, 212u, 64u, 24u, MYGRAPHICS_COLOR_RED, MYGRAPHICS_COLOR_GREEN);
+    MyGRAPHICS_draw_filled_rect_border(12u, 180u, 212u, 48u, 1u, MYGRAPHICS_COLOR_CYAN, MYGRAPHICS_COLOR_BLACK);
+    MyGRAPHICS_draw_filled_rect_border(12u, 240u, 212u, 64u, 24u, MYGRAPHICS_COLOR_RED, MYGRAPHICS_COLOR_GREEN);
 }
 
 static uint16_t buf[16u * 16u];
 /* 3. Test Sprite con pixel MYGRAPHICS_TRANSPARENT e sequenze di pixel opachi */
-void UI_Test_Permutations_Sprite(void)
+static void test_permutations_sprite(void)
 {
-    UI_Sprite spr;
+    MyGRAPHICS_test_sprite_t spr;
 
     draw_checker_bg(MYGRAPHICS_COLOR_BLACK, MYGRAPHICS_COLOR_GREEN);
     build_test_sprite(buf, 16u, 16u);
@@ -171,7 +177,7 @@ void UI_Test_Permutations_Sprite(void)
     /* Puntatore NULL o dimensioni 0: non deve crashare n� sporcare */
     MyGRAPHICS_draw_sprite(40u, 100u, NULL);
     {
-        UI_Sprite empty = { 0u, 16u, buf };
+        MyGRAPHICS_test_sprite_t empty = { 0u, 16u, buf };
         MyGRAPHICS_draw_sprite(40u, 120u, &empty);
     }
 
@@ -179,7 +185,7 @@ void UI_Test_Permutations_Sprite(void)
 }
 
 /* 4. Allineamenti MyGRAPHICS_draw_text_box e modalit� di clipping MyGRAPHICS_char_clip_mode_t */
-void UI_Test_Alignment_And_ClipModes(void)
+static void test_alignment_and_clip_modes(void)
 {
     MyGRAPHICS_clear_screen(MYGRAPHICS_COLOR_BLACK);
 
@@ -189,11 +195,11 @@ void UI_Test_Alignment_And_ClipModes(void)
     MyGRAPHICS_draw_text_box(10u, 108u, 220u, 44u, "RIGHT BOT",  MYGRAPHICS_COLOR_WHITE, MYGRAPHICS_COLOR_RED,   MYGRAPHICS_ALIGN_H_RIGHT,  MYGRAPHICS_ALIGN_V_BOTTOM);
 
     /* MYGRAPHICS_CHAR_CLIP_WHOLE: taglia interi glifi 8x16 che non entrano */
-    MyGRAPHICS_draw_filled_rectBorder(10u, 166u, 100u, 24u, 1u, MYGRAPHICS_TRANSPARENT, MYGRAPHICS_COLOR_CYAN);
+    MyGRAPHICS_draw_filled_rect_border(10u, 166u, 100u, 24u, 1u, MYGRAPHICS_TRANSPARENT, MYGRAPHICS_COLOR_CYAN);
     MyGRAPHICS_draw_text_bound(12u, 170u, 96u, 16u, "ABCDEFGHIJKLMNOP", MYGRAPHICS_COLOR_WHITE, MYGRAPHICS_COLOR_BLACK, MYGRAPHICS_CHAR_CLIP_WHOLE);
 
     /* MYGRAPHICS_CHAR_CLIP_PIXEL: taglia anche a met� carattere su X e su Y */
-    MyGRAPHICS_draw_filled_rectBorder(120u, 166u, 100u, 22u, 1u, MYGRAPHICS_TRANSPARENT, MYGRAPHICS_COLOR_GREEN);
+    MyGRAPHICS_draw_filled_rect_border(120u, 166u, 100u, 22u, 1u, MYGRAPHICS_TRANSPARENT, MYGRAPHICS_COLOR_GREEN);
     MyGRAPHICS_draw_text_bound(122u, 170u, 96u, 12u, "ABCDEFGHIJKLMNOP", MYGRAPHICS_COLOR_YELLOW, MYGRAPHICS_COLOR_BLACK, MYGRAPHICS_CHAR_CLIP_PIXEL);
 
     /* Box troppo basso (10 px < 16 px): CLIP_WHOLE non disegna, CLIP_PIXEL disegna 10 righe */
@@ -202,20 +208,20 @@ void UI_Test_Alignment_And_ClipModes(void)
 }
 
 /* 5. Casi limite (0x0, 1x1, bordo esatto 239/319) e verifica stato finestra */
-void UI_Test_EdgeCases_And_Stress(void)
+static void test_edge_cases_and_stress(void)
 {
     MyGRAPHICS_clear_screen(MYGRAPHICS_COLOR_BLACK);
 
     /* Dimensioni zero e rettangoli 1x1 agli angoli estremi (max x=239, max y=319) */
-    MyGRAPHICS_draw_filled_rectBorder(0u, 0u, 0u, 10u, 1u, MYGRAPHICS_COLOR_RED, MYGRAPHICS_COLOR_WHITE);
-    MyGRAPHICS_draw_filled_rectBorder(0u, 0u, 10u, 0u, 1u, MYGRAPHICS_COLOR_RED, MYGRAPHICS_COLOR_WHITE);
-    MyGRAPHICS_draw_filled_rectBorder(0u, 0u, 10u, 10u, 0u, MYGRAPHICS_COLOR_RED, MYGRAPHICS_COLOR_WHITE);
+    MyGRAPHICS_draw_filled_rect_border(0u, 0u, 0u, 10u, 1u, MYGRAPHICS_COLOR_RED, MYGRAPHICS_COLOR_WHITE);
+    MyGRAPHICS_draw_filled_rect_border(0u, 0u, 10u, 0u, 1u, MYGRAPHICS_COLOR_RED, MYGRAPHICS_COLOR_WHITE);
+    MyGRAPHICS_draw_filled_rect_border(0u, 0u, 10u, 10u, 0u, MYGRAPHICS_COLOR_RED, MYGRAPHICS_COLOR_WHITE);
 
     /* 4 angoli estremi con blocco 1x1 */
-    MyGRAPHICS_draw_filled_rectBorder(0u,   0u,   1u, 1u, 1u, MYGRAPHICS_COLOR_RED,    MYGRAPHICS_COLOR_RED);
-    MyGRAPHICS_draw_filled_rectBorder(239u, 0u,   1u, 1u, 1u, MYGRAPHICS_COLOR_GREEN,  MYGRAPHICS_COLOR_GREEN);
-    MyGRAPHICS_draw_filled_rectBorder(0u,   319u, 1u, 1u, 1u, MYGRAPHICS_COLOR_BLUE,   MYGRAPHICS_COLOR_BLUE);
-    MyGRAPHICS_draw_filled_rectBorder(239u, 319u, 1u, 1u, 1u, MYGRAPHICS_COLOR_YELLOW, MYGRAPHICS_COLOR_YELLOW);
+    MyGRAPHICS_draw_filled_rect_border(0u,   0u,   1u, 1u, 1u, MYGRAPHICS_COLOR_RED,    MYGRAPHICS_COLOR_RED);
+    MyGRAPHICS_draw_filled_rect_border(239u, 0u,   1u, 1u, 1u, MYGRAPHICS_COLOR_GREEN,  MYGRAPHICS_COLOR_GREEN);
+    MyGRAPHICS_draw_filled_rect_border(0u,   319u, 1u, 1u, 1u, MYGRAPHICS_COLOR_BLUE,   MYGRAPHICS_COLOR_BLUE);
+    MyGRAPHICS_draw_filled_rect_border(239u, 319u, 1u, 1u, 1u, MYGRAPHICS_COLOR_YELLOW, MYGRAPHICS_COLOR_YELLOW);
 
     /* Test wrap automatico di MyGRAPHICS_draw_text_wrap su 240x320 */
     MyGRAPHICS_draw_text_wrap(0u, 20u, "0123456789ABCDEF0123456789ABCDEFNEXTLINE", MYGRAPHICS_COLOR_WHITE, MYGRAPHICS_COLOR_BLUE);
@@ -225,12 +231,12 @@ void UI_Test_EdgeCases_And_Stress(void)
     MyGRAPHICS_put_char(16u, 280u, 'Z', MYGRAPHICS_COLOR_CYAN, MYGRAPHICS_COLOR_BLACK);
 }
 
-void UI_RunTestSuite(void)
+void MyGRAPHICS_run_test_suite(void)
 {
-    UI_Test_Permutations_Text();
-    UI_Test_Permutations_RectBorder();
-    UI_Test_Permutations_Sprite();
-    UI_Test_Alignment_And_ClipModes();
-    UI_Test_EdgeCases_And_Stress();
+    test_permutations_text();
+    test_permutations_rect_border();
+    test_permutations_sprite();
+    test_alignment_and_clip_modes();
+    test_edge_cases_and_stress();
 }
 #endif
