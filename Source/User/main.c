@@ -86,7 +86,7 @@ int main (void) {
 	 * - COLLISIONS feels like a collision
 	 * - OBJECT looks good
 	 */
-	 /*
+	
 	MyOBJECT_handle_t player = NULL;
 	{
 		MyDRAWABLE_drawable_t sprite = MyDRAWABLE_create_color(MYGRAPHICS_COLOR_BLUE, 0);
@@ -127,11 +127,8 @@ int main (void) {
 		
 		MyRENDERER_render();
 		
-		break;
 		__ASM("wfi");
 	}
-	*/
 	
-	while (1);
 }
 
