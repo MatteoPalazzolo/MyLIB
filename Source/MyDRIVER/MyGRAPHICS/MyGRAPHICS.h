@@ -66,30 +66,23 @@ typedef enum {
     UI_CHAR_CLIP_PIXEL = 0, /* Taglia al singolo pixel sui bordi del box (ideale per scroll) */
     UI_CHAR_CLIP_WHOLE       /* Disegna il carattere solo se entra per intero (8x16) nel box */
 } MYGRAPHICS_char_clip_mode_t;
-/*
-typedef struct
-{
-    uint16_t w;
-    uint16_t h;
-    const uint16_t *buffer_ptr;
-} UI_Sprite;
-*/
+
 /* Testo semplice da (x, y) con supporto a MYGRAPHICS_TRANSPARENT su color e bkColor */
-void MyGRAPHICS_draw_text_wrap(uint16_t x, uint16_t y, const char *str,
+void MyGRAPHICS_draw_text_wrap(int32_t x, int32_t y, const char *str,
              uint16_t color, uint16_t bkColor);
 
 /* Testo con limite rettangolare (box_x, box_y, box_w, box_h):
- * evita l'a capo automatico e clippa/ferma sui bordi del box */
-void MyGRAPHICS_draw_text_bound(uint16_t box_x, uint16_t box_y, uint16_t box_w, uint16_t box_h,
+ * evita l'a capo automatico e clippa/ferma sui bordi del box (e dello schermo) */
+void MyGRAPHICS_draw_text_bound(int32_t box_x, int32_t box_y, uint16_t box_w, uint16_t box_h,
                   const char *str, uint16_t color, uint16_t bkColor, MYGRAPHICS_char_clip_mode_t clip_mode);
 
 /* Testo allineato dentro (box_x, box_y, box_w, box_h), con opzione
  * di riempire o meno lo sfondo del box prima del testo */
-void MyGRAPHICS_draw_text_box(uint16_t box_x, uint16_t box_y, uint16_t box_w, uint16_t box_h,
+void MyGRAPHICS_draw_text_box(int32_t box_x, int32_t box_y, uint16_t box_w, uint16_t box_h,
                 const char *str, uint16_t color, uint16_t bkColor,
                 MYGRAPHICS_align_h_t align_h, MYGRAPHICS_align_v_t align_v);
 
-void MyGRAPHICS_draw_filled_rectBorder(uint16_t x, uint16_t y, uint16_t w, uint16_t h,
+void MyGRAPHICS_draw_filled_rectBorder(int32_t x, int32_t y, uint16_t w, uint16_t h,
                           uint16_t thickness, uint16_t fillColor, uint16_t borderColor);
 
 
@@ -98,14 +91,14 @@ void MyGRAPHICS_draw_filled_rectBorder(uint16_t x, uint16_t y, uint16_t w, uint1
 
 void MyGRAPHICS_init(void);
 
-void MyGRAPHICS_draw_point(uint16_t Xpos,uint16_t Ypos,uint16_t point);
+void MyGRAPHICS_draw_point(int32_t x, int32_t y, uint16_t color);
 
-void MyGRAPHICS_draw_line(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1, uint16_t color);
+void MyGRAPHICS_draw_line(int32_t x0, int32_t y0, int32_t x1, int32_t y1, uint16_t color);
 
-void MyGRAPHICS_draw_rect(int32_t x, int32_t y, int32_t w, int32_t h, uint16_t color);
+void MyGRAPHICS_draw_rect(int32_t x, int32_t y, uint16_t w, uint16_t h, uint16_t color);
 
 void MyGRAPHICS_draw_sprite(int32_t x, int32_t y, uint16_t w, uint16_t h, const uint16_t *buffer_ptr);
 
-void MyGRAPHICS_put_char(uint16_t Xpos, uint16_t Ypos, char ASCI, uint16_t charColor, uint16_t bkColor);
+void MyGRAPHICS_put_char(int32_t x, int32_t y, char ascii, uint16_t charColor, uint16_t bkColor);
 
 void MyGRAPHICS_clear_screen(uint16_t color);

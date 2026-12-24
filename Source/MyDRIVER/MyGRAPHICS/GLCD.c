@@ -770,57 +770,39 @@ void LCD_DrawRect(uint16_t x, uint16_t y, uint16_t w, uint16_t h, uint16_t color
 #endif
 }
 
-void LCD_DrawSprite(int32_t x, int32_t y, uint16_t w, uint16_t h, const uint16_t *sprite)
+void LCD_DrawSprite(uint16_t x, uint16_t y, uint16_t w, uint16_t h, const uint16_t *sprite, uint16_t stride)
 {
-    uint16_t start_row, end_row;
-    uint16_t start_col, end_col;
-    uint16_t dst_x, dst_y;
-    uint16_t draw_w, draw_h;
     uint16_t row, col;
     uint8_t in_stream;
 
-    if (sprite == NULL || w == 0u || h == 0u)
+    if (sprite == NULL || w == 0u || h == 0u || stride < w)
     {
         return;
     }
 
-    /* Rigetto rapido se lo sprite � completamente fuori dallo schermo */
-    if (x + (int32_t)w <= 0 || x >= (int32_t)MAX_X ||
-        y + (int32_t)h <= 0 || y >= (int32_t)MAX_Y)
+    if (x >= MAX_X || y >= MAX_Y)
     {
         return;
     }
 
-    /* Clipping sui 4 bordi dello schermo */
-    start_col = (x < 0) ? (uint16_t)(-x) : 0u;
-    start_row = (y < 0) ? (uint16_t)(-y) : 0u;
-
-    end_col = (x + (int32_t)w > (int32_t)MAX_X)
-              ? (uint16_t)((int32_t)MAX_X - x)
-              : w;
-
-    end_row = (y + (int32_t)h > (int32_t)MAX_Y)
-              ? (uint16_t)((int32_t)MAX_Y - y)
-              : h;
-
-    dst_x  = (uint16_t)(x + (int32_t)start_col);
-    dst_y  = (uint16_t)(y + (int32_t)start_row);
-    draw_w = end_col - start_col;
-    draw_h = end_row - start_row;
-
-    if (draw_w == 0u || draw_h == 0u)
+    /* Difensivo: il chiamante dovrebbe passare coordinate gia' clippate */
+    if (w > (uint16_t)(MAX_X - x))
     {
-        return;
+        w = (uint16_t)(MAX_X - x);
+    }
+    if (h > (uint16_t)(MAX_Y - y))
+    {
+        h = (uint16_t)(MAX_Y - y);
     }
 
 #ifdef SIMULATOR
-    for (row = start_row; row < end_row; row++)
+    for (row = 0u; row < h; row++)
     {
-        const uint16_t *row_ptr = &sprite[(uint32_t)row * w];
-        uint16_t py = (uint16_t)(y + (int32_t)row);
+        const uint16_t *row_ptr = &sprite[(uint32_t)row * stride];
+        uint16_t py = (uint16_t)(y + row);
         in_stream = 0u;
 
-        for (col = start_col; col < end_col; col++)
+        for (col = 0u; col < w; col++)
         {
             uint16_t color = row_ptr[col];
 
@@ -833,7 +815,7 @@ void LCD_DrawSprite(int32_t x, int32_t y, uint16_t w, uint16_t h, const uint16_t
 #endif
             if (!in_stream)
             {
-                LCD_SetCursor((uint16_t)(x + (int32_t)col), py);
+                LCD_SetCursor((uint16_t)(x + col), py);
                 LCD_WriteIndex(0x0022);
                 in_stream = 1u;
             }
@@ -842,14 +824,14 @@ void LCD_DrawSprite(int32_t x, int32_t y, uint16_t w, uint16_t h, const uint16_t
     }
 #else
     in_stream = 0u;
-    LCD_SetWindow(dst_x, dst_y, dst_x + draw_w - 1u, dst_y + draw_h - 1u);
+    LCD_SetWindow(x, y, x + w - 1u, y + h - 1u);
 
-    for (row = start_row; row < end_row; row++)
+    for (row = 0u; row < h; row++)
     {
-        const uint16_t *row_ptr = &sprite[(uint32_t)row * w];
-        uint16_t py = (uint16_t)(y + (int32_t)row);
+        const uint16_t *row_ptr = &sprite[(uint32_t)row * stride];
+        uint16_t py = (uint16_t)(y + row);
 
-        for (col = start_col; col < end_col; col++)
+        for (col = 0u; col < w; col++)
         {
             uint16_t color = row_ptr[col];
 
@@ -862,7 +844,7 @@ void LCD_DrawSprite(int32_t x, int32_t y, uint16_t w, uint16_t h, const uint16_t
 #endif
             if (!in_stream)
             {
-                LCD_SetCursor((uint16_t)(x + (int32_t)col), py);
+                LCD_SetCursor((uint16_t)(x + col), py);
                 LCD_WriteIndex(0x0022);
                 in_stream = 1u;
             }
@@ -870,7 +852,7 @@ void LCD_DrawSprite(int32_t x, int32_t y, uint16_t w, uint16_t h, const uint16_t
         }
     }
 
-    if (!(dst_x == 0u && dst_y == 0u && draw_w == MAX_X && draw_h == MAX_Y))
+    if (!(x == 0u && y == 0u && w == MAX_X && h == MAX_Y))
     {
         LCD_SetWindow(0u, 0u, MAX_X - 1u, MAX_Y - 1u);
     }
