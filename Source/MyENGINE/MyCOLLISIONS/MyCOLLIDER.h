@@ -13,17 +13,17 @@ typedef enum {
 typedef struct {
     MyCOLLIDER_shape_type_t type;
     union {
-        MyCOLLIDER_rect_t rect;
+        MySHAPE_rect_t rect;
         vec2_uint16_t point;
-        MyCOLLIDER_circle_t circle;
-        MyCOLLIDER_diamond_t diamond;
+        MySHAPE_circle_t circle;
+        MySHAPE_diamond_t diamond;
     } data;
 } MyCOLLIDER_shape_t;
 
 /* Collider completo (shape + metadati per broad-phase e layer) */
 typedef struct {
     MyCOLLIDER_shape_t shape;
-    MyCOLLIDER_rect_t aabb; /* bounding box per il broad-phase */
+    MySHAPE_rect_t aabb; /* bounding box per il broad-phase */
     uint16_t layer;
     uint16_t mask;
 } MyCOLLIDER_collider_t;
