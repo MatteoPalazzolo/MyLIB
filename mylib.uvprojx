@@ -661,6 +661,11 @@
               <FilePath>.\Source\MyENGINE\MyENGINE_types.h</FilePath>
             </File>
             <File>
+              <FileName>MyENGINE.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyENGINE\MyENGINE.c</FilePath>
+            </File>
+            <File>
               <FileName>MyENGINE.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Source\MyENGINE\MyENGINE.h</FilePath>
@@ -1492,6 +1497,11 @@
               <FileName>MyENGINE_types.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Source\MyENGINE\MyENGINE_types.h</FilePath>
+            </File>
+            <File>
+              <FileName>MyENGINE.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyENGINE\MyENGINE.c</FilePath>
             </File>
             <File>
               <FileName>MyENGINE.h</FileName>

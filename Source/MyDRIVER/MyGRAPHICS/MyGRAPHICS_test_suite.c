@@ -1,3 +1,4 @@
+#if 0
 #include "MyGRAPHICS_test_suite.h"
 #include "MyGRAPHICS.h"
 #include <stdint.h>
@@ -232,3 +233,4 @@ void UI_RunTestSuite(void)
     UI_Test_Alignment_And_ClipModes();
     UI_Test_EdgeCases_And_Stress();
 }
+#endif

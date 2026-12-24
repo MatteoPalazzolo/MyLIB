@@ -10,15 +10,13 @@ int fputc(int ch, FILE *f) {
 void __aeabi_assert(const char *expr, const char *file, int line) {
     printf("Assert fallita: %s in %s:%d\n", expr, file, line);
     __BKPT(0);
-    while (1) {
-    }
+    while (1);
 }
 
 #include "MyDRIVER.h"
 #include "MyENGINE.h"
 #include "MyCOLLIDER_test_suite.h"
 #include "assets_songs.h"
-#include "MyOBJECT.h"
 
 #ifdef SIMULATOR
 extern uint8_t ScaleFlag; // <- ScaleFlag needs to visible in order for the emulator to find the symbol (can be placed also inside system_LPC17xx.h but since it is RO, it needs more work)
@@ -36,44 +34,15 @@ typedef enum {
 int main (void) {
 
 	SystemInit();
+	MyENGINE_init();
 	
 	// MySYSTICK_wait(1000, MYSYSTICK_MS_TIMESCALE);
 	//for (volatile uint32_t i = 0; i < 10000000; i++);
 	//printf("I guess bro\n");
-	
-	/* NOTES:
-	 * - DRAWABLE feels like a material
-	 * - COLLISIONS feels like a collision
-	 * - OBJECT looks good
-	 */
-	
-	/*
-	MyDRAWABLE_drawable_t sprite = MyDRAWABLE_create_color(UI_COLOR_BLUE, 0);
-	
-	MyCOLLIDER_collider_t rect = MyCOLLIDER_make_rect(
-		(vec2_uint16_t){0, 0}, 
-		(vec2_uint16_t){16, 16},
-		LAYER_PLAYER, LAYER_WALL | LAYER_PLAYER
-    );
-
-    MyOBJECT_handle_t player = MyOBJECT_create(
-        (vec2_uint16_t){100, 100}, (vec2_uint16_t){100, 100}, &rect, &sprite
-    );
-
-    while (1) {	
-        MyOBJECT_move(player, (vec2_uint16_t){1,0});
-
-        // 2. Rendering (full redraw all'inizio)
-        // MyGRAPHICS_clear(COLOR_BLACK);
-        // MyOBJECTS_for_each(draw_object_cb, NULL);
-        // MyGRAPHICS_present();
-    
-	}
-	*/
-	
-	MyMUSIC_init();
+		
+	// MyMUSIC_init();
 	// MyMUSIC_play(songtitle_ode_to_joy.song, songtitle_ode_to_joy.song_len, songtitle_ode_to_joy.song_bpm*2, true);
-	MyMUSIC_play_song(&songtitle_super_mario, 2, true);
+	// MyMUSIC_play_song(&songtitle_super_mario, 2, true);
 	
 	// MyCOLLIDER_run_test_suite();
 	
@@ -109,11 +78,54 @@ int main (void) {
 	
 	// UI_RunTestSuite();
 	
+	MyMUSIC_init();
+	MyMUSIC_play_song(&songtitle_super_mario, 2, true);
+	
+	/* NOTES:
+	 * - DRAWABLE feels like a material
+	 * - COLLISIONS feels like a collision
+	 * - OBJECT looks good
+	 */
+	 
+	MyOBJECT_handle_t player = NULL;
+	{
+		MyDRAWABLE_drawable_t sprite = MyDRAWABLE_create_color(UI_COLOR_BLUE, 0);
+		
+		MyCOLLIDER_collider_t rect = MyCOLLIDER_make_rect(
+			(vec2_uint16_t){0, 0}, 
+			(vec2_uint16_t){16, 16},
+			LAYER_PLAYER, LAYER_WALL | LAYER_PLAYER
+		);
+
+		player = MyOBJECT_create(
+			(vec2_int16_t){0, 0}, (vec2_uint16_t){100, 100}, &rect, &sprite
+		);
+	}
+	
+	MyOBJECT_handle_t enemy = NULL;
+	{
+		MyDRAWABLE_drawable_t sprite = MyDRAWABLE_create_color(UI_COLOR_RED, 1);
+		
+		MyCOLLIDER_collider_t rect = MyCOLLIDER_make_rect(
+			(vec2_uint16_t){0, 0}, 
+			(vec2_uint16_t){24, 24},
+			LAYER_PLAYER, LAYER_WALL | LAYER_PLAYER
+		);
+
+		enemy = MyOBJECT_create(
+			(vec2_int16_t){240-24, 50}, (vec2_uint16_t){24, 24}, &rect, &sprite
+		);
+	}
+	
 	while (1) {
+        MyOBJECT_move(player, (vec2_int16_t){10, 10});
+        MyOBJECT_move(enemy,  (vec2_int16_t){-10, 0});
+		
 		// HandleEvents // OPTIONAL
 		// HandleInputs
 		// HandleMovementsAndCollisions
-		// HandleRendering
+		
+		MyRENDERER_render();
 		__ASM("wfi");
 	}
 	

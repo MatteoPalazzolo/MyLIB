@@ -67,14 +67,14 @@ typedef enum {
     UI_CHAR_CLIP_PIXEL = 0, /* Taglia al singolo pixel sui bordi del box (ideale per scroll) */
     UI_CHAR_CLIP_WHOLE       /* Disegna il carattere solo se entra per intero (8x16) nel box */
 } UI_CharClipMode;
-
+/*
 typedef struct
 {
     uint16_t w;
     uint16_t h;
     const uint16_t *buffer_ptr;
 } UI_Sprite;
-
+*/
 /* Testo semplice da (x, y) con supporto a UI_TRANSPARENT su color e bkColor */
 void UI_TextWrap(uint16_t x, uint16_t y, const char *str,
              uint16_t color, uint16_t bkColor);
@@ -103,16 +103,8 @@ void UI_DrawLine(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1, uint16_t co
 
 void UI_DrawRect(uint16_t x, uint16_t y, uint16_t w, uint16_t h, uint16_t color);
 
-void UI_DrawSprite(uint16_t x, uint16_t y, const UI_Sprite *spriteptr);
+void UI_DrawSprite(uint16_t x, uint16_t y, uint16_t w, uint16_t h, const uint16_t *buffer_ptr);
 
 void UI_PutChar(uint16_t Xpos, uint16_t Ypos, char ASCI, uint16_t charColor, uint16_t bkColor);
 
 void UI_Clear(uint16_t color);
-
-void UI_draw_sprite(UI_Sprite *sprite,
-                              uint32_t x,
-                              uint32_t y,
-                              uint32_t x_offset,
-                              uint32_t y_offset,
-                              uint32_t x_size,
-                              uint32_t y_size);

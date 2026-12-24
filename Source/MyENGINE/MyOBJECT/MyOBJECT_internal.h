@@ -2,7 +2,7 @@
 #include "MyOBJECT.h"
 
 typedef struct {
-	vec2_uint16_t pos;
+	vec2_int16_t pos;
 	vec2_uint16_t size;
 } MyOBJECT_transform_t;
 

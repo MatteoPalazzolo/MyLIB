@@ -3,6 +3,10 @@
 #include "MySYNTH.h"    
 #include "MyMUSIC.h"
 #include "MyCOLLIDER.h"
+#include "MyRENDERER.h"
+#include "MySHAPE.h"
+#include "MyOBJECT.h"
 
+void MyENGINE_init(void);
 
 
