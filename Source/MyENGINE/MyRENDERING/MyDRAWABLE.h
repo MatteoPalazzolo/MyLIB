@@ -45,8 +45,8 @@ typedef struct {
 	MyGRAPHICS_font_t		 font;
 	MyGRAPHICS_color_t 		 text_color;
 	MyGRAPHICS_color_t 		 bg_color;
-	MYGRAPHICS_align_h_t 				 alignment_h;
-	MYGRAPHICS_align_v_t 				 alignment_v;
+	MyGRAPHICS_align_h_t 				 alignment_h;
+	MyGRAPHICS_align_v_t 				 alignment_v;
 } MyDRAWABLE_text_component_t;
 
 typedef struct {
@@ -99,8 +99,8 @@ MyDRAWABLE_drawable_t MyDRAWABLE_create_text(
     MyGRAPHICS_font_t             font,
     MyGRAPHICS_color_t            text_color,
     MyGRAPHICS_color_t            bg_color,
-    MYGRAPHICS_align_h_t                     alignment_h,
-    MYGRAPHICS_align_v_t                     alignment_v,
+    MyGRAPHICS_align_h_t                     alignment_h,
+    MyGRAPHICS_align_v_t                     alignment_v,
     uint16_t                      z_index
 );
 

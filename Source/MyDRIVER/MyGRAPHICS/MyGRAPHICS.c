@@ -331,7 +331,7 @@ void MyGRAPHICS_draw_text_wrap(int32_t x, int32_t y, const char *str,
  * - evita l'a capo automatico e clippa/ferma sui bordi del box */
 void MyGRAPHICS_draw_text_bound(int32_t box_x, int32_t box_y, uint16_t box_w, uint16_t box_h,
                   const char *str, uint16_t color, uint16_t bkColor,
-                  MYGRAPHICS_char_clip_mode_t clip_mode)
+                  MyGRAPHICS_char_clip_mode_t clip_mode)
 {
     int32_t box_left, box_top, box_right, box_bottom;
     int32_t clip_w, clip_h;
@@ -350,7 +350,7 @@ void MyGRAPHICS_draw_text_bound(int32_t box_x, int32_t box_y, uint16_t box_w, ui
     box_right  = box_left + clip_w;
     box_bottom = box_top + clip_h;
 
-    if (clip_mode == UI_CHAR_CLIP_WHOLE)
+    if (clip_mode == MYGRAPHICS_CHAR_CLIP_WHOLE)
     {
         /* L'altezza del glifo (16 px) deve entrare per intero nel box visibile */
         if (box_top + (int32_t)UI_CHAR_H > box_bottom)
@@ -373,7 +373,7 @@ void MyGRAPHICS_draw_text_bound(int32_t box_x, int32_t box_y, uint16_t box_w, ui
             str++;
         }
     }
-    else /* UI_CHAR_CLIP_PIXEL */
+    else /* MYGRAPHICS_CHAR_CLIP_PIXEL */
     {
         if (box_top >= box_bottom)
         {
@@ -399,7 +399,7 @@ void MyGRAPHICS_draw_text_bound(int32_t box_x, int32_t box_y, uint16_t box_w, ui
 
 void MyGRAPHICS_draw_text_box(int32_t box_x, int32_t box_y, uint16_t box_w, uint16_t box_h,
                 const char *str, uint16_t color, uint16_t bkColor,
-                MYGRAPHICS_align_h_t align_h, MYGRAPHICS_align_v_t align_v)
+                MyGRAPHICS_align_h_t align_h, MyGRAPHICS_align_v_t align_v)
 {
     int32_t box_left, box_top, eff_w, eff_h;
     uint16_t len;
@@ -476,12 +476,12 @@ void MyGRAPHICS_draw_text_box(int32_t box_x, int32_t box_y, uint16_t box_w, uint
 
     MyGRAPHICS_draw_text_bound(start_x, start_y,
                  (uint16_t)((box_left + eff_w) - start_x), (uint16_t)UI_CHAR_H,
-                 str, color, bkColor, UI_CHAR_CLIP_WHOLE);
+                 str, color, bkColor, MYGRAPHICS_CHAR_CLIP_WHOLE);
 }
 
 /* --- Bordi rettangolari --- */
 
-static void UI_DrawRectBorder(int32_t x, int32_t y, int32_t w, int32_t h,
+static void MyGRAPHICS_draw_rect_border(int32_t x, int32_t y, int32_t w, int32_t h,
                               int32_t thickness, uint16_t color)
 {
 #ifdef MYGRAPHICS_TRANSPARENT
@@ -564,7 +564,7 @@ void MyGRAPHICS_draw_filled_rectBorder(int32_t x, int32_t y, uint16_t w, uint16_
         if (borderColor != MYGRAPHICS_TRANSPARENT)
 #endif
         {
-            UI_DrawRectBorder(x, y, W, H, th, borderColor);
+            MyGRAPHICS_draw_rect_border(x, y, W, H, th, borderColor);
         }
     }
 }
