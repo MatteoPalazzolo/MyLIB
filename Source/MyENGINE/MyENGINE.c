@@ -1,6 +1,6 @@
 #include "MyENGINE.h"
 
 void MyENGINE_init(void) {
-	LCD_Initialization();
+	MyGRAPHICS_init();
 	MyMUSIC_init();
 }

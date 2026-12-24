@@ -53,7 +53,7 @@ int main (void) {
 	
 	// TP_Init();
 	// TouchPanel_Calibrate();
-	// LCD_Clear_HH(UI_COLOR_BLACK, UI_COLOR_BLUE);
+	// LCD_Clear_HH(MYGRAPHICS_COLOR_BLACK, MYGRAPHICS_COLOR_BLUE);
 	
 	// GUI_TextWrap(0,  10, (uint8_t *) " CAN1 --> CAN 2 ", RGB565CONVERT(0xFF,0x00,0x00), Black);			
 	// GUI_TextWrap(0, 160, (uint8_t *) " CAN2 --> CAN 1 ", Red, White);			
@@ -89,7 +89,7 @@ int main (void) {
 	 
 	MyOBJECT_handle_t player = NULL;
 	{
-		MyDRAWABLE_drawable_t sprite = MyDRAWABLE_create_color(UI_COLOR_BLUE, 0);
+		MyDRAWABLE_drawable_t sprite = MyDRAWABLE_create_color(MYGRAPHICS_COLOR_BLUE, 0);
 		
 		MyCOLLIDER_collider_t rect = MyCOLLIDER_make_rect(
 			(vec2_uint16_t){0, 0}, 
@@ -104,7 +104,7 @@ int main (void) {
 	
 	MyOBJECT_handle_t enemy = NULL;
 	{
-		MyDRAWABLE_drawable_t sprite = MyDRAWABLE_create_color(UI_COLOR_RED, 1);
+		MyDRAWABLE_drawable_t sprite = MyDRAWABLE_create_color(MYGRAPHICS_COLOR_RED, 1);
 		
 		MyCOLLIDER_collider_t rect = MyCOLLIDER_make_rect(
 			(vec2_uint16_t){0, 0}, 

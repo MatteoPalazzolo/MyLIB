@@ -90,8 +90,8 @@ MyDRAWABLE_drawable_t MyDRAWABLE_create_text(
     MyGRAPHICS_font_t           font,
     MyGRAPHICS_color_t          text_color,
     MyGRAPHICS_color_t          bg_color,
-    UI_AlignH                   alignment_h,
-    UI_AlignV                   alignment_v,
+    MYGRAPHICS_align_h_t                   alignment_h,
+    MYGRAPHICS_align_v_t                   alignment_v,
     uint16_t                    z_index
 ) {
     MyDRAWABLE_drawable_t drawable = MyDRAWABLE_make_base(

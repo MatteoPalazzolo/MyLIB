@@ -4,8 +4,8 @@
 **
 **--------------File Info-------------------------------------------------------------------------------
 ** File name:			GLCD.c
-** Descriptions:		Has been tested SSD1289¡¢ILI9320¡¢R61505U¡¢SSD1298¡¢ST7781¡¢SPFD5408B¡¢ILI9325¡¢ILI9328¡¢
-**						HX8346A¡¢HX8347A
+** Descriptions:		Has been tested SSD1289ï¿½ï¿½ILI9320ï¿½ï¿½R61505Uï¿½ï¿½SSD1298ï¿½ï¿½ST7781ï¿½ï¿½SPFD5408Bï¿½ï¿½ILI9325ï¿½ï¿½ILI9328ï¿½ï¿½
+**						HX8346Aï¿½ï¿½HX8347A
 **------------------------------------------------------------------------------------------------------
 ** Created by:			AVRman
 ** Created date:		2012-3-10
@@ -65,7 +65,7 @@ static void LCD_Configuration(void)
 
 /*******************************************************************************
 * Function Name  : LCD_Send
-* Description    : LCDÐ´Êý¾Ý
+* Description    : LCDÐ´ï¿½ï¿½ï¿½ï¿½
 * Input          : - byte: byte to be sent
 * Output         : None
 * Return         : None
@@ -98,10 +98,10 @@ static void wait_delay(volatile int count)
 
 /*******************************************************************************
 * Function Name  : LCD_Read
-* Description    : LCD¶ÁÊý¾Ý
+* Description    : LCDï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 * Input          : - byte: byte to be read
 * Output         : None
-* Return         : ·µ»Ø¶ÁÈ¡µ½µÄÊý¾Ý
+* Return         : ï¿½ï¿½ï¿½Ø¶ï¿½È¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 * Attention		 : None
 *******************************************************************************/
 static __attribute__((always_inline)) uint16_t LCD_Read (void) 
@@ -122,8 +122,8 @@ static __attribute__((always_inline)) uint16_t LCD_Read (void)
 
 /*******************************************************************************
 * Function Name  : LCD_WriteIndex
-* Description    : LCDÐ´¼Ä´æÆ÷µØÖ·
-* Input          : - index: ¼Ä´æÆ÷µØÖ·
+* Description    : LCDÐ´ï¿½Ä´ï¿½ï¿½ï¿½ï¿½ï¿½Ö·
+* Input          : - index: ï¿½Ä´ï¿½ï¿½ï¿½ï¿½ï¿½Ö·
 * Output         : None
 * Return         : None
 * Attention		 : None
@@ -143,8 +143,8 @@ static __attribute__((always_inline)) void LCD_WriteIndex(uint16_t index)
 
 /*******************************************************************************
 * Function Name  : LCD_WriteData
-* Description    : LCDÐ´¼Ä´æÆ÷Êý¾Ý
-* Input          : - index: ¼Ä´æÆ÷Êý¾Ý
+* Description    : LCDÐ´ï¿½Ä´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+* Input          : - index: ï¿½Ä´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 * Output         : None
 * Return         : None
 * Attention		 : None
@@ -162,10 +162,10 @@ static __attribute__((always_inline)) void LCD_WriteData(uint16_t data)
 
 /*******************************************************************************
 * Function Name  : LCD_ReadData
-* Description    : ¶ÁÈ¡¿ØÖÆÆ÷Êý¾Ý
+* Description    : ï¿½ï¿½È¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 * Input          : None
 * Output         : None
-* Return         : ·µ»Ø¶ÁÈ¡µ½µÄÊý¾Ý
+* Return         : ï¿½ï¿½ï¿½Ø¶ï¿½È¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 * Attention		 : None
 *******************************************************************************/
 static __attribute__((always_inline)) uint16_t LCD_ReadData(void)
@@ -286,7 +286,7 @@ void LCD_Initialization(void)
 	
 	MySYSTICK_handle_t *systick_handle = MySYSTICK_get_handle();
 	MySYSTICK_wait(systick_handle, 100, MYLIB_MILLISECONDS);
-	DeviceCode = LCD_ReadReg(0x0000);		/* ¶ÁÈ¡ÆÁID	*/	
+	DeviceCode = LCD_ReadReg(0x0000);		/* ï¿½ï¿½È¡ï¿½ï¿½ID	*/	
 	
 	if( DeviceCode == 0x9325 || DeviceCode == 0x9328 )	
 	{
@@ -355,8 +355,8 @@ void LCD_Initialization(void)
 		/* display on sequence */    
 		LCD_WriteReg(0x0007,0x0133);
 		
-		LCD_WriteReg(0x0020,0x0000);  /* ÐÐÊ×Ö·0 */                                                          
-		LCD_WriteReg(0x0021,0x0000);  /* ÁÐÊ×Ö·0 */     
+		LCD_WriteReg(0x0020,0x0000);  /* ï¿½ï¿½ï¿½ï¿½Ö·0 */                                                          
+		LCD_WriteReg(0x0021,0x0000);  /* ï¿½ï¿½ï¿½ï¿½Ö·0 */     
 	}
 
     MySYSTICK_wait(systick_handle, 50, MYLIB_MILLISECONDS);   /* delay 50 ms */	
@@ -364,7 +364,7 @@ void LCD_Initialization(void)
 
 /*******************************************************************************
 * Function Name  : LCD_Clear
-* Description    : ½«ÆÁÄ»Ìî³ä³ÉÖ¸¶¨µÄÑÕÉ«£¬ÈçÇåÆÁ£¬ÔòÌî³ä 0xffff
+* Description    : ï¿½ï¿½ï¿½ï¿½Ä»ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É«ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 0xffff
 * Input          : - Color: Screen Color
 * Output         : None
 * Return         : None
@@ -437,11 +437,11 @@ void LCD_Clear_HH(uint16_t Color1, uint16_t Color2)
 
 /******************************************************************************
 * Function Name  : LCD_BGR2RGB
-* Description    : RRRRRGGGGGGBBBBB ¸ÄÎª BBBBBGGGGGGRRRRR ¸ñÊ½
-* Input          : - color: BRG ÑÕÉ«Öµ  
+* Description    : RRRRRGGGGGGBBBBB ï¿½ï¿½Îª BBBBBGGGGGGRRRRR ï¿½ï¿½Ê½
+* Input          : - color: BRG ï¿½ï¿½É«Öµ  
 * Output         : None
-* Return         : RGB ÑÕÉ«Öµ
-* Attention		 : ÄÚ²¿º¯Êýµ÷ÓÃ
+* Return         : RGB ï¿½ï¿½É«Öµ
+* Attention		 : ï¿½Ú²ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 *******************************************************************************/
 static uint16_t LCD_BGR2RGB(uint16_t color)
 {
@@ -458,7 +458,7 @@ static uint16_t LCD_BGR2RGB(uint16_t color)
 
 /******************************************************************************
 * Function Name  : LCD_GetPoint
-* Description    : »ñÈ¡Ö¸¶¨×ù±êµÄÑÕÉ«Öµ
+* Description    : ï¿½ï¿½È¡Ö¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É«Öµ
 * Input          : - Xpos: Row Coordinate
 *                  - Xpos: Line Coordinate 
 * Output         : None
@@ -505,7 +505,7 @@ uint16_t LCD_GetPoint(uint16_t Xpos,uint16_t Ypos)
 
 /******************************************************************************
 * Function Name  : LCD_SetPoint
-* Description    : ÔÚÖ¸¶¨×ù±ê»­µã
+* Description    : ï¿½ï¿½Ö¸ï¿½ï¿½ï¿½ï¿½ï¿½ê»­ï¿½ï¿½
 * Input          : - Xpos: Row Coordinate
 *                  - Ypos: Line Coordinate 
 * Output         : None
@@ -524,12 +524,12 @@ void LCD_SetPoint(uint16_t Xpos,uint16_t Ypos,uint16_t point)
 
 /******************************************************************************
 * Function Name  : LCD_PutChar
-* Description    : ½«LcdÆÁÉÏÈÎÒâÎ»ÖÃÏÔÊ¾Ò»¸ö×Ö·û
-* Input          : 	- Xpos: Ë®Æ½×ø±ê 
-*                  	- Ypos: ´¹Ö±×ø±ê  
-*				   					- ASCI: ÏÔÊ¾µÄ×Ö·û
-*				   					- charColor: ×Ö·ûÑÕÉ«   
-*				   					- bkColor: ±³¾°ÑÕÉ« 
+* Description    : ï¿½ï¿½Lcdï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Î»ï¿½ï¿½ï¿½ï¿½Ê¾Ò»ï¿½ï¿½ï¿½Ö·ï¿½
+* Input          : 	- Xpos: Ë®Æ½ï¿½ï¿½ï¿½ï¿½ 
+*                  	- Ypos: ï¿½ï¿½Ö±ï¿½ï¿½ï¿½ï¿½  
+*				   					- ASCI: ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½Ö·ï¿½
+*				   					- charColor: ï¿½Ö·ï¿½ï¿½ï¿½É«   
+*				   					- bkColor: ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É« 
 * Output         : None
 * Return         : None
 * Attention		 : None
@@ -560,8 +560,8 @@ void LCD_PutChar(uint16_t Xpos, uint16_t Ypos, char ASCI,
 
             if (((tmp_char >> (7u - j)) & 0x01u) == 0x01u)
             {
-#ifdef UI_TRANSPARENT
-                if (charColor == UI_TRANSPARENT)
+#ifdef MYGRAPHICS_TRANSPARENT
+                if (charColor == MYGRAPHICS_TRANSPARENT)
                 {
                     continue;
                 }
@@ -570,8 +570,8 @@ void LCD_PutChar(uint16_t Xpos, uint16_t Ypos, char ASCI,
             }
             else
             {
-#ifdef UI_TRANSPARENT
-                if (bkColor == UI_TRANSPARENT)
+#ifdef MYGRAPHICS_TRANSPARENT
+                if (bkColor == MYGRAPHICS_TRANSPARENT)
                 {
                     continue;
                 }
@@ -585,19 +585,19 @@ void LCD_PutChar(uint16_t Xpos, uint16_t Ypos, char ASCI,
 /******************************************************************************
 * Function Name  : LCD_DrawLine
 * Description    : Bresenham's line algorithm
-* Input          : 	- x1: AµãÐÐ×ù±ê
-*                  	- y1: AµãÁÐ×ù±ê 
-*				   					- x2: BµãÐÐ×ù±ê
-*				   					- y2: BµãÁÐ×ù±ê 
-*				   					- color: ÏßÑÕÉ«
+* Input          : 	- x1: Aï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+*                  	- y1: Aï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 
+*				   					- x2: Bï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+*				   					- y2: Bï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 
+*				   					- color: ï¿½ï¿½ï¿½ï¿½É«
 * Output         : None
 * Return         : None
 * Attention		 	 : None
 *******************************************************************************/	 
 void LCD_DrawLine(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1, uint16_t color)
 {
-#ifdef UI_TRANSPARENT
-		if (color == UI_TRANSPARENT) return;
+#ifdef MYGRAPHICS_TRANSPARENT
+		if (color == MYGRAPHICS_TRANSPARENT) return;
 #endif
 	
     short dx, dy;
@@ -725,8 +725,8 @@ static void LCD_SetWindow(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1)
 void LCD_DrawRect(uint16_t x, uint16_t y, uint16_t w, uint16_t h, uint16_t color)
 {
 
-#ifdef UI_TRANSPARENT
-		if (color == UI_TRANSPARENT) return;
+#ifdef MYGRAPHICS_TRANSPARENT
+		if (color == MYGRAPHICS_TRANSPARENT) return;
 #endif
 	
 #ifdef SIMULATOR
@@ -784,7 +784,7 @@ void LCD_DrawSprite(int32_t x, int32_t y, uint16_t w, uint16_t h, const uint16_t
         return;
     }
 
-    /* Rigetto rapido se lo sprite è completamente fuori dallo schermo */
+    /* Rigetto rapido se lo sprite ï¿½ completamente fuori dallo schermo */
     if (x + (int32_t)w <= 0 || x >= (int32_t)MAX_X ||
         y + (int32_t)h <= 0 || y >= (int32_t)MAX_Y)
     {
@@ -824,8 +824,8 @@ void LCD_DrawSprite(int32_t x, int32_t y, uint16_t w, uint16_t h, const uint16_t
         {
             uint16_t color = row_ptr[col];
 
-#ifdef UI_TRANSPARENT
-            if (color == UI_TRANSPARENT)
+#ifdef MYGRAPHICS_TRANSPARENT
+            if (color == MYGRAPHICS_TRANSPARENT)
             {
                 in_stream = 0u;
                 continue;
@@ -853,8 +853,8 @@ void LCD_DrawSprite(int32_t x, int32_t y, uint16_t w, uint16_t h, const uint16_t
         {
             uint16_t color = row_ptr[col];
 
-#ifdef UI_TRANSPARENT
-            if (color == UI_TRANSPARENT)
+#ifdef MYGRAPHICS_TRANSPARENT
+            if (color == MYGRAPHICS_TRANSPARENT)
             {
                 in_stream = 0u;
                 continue;

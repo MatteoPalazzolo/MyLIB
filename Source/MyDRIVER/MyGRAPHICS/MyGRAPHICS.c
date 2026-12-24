@@ -7,35 +7,39 @@
 #define UI_CHAR_H  16u
 
 
-void UI_DrawLine(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1, uint16_t color) {
+void MyGRAPHICS_init(void) {
+	LCD_Initialization();
+}
+
+void MyGRAPHICS_draw_line(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1, uint16_t color) {
 	LCD_DrawLine(x0, y0, x1, y1, color);
 }
 
-void UI_DrawRect(uint16_t x, uint16_t y, uint16_t w, uint16_t h, uint16_t color) {
+void MyGRAPHICS_draw_rect(uint16_t x, uint16_t y, uint16_t w, uint16_t h, uint16_t color) {
 	LCD_DrawRect(x, y, w, h, color);
 }			
 
-void UI_PutChar(uint16_t Xpos, uint16_t Ypos, char ASCI, uint16_t charColor, uint16_t bkColor) {
+void MyGRAPHICS_put_char(uint16_t Xpos, uint16_t Ypos, char ASCI, uint16_t charColor, uint16_t bkColor) {
 	LCD_PutChar(Xpos, Ypos, ASCI, charColor, bkColor);
 }
 
-void UI_DrawSprite(uint16_t x, uint16_t y, uint16_t w, uint16_t h, const uint16_t *buffer_ptr) {
+void MyGRAPHICS_draw_sprite(uint16_t x, uint16_t y, uint16_t w, uint16_t h, const uint16_t *buffer_ptr) {
 	if (buffer_ptr == NULL) return;
 	LCD_DrawSprite(x, y, w, h, buffer_ptr);
 }
 
-void UI_DrawPoint(uint16_t Xpos,uint16_t Ypos,uint16_t point) {
+void MyGRAPHICS_draw_point(uint16_t Xpos,uint16_t Ypos,uint16_t point) {
 	LCD_SetPoint(Xpos, Ypos, point);
 }
 
 
-void UI_Clear(uint16_t color) {
+void MyGRAPHICS_clear_screen(uint16_t color) {
 	LCD_DrawRect(0, 0, MAX_X, MAX_Y, color);
 }
 
 
 /* Disegna un singolo glifo 8x16 clippato dentro [min_x, max_x) x [min_y, max_y)
- * e clampato su [0, MAX_X) x [0, MAX_Y), rispettando UI_TRANSPARENT. */
+ * e clampato su [0, MAX_X) x [0, MAX_Y), rispettando MYGRAPHICS_TRANSPARENT. */
 static void ui_draw_char_clipped(int32_t x, int32_t y, char ch,
                                  uint16_t color, uint16_t bkColor,
                                  uint16_t min_x, uint16_t min_y,
@@ -44,7 +48,7 @@ static void ui_draw_char_clipped(int32_t x, int32_t y, char ch,
     uint8_t buffer[UI_CHAR_H];
     uint16_t row, col;
 
-    if (color == UI_TRANSPARENT && bkColor == UI_TRANSPARENT)
+    if (color == MYGRAPHICS_TRANSPARENT && bkColor == MYGRAPHICS_TRANSPARENT)
     {
         return;
     }
@@ -58,7 +62,7 @@ static void ui_draw_char_clipped(int32_t x, int32_t y, char ch,
         max_y = MAX_Y;
     }
 
-    /* Rigetto rapido se l'intero 8x16 è fuori dal rettangolo di clip */
+    /* Rigetto rapido se l'intero 8x16 ï¿½ fuori dal rettangolo di clip */
     if (x + (int32_t)UI_CHAR_W <= (int32_t)min_x || x >= (int32_t)max_x ||
         y + (int32_t)UI_CHAR_H <= (int32_t)min_y || y >= (int32_t)max_y)
     {
@@ -97,14 +101,14 @@ static void ui_draw_char_clipped(int32_t x, int32_t y, char ch,
 
             if (bit_set)
             {
-                if (color != UI_TRANSPARENT)
+                if (color != MYGRAPHICS_TRANSPARENT)
                 {
                     LCD_SetPoint((uint16_t)px, (uint16_t)py, color);
                 }
             }
             else
             {
-                if (bkColor != UI_TRANSPARENT)
+                if (bkColor != MYGRAPHICS_TRANSPARENT)
                 {
                     LCD_SetPoint((uint16_t)px, (uint16_t)py, bkColor);
                 }
@@ -127,9 +131,9 @@ static uint16_t ui_strlen_u16(const char *str)
     return len;
 }
 
-/* Disegna un singolo carattere in (x, y) rispettando UI_TRANSPARENT.
- * Se bkColor != UI_TRANSPARENT e color != UI_TRANSPARENT, usa PutChar.
- * Se bkColor == UI_TRANSPARENT, disegna solo i bit '1' del glifo. */
+/* Disegna un singolo carattere in (x, y) rispettando MYGRAPHICS_TRANSPARENT.
+ * Se bkColor != MYGRAPHICS_TRANSPARENT e color != MYGRAPHICS_TRANSPARENT, usa PutChar.
+ * Se bkColor == MYGRAPHICS_TRANSPARENT, disegna solo i bit '1' del glifo. */
 static void ui_draw_char_raw(uint16_t x, uint16_t y, char ch,
                              uint16_t color, uint16_t bkColor)
 {
@@ -141,12 +145,12 @@ static void ui_draw_char_raw(uint16_t x, uint16_t y, char ch,
         return;
     }
 
-    if (color == UI_TRANSPARENT && bkColor == UI_TRANSPARENT)
+    if (color == MYGRAPHICS_TRANSPARENT && bkColor == MYGRAPHICS_TRANSPARENT)
     {
         return;
     }
 
-    if (bkColor != UI_TRANSPARENT && color != UI_TRANSPARENT)
+    if (bkColor != MYGRAPHICS_TRANSPARENT && color != MYGRAPHICS_TRANSPARENT)
     {
         LCD_PutChar(x, y, (uint8_t)ch, color, bkColor);
         return;
@@ -172,14 +176,14 @@ static void ui_draw_char_raw(uint16_t x, uint16_t y, char ch,
 
             if (bit_set)
             {
-                if (color != UI_TRANSPARENT)
+                if (color != MYGRAPHICS_TRANSPARENT)
                 {
                     LCD_SetPoint(px, py, color);
                 }
             }
             else
             {
-                if (bkColor != UI_TRANSPARENT)
+                if (bkColor != MYGRAPHICS_TRANSPARENT)
                 {
                     LCD_SetPoint(px, py, bkColor);
                 }
@@ -188,7 +192,7 @@ static void ui_draw_char_raw(uint16_t x, uint16_t y, char ch,
     }
 }
 
-void UI_TextWrap(uint16_t x, uint16_t y, const char *str,
+void MyGRAPHICS_draw_text_wrap(uint16_t x, uint16_t y, const char *str,
              uint16_t color, uint16_t bkColor)
 {
     uint16_t cur_x = x;
@@ -224,9 +228,9 @@ void UI_TextWrap(uint16_t x, uint16_t y, const char *str,
 
 /* Testo con limite rettangolare (box_x, box_y, box_w, box_h):
  * - evita l'a capo automatico e clippa/ferma sui bordi del box */
-void UI_TextBound(uint16_t box_x, uint16_t box_y, uint16_t box_w, uint16_t box_h,
+void MyGRAPHICS_draw_text_bound(uint16_t box_x, uint16_t box_y, uint16_t box_w, uint16_t box_h,
                   const char *str, uint16_t color, uint16_t bkColor,
-                  UI_CharClipMode clip_mode)
+                  MYGRAPHICS_char_clip_mode_t clip_mode)
 {
     uint16_t box_right;
     uint16_t box_bottom;
@@ -270,7 +274,7 @@ void UI_TextBound(uint16_t box_x, uint16_t box_y, uint16_t box_w, uint16_t box_h
     }
     else /* UI_CHAR_CLIP_PIXEL */
     {
-        /* Se non c'è nemmeno 1 px verticale visibile nel box, esce */
+        /* Se non c'ï¿½ nemmeno 1 px verticale visibile nel box, esce */
         if (box_y >= box_bottom)
         {
             return;
@@ -293,9 +297,9 @@ void UI_TextBound(uint16_t box_x, uint16_t box_y, uint16_t box_w, uint16_t box_h
     }
 }
 
-void UI_TextBox(uint16_t box_x, uint16_t box_y, uint16_t box_w, uint16_t box_h,
+void MyGRAPHICS_draw_text_box(uint16_t box_x, uint16_t box_y, uint16_t box_w, uint16_t box_h,
                 const char *str, uint16_t color, uint16_t bkColor,
-                UI_AlignH align_h, UI_AlignV align_v)
+                MYGRAPHICS_align_h_t align_h, MYGRAPHICS_align_v_t align_v)
 {
     uint16_t box_right;
     uint16_t box_bottom;
@@ -317,7 +321,7 @@ void UI_TextBox(uint16_t box_x, uint16_t box_y, uint16_t box_w, uint16_t box_h,
     eff_w = box_right - box_x;
     eff_h = box_bottom - box_y;
 
-    if (bkColor != UI_TRANSPARENT && eff_w > 0u && eff_h > 0u)
+    if (bkColor != MYGRAPHICS_TRANSPARENT && eff_w > 0u && eff_h > 0u)
     {
         LCD_DrawRect(box_x, box_y, eff_w, eff_h, bkColor);
     }
@@ -331,11 +335,11 @@ void UI_TextBox(uint16_t box_x, uint16_t box_y, uint16_t box_w, uint16_t box_h,
     text_w = (uint32_t)len * UI_CHAR_W;
 
     /* Allineamento orizzontale all'interno del box */
-    if (align_h == UI_ALIGN_CENTER)
+    if (align_h == MYGRAPHICS_ALIGN_H_CENTER)
     {
         start_x = (int32_t)box_x + ((int32_t)eff_w - (int32_t)text_w) / 2;
     }
-    else if (align_h == UI_ALIGN_RIGHT)
+    else if (align_h == MYGRAPHICS_ALIGN_H_RIGHT)
     {
         start_x = (int32_t)box_x + (int32_t)eff_w - (int32_t)text_w;
     }
@@ -345,11 +349,11 @@ void UI_TextBox(uint16_t box_x, uint16_t box_y, uint16_t box_w, uint16_t box_h,
     }
 
     /* Allineamento verticale all'interno del box */
-    if (align_v == UI_VALIGN_MIDDLE)
+    if (align_v == MYGRAPHICS_ALIGN_V_MIDDLE)
     {
         start_y = (int32_t)box_y + ((int32_t)eff_h - (int32_t)UI_CHAR_H) / 2;
     }
-    else if (align_v == UI_VALIGN_BOTTOM)
+    else if (align_v == MYGRAPHICS_ALIGN_V_BOTTOM)
     {
         start_y = (int32_t)box_y + (int32_t)eff_h - (int32_t)UI_CHAR_H;
     }
@@ -374,15 +378,15 @@ void UI_TextBox(uint16_t box_x, uint16_t box_y, uint16_t box_w, uint16_t box_h,
     }
 
     avail_w = box_right - (uint16_t)start_x;
-    UI_TextBound((uint16_t)start_x, (uint16_t)start_y, avail_w, UI_CHAR_H,
+    MyGRAPHICS_draw_text_bound((uint16_t)start_x, (uint16_t)start_y, avail_w, UI_CHAR_H,
                  str, color, bkColor, UI_CHAR_CLIP_WHOLE);
 }
 
 static void UI_DrawRectBorder(uint16_t x, uint16_t y, uint16_t w, uint16_t h, uint16_t thickness, uint16_t color)
 {
 		
-#ifdef UI_TRANSPARENT
-		if (color == UI_TRANSPARENT) return;
+#ifdef MYGRAPHICS_TRANSPARENT
+		if (color == MYGRAPHICS_TRANSPARENT) return;
 #endif
 	
     if (w == 0 || h == 0 || thickness == 0)
@@ -405,7 +409,7 @@ static void UI_DrawRectBorder(uint16_t x, uint16_t y, uint16_t w, uint16_t h, ui
             LCD_DrawLine(x, y1, x1, y1, color);
         }
 
-        /* Lati sinistro e destro (escludendo i 4 angoli già tracciati) */
+        /* Lati sinistro e destro (escludendo i 4 angoli giï¿½ tracciati) */
         if (h > 2)
         {
             LCD_DrawLine(x, y + 1, x, y1 - 1, color);
@@ -417,7 +421,7 @@ static void UI_DrawRectBorder(uint16_t x, uint16_t y, uint16_t w, uint16_t h, ui
         return;
     }
 
-    /* Se lo spessore copre almeno metà della larghezza o dell'altezza,
+    /* Se lo spessore copre almeno metï¿½ della larghezza o dell'altezza,
      * il rettangolo risulta pieno: disegna un unico blocco. */
     if ((uint32_t)thickness * 2 >= w || (uint32_t)thickness * 2 >= h)
     {
@@ -438,7 +442,7 @@ static void UI_DrawRectBorder(uint16_t x, uint16_t y, uint16_t w, uint16_t h, ui
     LCD_DrawRect(x + w - thickness, y + thickness, thickness, h - 2 * thickness, color);
 }
 
-void UI_DrawFilledRectBorder(uint16_t x, uint16_t y, uint16_t w, uint16_t h,
+void MyGRAPHICS_draw_filled_rectBorder(uint16_t x, uint16_t y, uint16_t w, uint16_t h,
                              uint16_t thickness, uint16_t fillColor, uint16_t borderColor)
 {
     if (w == 0u || h == 0u)
@@ -446,8 +450,8 @@ void UI_DrawFilledRectBorder(uint16_t x, uint16_t y, uint16_t w, uint16_t h,
         return;
     }
 
-#ifdef UI_TRANSPARENT
-    if (fillColor != UI_TRANSPARENT)
+#ifdef MYGRAPHICS_TRANSPARENT
+    if (fillColor != MYGRAPHICS_TRANSPARENT)
 #endif
     {
         if (thickness == 0u)
@@ -463,8 +467,8 @@ void UI_DrawFilledRectBorder(uint16_t x, uint16_t y, uint16_t w, uint16_t h,
 
     if (thickness > 0u)
     {
-#ifdef UI_TRANSPARENT
-        if (borderColor != UI_TRANSPARENT)
+#ifdef MYGRAPHICS_TRANSPARENT
+        if (borderColor != MYGRAPHICS_TRANSPARENT)
 #endif
         {
             UI_DrawRectBorder(x, y, w, h, thickness, borderColor);

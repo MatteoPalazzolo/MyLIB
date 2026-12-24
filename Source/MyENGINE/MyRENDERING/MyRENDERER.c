@@ -8,7 +8,7 @@ void MyRENDERER_render(void) {
 	struct ctx_object *object_pool = MyOBJECT_get_object_pool_ptr();
 	const uint16_t object_pool_len = MyOBJECT_MAX_OBJECTS;
 	
-	UI_Clear(UI_COLOR_CYAN);
+	MyGRAPHICS_clear_screen(MYGRAPHICS_COLOR_CYAN);
 	
 	for (size_t i = 0; i < MyOBJECT_MAX_OBJECTS; i++) {
 		struct ctx_object *obj = &object_pool[i];
@@ -16,7 +16,7 @@ void MyRENDERER_render(void) {
 			switch (obj->drawable.component_type) {
 				
 				case MyDRAWABLE_COMPONENT_RAW_IMAGE:
-					UI_DrawSprite(
+					MyGRAPHICS_draw_sprite(
 						obj->transform.pos.x, 
 						obj->transform.pos.y,
 						obj->drawable.component.raw_image_ptr.native_size.x,
@@ -25,7 +25,7 @@ void MyRENDERER_render(void) {
 					break;
 			
 				case MyDRAWABLE_COMPONENT_COLOR:
-					UI_DrawRect(
+					MyGRAPHICS_draw_rect(
 						obj->transform.pos.x, 
 						obj->transform.pos.y,
 						obj->transform.size.x,
