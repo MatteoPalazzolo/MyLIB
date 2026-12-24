@@ -1,7 +1,7 @@
 #pragma once
 #include <stdint.h>
-#include "MySONG.h"
+#include "MyMUSIC.h"
 
-extern const MySONG_song_t songtitle_my_rabbies_ronnies;
-extern const MySONG_song_t songtitle_ode_to_joy;
-extern const MySONG_song_t songtitle_super_mario;
+extern const MyMUSIC_song_t songtitle_my_rabbies_ronnies;
+extern const MyMUSIC_song_t songtitle_ode_to_joy;
+extern const MyMUSIC_song_t songtitle_super_mario;

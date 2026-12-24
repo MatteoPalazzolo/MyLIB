@@ -676,14 +676,14 @@
               <FilePath>.\Source\MyENGINE\MyAUDIO\MyAUDIO.h</FilePath>
             </File>
             <File>
-              <FileName>MySONG.c</FileName>
+              <FileName>MyMUSIC.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Source\MyENGINE\MyAUDIO\MySONG.c</FilePath>
+              <FilePath>.\Source\MyENGINE\MyAUDIO\MyMUSIC.c</FilePath>
             </File>
             <File>
-              <FileName>MySONG.h</FileName>
+              <FileName>MyMUSIC.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\Source\MyENGINE\MyAUDIO\MySONG.h</FilePath>
+              <FilePath>.\Source\MyENGINE\MyAUDIO\MyMUSIC.h</FilePath>
             </File>
             <File>
               <FileName>MySYNTH.c</FileName>
@@ -1509,14 +1509,14 @@
               <FilePath>.\Source\MyENGINE\MyAUDIO\MyAUDIO.h</FilePath>
             </File>
             <File>
-              <FileName>MySONG.c</FileName>
+              <FileName>MyMUSIC.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Source\MyENGINE\MyAUDIO\MySONG.c</FilePath>
+              <FilePath>.\Source\MyENGINE\MyAUDIO\MyMUSIC.c</FilePath>
             </File>
             <File>
-              <FileName>MySONG.h</FileName>
+              <FileName>MyMUSIC.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\Source\MyENGINE\MyAUDIO\MySONG.h</FilePath>
+              <FilePath>.\Source\MyENGINE\MyAUDIO\MyMUSIC.h</FilePath>
             </File>
             <File>
               <FileName>MySYNTH.c</FileName>

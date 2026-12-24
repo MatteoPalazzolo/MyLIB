@@ -1,4 +1,4 @@
-#include "MySONG.h"
+#include "MyMUSIC.h"
 #include "MySYNTH.h"
 #include "MyTIMER.h"
 
@@ -8,7 +8,7 @@
 
 #define BPM_MIN   20U
 #define BPM_MAX 1024U
-uint32_t MySONG_bpm_to_time_unit_ms(uint16_t bpm) {
+uint32_t MyMUSIC_bpm_to_time_unit_ms(uint16_t bpm) {
 	if (bpm < BPM_MIN) bpm = BPM_MIN;
 	else if (bpm > BPM_MAX) bpm = BPM_MAX;
 	return 30000U / bpm;
@@ -32,7 +32,7 @@ static const uint16_t midi_to_hz[128] = {
     8372,  8870,  9397,  9956, 10548, 11175, 11840, 12544                              // 120-127 (C9  - G9)
 };
 
-uint16_t MySYNTH_midi_to_freq(uint16_t midi_note) {
+uint16_t MyMUSIC_midi_to_freq(uint16_t midi_note) {
     if (midi_note == 0 || midi_note > MIDI_MAX) {
         return 0; // Pausa o fuori range
     }
@@ -42,7 +42,7 @@ uint16_t MySYNTH_midi_to_freq(uint16_t midi_note) {
 // actual code
 
 static bool initialized = false;
-void MySONG_init(void) {
+void MyMUSIC_init(void) {
     if (initialized) return;
     MySYNTH_init();
     initialized = true;
@@ -51,7 +51,7 @@ void MySONG_init(void) {
 static MyTIMER_handle_t 	*s_timer = NULL;
 static volatile bool 	 	 s_playing = false;
 
-static const MySONG_chunk_t *s_song = NULL;
+static const MyMUSIC_chunk_t *s_song = NULL;
 static volatile uint32_t 	 s_len = 0;
 static volatile bool 		 s_loop = false;
 static volatile uint32_t 	 s_index = 0;
@@ -60,7 +60,7 @@ static volatile uint32_t 	 s_unit_ms = 250;
 
 static void play_current_note(void) {
 	// retrieve current note
-    MySONG_chunk_t note = s_song[s_index];
+    MyMUSIC_chunk_t note = s_song[s_index];
 	
 	// compute duration in ms
 	uint32_t duration_ms = (uint32_t)note.duration * s_unit_ms;
@@ -69,7 +69,7 @@ static void play_current_note(void) {
     }
 
 	// compute freq
-    uint16_t freq = MySYNTH_midi_to_freq(note.midi_note);
+    uint16_t freq = MyMUSIC_midi_to_freq(note.midi_note);
     if (freq == 0) {
         MySYNTH_play_note(0, 0);
     } else {
@@ -103,11 +103,11 @@ static void music_callback(void) {
     play_current_note();
 }
 
-void MySONG_play(const MySONG_chunk_t *song_start, uint32_t song_len, uint16_t bpm, bool loop) {
+void MyMUSIC_play(const MyMUSIC_chunk_t *song_start, uint32_t song_len, uint16_t bpm, bool loop) {
     if (song_start == NULL || song_len == 0) return;
 
     if (!initialized) {
-        MySONG_init();
+        MyMUSIC_init();
     }
 	
 	// if no timer, get one
@@ -119,7 +119,7 @@ void MySONG_play(const MySONG_chunk_t *song_start, uint32_t song_len, uint16_t b
     // ensure timer is not running during params update
 	MyTIMER_stop(s_timer);
 
-	s_unit_ms = MySONG_bpm_to_time_unit_ms(bpm);
+	s_unit_ms = MyMUSIC_bpm_to_time_unit_ms(bpm);
 
 	// set static to this song params
     s_song = song_start;
@@ -133,6 +133,6 @@ void MySONG_play(const MySONG_chunk_t *song_start, uint32_t song_len, uint16_t b
 	
 }
 
-inline void MySONG_play_song(const MySONG_song_t *song, bool loop) {
-	MySONG_play(song->song, song->song_len, song->song_bpm, loop);
+inline void MyMUSIC_play_song(const MyMUSIC_song_t *song, bool loop) {
+	MyMUSIC_play(song->song, song->song_len, song->song_bpm, loop);
 }

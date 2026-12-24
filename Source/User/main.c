@@ -71,9 +71,9 @@ int main (void) {
 	}
 	*/
 	
-	MySONG_init();
-	// MySONG_play(songtitle_ode_to_joy.song, songtitle_ode_to_joy.song_len, songtitle_ode_to_joy.song_bpm*2, true);
-	MySONG_play_song(&songtitle_super_mario, true);
+	MyMUSIC_init();
+	// MyMUSIC_play(songtitle_ode_to_joy.song, songtitle_ode_to_joy.song_len, songtitle_ode_to_joy.song_bpm*2, true);
+	MyMUSIC_play_song(&songtitle_super_mario, true);
 	
 	// MyCOLLISIONS_run_test_suite();
 	
