@@ -1,21 +1,6 @@
 #pragma once
 #include <stdint.h>
 #include <stddef.h>
-#include <GLCD.h>
-
-#define DISP_ORIENTATION  0  /* angle 0 or 90 */ 
-
-#if  ( DISP_ORIENTATION == 90 ) || ( DISP_ORIENTATION == 270 )
-
-#define  MAX_X  320
-#define  MAX_Y  240   
-
-#elif  ( DISP_ORIENTATION == 0 ) || ( DISP_ORIENTATION == 180 )
-
-#define  MAX_X  240
-#define  MAX_Y  320   
-
-#endif
 
 #define RGB565CONVERT(red, green, blue)\
 		(uint16_t)( (( red   >> 3 ) << 11 ) | \

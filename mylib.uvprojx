@@ -341,7 +341,7 @@
               <MiscControls></MiscControls>
               <Define>NDEBUG</Define>
               <Undefine></Undefine>
-              <IncludePath>.\Source;.\Source\Assets;.\Source\CMSIS_core;.\Source\MyDRIVER;.\Source\MyDRIVER\MyADC;.\Source\MyDRIVER\MyBUTTON;.\Source\MyDRIVER\MyDAC;.\Source\MyDRIVER\MyGRAPHICS;.\Source\MyDRIVER\MyJOYSTICK;.\Source\MyDRIVER\MyLED;.\Source\MyDRIVER\MyRIT;.\Source\MyDRIVER\MySYSTICK;.\Source\MyDRIVER\MyTIMER;.\Source\MyDRIVER\MyTOUCH;.\Source\MyENGINE;.\Source\MyENGINE\MyAUDIO;.\Source\MyENGINE\MyCOLLISIONS;.\Source\MyENGINE\MyOBJECT;.\Source\MyENGINE\MyRENDERING;.\Source\MyENGINE\MyTIME;.\Source\MyENGINE\MyUTILS;.\Source\System;.\Source\User</IncludePath>
+              <IncludePath>.\Source;.\Source\Assets;.\Source\CMSIS_core;.\Source\MyDRIVER;.\Source\MyDRIVER\MyADC;.\Source\MyDRIVER\MyBUTTON;.\Source\MyDRIVER\MyDAC;.\Source\MyDRIVER\MyJOYSTICK;.\Source\MyDRIVER\MyLCD;.\Source\MyDRIVER\MyLED;.\Source\MyDRIVER\MyRIT;.\Source\MyDRIVER\MySYSTICK;.\Source\MyDRIVER\MyTIMER;.\Source\MyDRIVER\MyTOUCH;.\Source\MyENGINE;.\Source\MyENGINE\MyAUDIO;.\Source\MyENGINE\MyCOLLISIONS;.\Source\MyENGINE\MyGRAPHICS;.\Source\MyENGINE\MyOBJECT;.\Source\MyENGINE\MyRENDERING;.\Source\MyENGINE\MyTIME;.\Source\MyENGINE\MyUTILS;.\Source\System;.\Source\User</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -488,51 +488,6 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>MyDRIVER/MyGRAPHICS</GroupName>
-          <Files>
-            <File>
-              <FileName>AsciiLib.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\MyDRIVER\MyGRAPHICS\AsciiLib.c</FilePath>
-            </File>
-            <File>
-              <FileName>AsciiLib.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\MyDRIVER\MyGRAPHICS\AsciiLib.h</FilePath>
-            </File>
-            <File>
-              <FileName>GLCD.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\MyDRIVER\MyGRAPHICS\GLCD.c</FilePath>
-            </File>
-            <File>
-              <FileName>GLCD.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\MyDRIVER\MyGRAPHICS\GLCD.h</FilePath>
-            </File>
-            <File>
-              <FileName>MyGRAPHICS_test_suite.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\MyDRIVER\MyGRAPHICS\MyGRAPHICS_test_suite.c</FilePath>
-            </File>
-            <File>
-              <FileName>MyGRAPHICS_test_suite.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\MyDRIVER\MyGRAPHICS\MyGRAPHICS_test_suite.h</FilePath>
-            </File>
-            <File>
-              <FileName>MyGRAPHICS.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\MyDRIVER\MyGRAPHICS\MyGRAPHICS.c</FilePath>
-            </File>
-            <File>
-              <FileName>MyGRAPHICS.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\MyDRIVER\MyGRAPHICS\MyGRAPHICS.h</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
           <GroupName>MyDRIVER/MyJOYSTICK</GroupName>
           <Files>
             <File>
@@ -544,6 +499,41 @@
               <FileName>MyJOYSTICK.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Source\MyDRIVER\MyJOYSTICK\MyJOYSTICK.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>MyDRIVER/MyLCD</GroupName>
+          <Files>
+            <File>
+              <FileName>AsciiLib.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyDRIVER\MyLCD\AsciiLib.c</FilePath>
+            </File>
+            <File>
+              <FileName>AsciiLib.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyDRIVER\MyLCD\AsciiLib.h</FilePath>
+            </File>
+            <File>
+              <FileName>MyGRAPHICS_old.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyDRIVER\MyLCD\MyGRAPHICS_old.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyGRAPHICS_old.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyDRIVER\MyLCD\MyGRAPHICS_old.h</FilePath>
+            </File>
+            <File>
+              <FileName>MyLCD.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyDRIVER\MyLCD\MyLCD.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyLCD.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyDRIVER\MyLCD\MyLCD.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -734,6 +724,31 @@
               <FileName>MySHAPE.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MySHAPE.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>MyENGINE/MyGRAPHICS</GroupName>
+          <Files>
+            <File>
+              <FileName>MyGRAPHICS.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyENGINE\MyGRAPHICS\MyGRAPHICS.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyGRAPHICS.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyGRAPHICS\MyGRAPHICS.h</FilePath>
+            </File>
+            <File>
+              <FileName>MySURFACE.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyENGINE\MyGRAPHICS\MySURFACE.c</FilePath>
+            </File>
+            <File>
+              <FileName>MySURFACE.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyGRAPHICS\MySURFACE.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -1179,7 +1194,7 @@
               <MiscControls></MiscControls>
               <Define>SIMULATOR</Define>
               <Undefine></Undefine>
-              <IncludePath>.\Source;.\Source\Assets;.\Source\CMSIS_core;.\Source\MyDRIVER;.\Source\MyDRIVER\MyADC;.\Source\MyDRIVER\MyBUTTON;.\Source\MyDRIVER\MyDAC;.\Source\MyDRIVER\MyGRAPHICS;.\Source\MyDRIVER\MyJOYSTICK;.\Source\MyDRIVER\MyLED;.\Source\MyDRIVER\MyRIT;.\Source\MyDRIVER\MySYSTICK;.\Source\MyDRIVER\MyTIMER;.\Source\MyDRIVER\MyTOUCH;.\Source\MyENGINE;.\Source\MyENGINE\MyAUDIO;.\Source\MyENGINE\MyCOLLISIONS;.\Source\MyENGINE\MyOBJECT;.\Source\MyENGINE\MyRENDERING;.\Source\MyENGINE\MyTIME;.\Source\MyENGINE\MyUTILS;.\Source\System;.\Source\User</IncludePath>
+              <IncludePath>.\Source;.\Source\Assets;.\Source\CMSIS_core;.\Source\MyDRIVER;.\Source\MyDRIVER\MyADC;.\Source\MyDRIVER\MyBUTTON;.\Source\MyDRIVER\MyDAC;.\Source\MyDRIVER\MyJOYSTICK;.\Source\MyDRIVER\MyLCD;.\Source\MyDRIVER\MyLED;.\Source\MyDRIVER\MyRIT;.\Source\MyDRIVER\MySYSTICK;.\Source\MyDRIVER\MyTIMER;.\Source\MyDRIVER\MyTOUCH;.\Source\MyENGINE;.\Source\MyENGINE\MyAUDIO;.\Source\MyENGINE\MyCOLLISIONS;.\Source\MyENGINE\MyGRAPHICS;.\Source\MyENGINE\MyOBJECT;.\Source\MyENGINE\MyRENDERING;.\Source\MyENGINE\MyTIME;.\Source\MyENGINE\MyUTILS;.\Source\System;.\Source\User</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -1326,51 +1341,6 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>MyDRIVER/MyGRAPHICS</GroupName>
-          <Files>
-            <File>
-              <FileName>AsciiLib.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\MyDRIVER\MyGRAPHICS\AsciiLib.c</FilePath>
-            </File>
-            <File>
-              <FileName>AsciiLib.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\MyDRIVER\MyGRAPHICS\AsciiLib.h</FilePath>
-            </File>
-            <File>
-              <FileName>GLCD.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\MyDRIVER\MyGRAPHICS\GLCD.c</FilePath>
-            </File>
-            <File>
-              <FileName>GLCD.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\MyDRIVER\MyGRAPHICS\GLCD.h</FilePath>
-            </File>
-            <File>
-              <FileName>MyGRAPHICS_test_suite.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\MyDRIVER\MyGRAPHICS\MyGRAPHICS_test_suite.c</FilePath>
-            </File>
-            <File>
-              <FileName>MyGRAPHICS_test_suite.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\MyDRIVER\MyGRAPHICS\MyGRAPHICS_test_suite.h</FilePath>
-            </File>
-            <File>
-              <FileName>MyGRAPHICS.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\MyDRIVER\MyGRAPHICS\MyGRAPHICS.c</FilePath>
-            </File>
-            <File>
-              <FileName>MyGRAPHICS.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\MyDRIVER\MyGRAPHICS\MyGRAPHICS.h</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
           <GroupName>MyDRIVER/MyJOYSTICK</GroupName>
           <Files>
             <File>
@@ -1382,6 +1352,41 @@
               <FileName>MyJOYSTICK.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Source\MyDRIVER\MyJOYSTICK\MyJOYSTICK.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>MyDRIVER/MyLCD</GroupName>
+          <Files>
+            <File>
+              <FileName>AsciiLib.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyDRIVER\MyLCD\AsciiLib.c</FilePath>
+            </File>
+            <File>
+              <FileName>AsciiLib.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyDRIVER\MyLCD\AsciiLib.h</FilePath>
+            </File>
+            <File>
+              <FileName>MyGRAPHICS_old.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyDRIVER\MyLCD\MyGRAPHICS_old.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyGRAPHICS_old.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyDRIVER\MyLCD\MyGRAPHICS_old.h</FilePath>
+            </File>
+            <File>
+              <FileName>MyLCD.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyDRIVER\MyLCD\MyLCD.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyLCD.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyDRIVER\MyLCD\MyLCD.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -1572,6 +1577,31 @@
               <FileName>MySHAPE.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Source\MyENGINE\MyCOLLISIONS\MySHAPE.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>MyENGINE/MyGRAPHICS</GroupName>
+          <Files>
+            <File>
+              <FileName>MyGRAPHICS.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyENGINE\MyGRAPHICS\MyGRAPHICS.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyGRAPHICS.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyGRAPHICS\MyGRAPHICS.h</FilePath>
+            </File>
+            <File>
+              <FileName>MySURFACE.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyENGINE\MyGRAPHICS\MySURFACE.c</FilePath>
+            </File>
+            <File>
+              <FileName>MySURFACE.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyGRAPHICS\MySURFACE.h</FilePath>
             </File>
           </Files>
         </Group>
