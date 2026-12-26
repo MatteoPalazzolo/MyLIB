@@ -1,3 +1,4 @@
+#if 0
 #include "MyRENDERER.h"
 #include <stddef.h>
 #include <stdbool.h>
@@ -195,3 +196,4 @@ void MyRENDERER_render(void) {
 	}
     
 }
+#endif

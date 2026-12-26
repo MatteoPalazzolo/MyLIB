@@ -1,4 +1,5 @@
 #pragma once
+#if 0
 #include <stdbool.h>
 #include <stdint.h>
 #include "MyGRAPHICS.h"
@@ -108,3 +109,4 @@ MyDRAWABLE_drawable_t MyDRAWABLE_create_color(
     MyGRAPHICS_color_t            color,
     uint16_t                      z_index
 );
+#endif

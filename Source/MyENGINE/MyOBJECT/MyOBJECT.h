@@ -1,4 +1,5 @@
 #pragma once
+#if 0
 #include "MyCOLLIDER.h"
 #include "MyDRAWABLE.h"
 #include "MyCOMMON.h"
@@ -17,4 +18,4 @@ MyOBJECT_handle_t MyOBJECT_create(
 void MyOBJECT_set_pos(MyOBJECT_handle_t handle, vec2_int16_t new_pos);
 void MyOBJECT_move(MyOBJECT_handle_t handle, vec2_int16_t delta_pos);
 vec2_int16_t MyOBJECT_get_pos(MyOBJECT_handle_t handle);
-
+#endif

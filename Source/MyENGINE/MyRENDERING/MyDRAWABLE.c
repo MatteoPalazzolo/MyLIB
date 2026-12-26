@@ -1,3 +1,4 @@
+#if 0
 #include "MyDRAWABLE.h"
 #include <stddef.h>
 
@@ -122,3 +123,4 @@ MyDRAWABLE_drawable_t MyDRAWABLE_create_color(
 
     return drawable;
 }
+#endif

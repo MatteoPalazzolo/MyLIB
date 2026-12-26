@@ -1,33 +1,9 @@
 #pragma once
+#if 000
 #include <stdint.h>
 #include <stddef.h>
 
-#define RGB565CONVERT(red, green, blue)\
-		(uint16_t)( (( red   >> 3 ) << 11 ) | \
-		(( green >> 2 ) << 5  ) | \
-		( blue  >> 3 ))
-
-#define HEX2RGB565(hex) \
-    RGB565CONVERT((uint8_t)(((hex) >> 16) & 0xFF), \
-                  (uint8_t)(((hex) >> 8)  & 0xFF), \
-                  (uint8_t)((hex)         & 0xFF))
-				  
-#define RGB_HEX(hex) HEX2RGB565(hex)
-
-/* Colori primari e comuni (RGB565 via RGB_HEX) */
-#define MYGRAPHICS_COLOR_BLACK       RGB_HEX(0x000000u)
-#define MYGRAPHICS_COLOR_WHITE       RGB_HEX(0xFFFFFFu)
-#define MYGRAPHICS_COLOR_RED         RGB_HEX(0xFF0000u)
-#define MYGRAPHICS_COLOR_GREEN       RGB_HEX(0x00FF00u)
-#define MYGRAPHICS_COLOR_BLUE        RGB_HEX(0x0000FFu)
-#define MYGRAPHICS_COLOR_YELLOW      RGB_HEX(0xFFFF00u)
-#define MYGRAPHICS_COLOR_CYAN        RGB_HEX(0x00FFFFu)
-#define MYGRAPHICS_COLOR_MAGENTA     RGB_HEX(0xFF00FFu)
-
-/* Colore sentinella per trasparenza (sprite e testo/sfondo) */
-#define MYGRAPHICS_TRANSPARENT       RGB_HEX(0xFF00FFu)
-
-typedef uint16_t MyGRAPHICS_color_t;
+typedef uint16_t MyGRAPHICS_color_t; // DELETE PLS, NO PLAIN ALIAS BS
 typedef uint16_t MyGRAPHICS_palette_t[16];
 
 typedef enum {
@@ -87,3 +63,4 @@ void MyGRAPHICS_draw_sprite(int32_t x, int32_t y, uint16_t w, uint16_t h, const 
 void MyGRAPHICS_put_char(int32_t x, int32_t y, char ascii, uint16_t charColor, uint16_t bkColor);
 
 void MyGRAPHICS_clear_screen(uint16_t color);
+#endif

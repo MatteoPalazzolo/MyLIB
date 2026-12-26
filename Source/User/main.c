@@ -49,7 +49,7 @@ int main (void) {
 	// MySYNTH_init();
 	// MySYNTH_play_note(440, 1000);
 	
-	// LCD_Initialization();
+	// LCD_init();
 	
 	// TP_Init();
 	// TouchPanel_Calibrate();
@@ -87,6 +87,7 @@ int main (void) {
 	 * - OBJECT looks good
 	 */
 	
+	#if 0
 	MyOBJECT_handle_t player = NULL;
 	{
 		MyDRAWABLE_drawable_t sprite = MyDRAWABLE_create_color(MYGRAPHICS_COLOR_BLUE, 0);
@@ -129,6 +130,9 @@ int main (void) {
 		
 		__ASM("wfi");
 	}
+	#endif
+	
+	while (1);
 	
 }
 

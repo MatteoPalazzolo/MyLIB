@@ -1,3 +1,4 @@
+#if 0
 #include <stddef.h>
 #include <stdint.h>
 #include <stdbool.h>
@@ -46,5 +47,4 @@ void MyOBJECT_move(MyOBJECT_handle_t handle, vec2_int16_t delta_pos) {
 vec2_int16_t MyOBJECT_get_pos(MyOBJECT_handle_t handle) {
 	return handle->transform.pos;
 }
-
-
+#endif

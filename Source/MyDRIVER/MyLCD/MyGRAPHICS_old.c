@@ -1,6 +1,7 @@
+#if 000
 #include "MyGRAPHICS.h"
 #include "AsciiLib.h"
-#include "GLCD.h"
+#include "MyLCD.h"
 #include <stddef.h>
 #include <stdbool.h>
 
@@ -98,7 +99,7 @@ static void ui_clip_line_endpoint(int32_t *x, int32_t *y,
 /* --- Wrapper primitive --- */
 
 void MyGRAPHICS_init(void) {
-	LCD_Initialization();
+	LCD_init();
 }
 
 void MyGRAPHICS_draw_line(int32_t x0, int32_t y0, int32_t x1, int32_t y1, uint16_t color) {
@@ -133,7 +134,7 @@ void MyGRAPHICS_draw_rect(int32_t x, int32_t y, uint16_t w, uint16_t h, uint16_t
     {
         return;
     }
-    LCD_DrawRect((uint16_t)cx, (uint16_t)cy, (uint16_t)cw, (uint16_t)ch, color);
+    LCD_draw_rect((uint16_t)cx, (uint16_t)cy, (uint16_t)cw, (uint16_t)ch, color);
 }
 
 void MyGRAPHICS_draw_point(int32_t x, int32_t y, uint16_t color) {
@@ -141,7 +142,7 @@ void MyGRAPHICS_draw_point(int32_t x, int32_t y, uint16_t color) {
     {
         return;
     }
-    LCD_SetPoint((uint16_t)x, (uint16_t)y, color);
+    LCD_draw_point((uint16_t)x, (uint16_t)y, color);
 }
 
 void MyGRAPHICS_draw_sprite(int32_t x, int32_t y, uint16_t w, uint16_t h, const uint16_t *buffer_ptr) {
@@ -161,12 +162,12 @@ void MyGRAPHICS_draw_sprite(int32_t x, int32_t y, uint16_t w, uint16_t h, const 
     uint32_t src_y = (uint32_t)(cy - y);
     const uint16_t *visible_ptr = buffer_ptr + (size_t)src_y * w + src_x;
 
-    LCD_DrawSprite((uint16_t)cx, (uint16_t)cy, (uint16_t)cw, (uint16_t)ch,
+    LCD_draw_sprite((uint16_t)cx, (uint16_t)cy, (uint16_t)cw, (uint16_t)ch,
                    visible_ptr, w);
 }
 
 void MyGRAPHICS_clear_screen(uint16_t color) {
-	LCD_DrawRect(0, 0, MAX_X, MAX_Y, color);
+	LCD_draw_rect(0, 0, MAX_X, MAX_Y, color);
 }
 
 
@@ -258,14 +259,14 @@ static void ui_draw_char_clipped(int32_t x, int32_t y, char ch,
             {
                 if (color != MYGRAPHICS_TRANSPARENT)
                 {
-                    LCD_SetPoint((uint16_t)px, (uint16_t)py, color);
+                    LCD_draw_point((uint16_t)px, (uint16_t)py, color);
                 }
             }
             else
             {
                 if (bkColor != MYGRAPHICS_TRANSPARENT)
                 {
-                    LCD_SetPoint((uint16_t)px, (uint16_t)py, bkColor);
+                    LCD_draw_point((uint16_t)px, (uint16_t)py, bkColor);
                 }
             }
         }
@@ -568,3 +569,4 @@ void MyGRAPHICS_draw_filled_rect_border(int32_t x, int32_t y, uint16_t w, uint16
         }
     }
 }
+#endif

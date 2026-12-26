@@ -731,6 +731,21 @@
           <GroupName>MyENGINE/MyGRAPHICS</GroupName>
           <Files>
             <File>
+              <FileName>MyGRAPHICS_internal.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyGRAPHICS\MyGRAPHICS_internal.h</FilePath>
+            </File>
+            <File>
+              <FileName>MyGRAPHICS_surface.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyENGINE\MyGRAPHICS\MyGRAPHICS_surface.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyGRAPHICS_surface.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyGRAPHICS\MyGRAPHICS_surface.h</FilePath>
+            </File>
+            <File>
               <FileName>MyGRAPHICS.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Source\MyENGINE\MyGRAPHICS\MyGRAPHICS.c</FilePath>
@@ -739,16 +754,6 @@
               <FileName>MyGRAPHICS.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Source\MyENGINE\MyGRAPHICS\MyGRAPHICS.h</FilePath>
-            </File>
-            <File>
-              <FileName>MySURFACE.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\MyENGINE\MyGRAPHICS\MySURFACE.c</FilePath>
-            </File>
-            <File>
-              <FileName>MySURFACE.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\MyENGINE\MyGRAPHICS\MySURFACE.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -1584,6 +1589,21 @@
           <GroupName>MyENGINE/MyGRAPHICS</GroupName>
           <Files>
             <File>
+              <FileName>MyGRAPHICS_internal.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyGRAPHICS\MyGRAPHICS_internal.h</FilePath>
+            </File>
+            <File>
+              <FileName>MyGRAPHICS_surface.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\MyENGINE\MyGRAPHICS\MyGRAPHICS_surface.c</FilePath>
+            </File>
+            <File>
+              <FileName>MyGRAPHICS_surface.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\MyENGINE\MyGRAPHICS\MyGRAPHICS_surface.h</FilePath>
+            </File>
+            <File>
               <FileName>MyGRAPHICS.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Source\MyENGINE\MyGRAPHICS\MyGRAPHICS.c</FilePath>
@@ -1592,16 +1612,6 @@
               <FileName>MyGRAPHICS.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Source\MyENGINE\MyGRAPHICS\MyGRAPHICS.h</FilePath>
-            </File>
-            <File>
-              <FileName>MySURFACE.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\MyENGINE\MyGRAPHICS\MySURFACE.c</FilePath>
-            </File>
-            <File>
-              <FileName>MySURFACE.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\MyENGINE\MyGRAPHICS\MySURFACE.h</FilePath>
             </File>
           </Files>
         </Group>

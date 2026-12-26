@@ -302,7 +302,7 @@ static void lcd_init_wait_ms(MySYSTICK_handle_t *handle, uint32_t ms)
 * Return         : None
 * Attention		 : None
 *******************************************************************************/
-void LCD_Initialization(void)
+void LCD_init(void)
 {
 	uint16_t DeviceCode;
 	
@@ -528,7 +528,7 @@ uint16_t LCD_GetPoint(uint16_t Xpos,uint16_t Ypos)
 }
 
 /******************************************************************************
-* Function Name  : LCD_SetPoint
+* Function Name  : LCD_draw_point
 * Description    : ��ָ�����껭��
 * Input          : - Xpos: Row Coordinate
 *                  - Ypos: Line Coordinate 
@@ -536,14 +536,11 @@ uint16_t LCD_GetPoint(uint16_t Xpos,uint16_t Ypos)
 * Return         : None
 * Attention		 : None
 *******************************************************************************/
-void LCD_SetPoint(uint16_t Xpos,uint16_t Ypos,uint16_t point)
+void LCD_draw_point(int32_t x, int32_t y, uint16_t color)
 {
-	if( Xpos >= MAX_X || Ypos >= MAX_Y )
-	{
-		return;
-	}
-	LCD_SetCursor(Xpos,Ypos);
-	LCD_WriteReg(0x0022,point);
+	if( x >= MAX_X || y >= MAX_Y ) return;
+	LCD_SetCursor(x, y);
+	LCD_WriteReg(0x0022, color);
 }
 
 /******************************************************************************
@@ -590,7 +587,7 @@ void LCD_PutChar(uint16_t Xpos, uint16_t Ypos, char ASCI,
                     continue;
                 }
 #endif
-                LCD_SetPoint((uint16_t)(Xpos + j), (uint16_t)(Ypos + i), charColor);
+                LCD_draw_point((uint16_t)(Xpos + j), (uint16_t)(Ypos + i), charColor);
             }
             else
             {
@@ -600,7 +597,7 @@ void LCD_PutChar(uint16_t Xpos, uint16_t Ypos, char ASCI,
                     continue;
                 }
 #endif
-                LCD_SetPoint((uint16_t)(Xpos + j), (uint16_t)(Ypos + i), bkColor);
+                LCD_draw_point((uint16_t)(Xpos + j), (uint16_t)(Ypos + i), bkColor);
             }
         }
     }
@@ -648,7 +645,7 @@ void LCD_DrawLine(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1, uint16_t c
     {
         do
         {
-            LCD_SetPoint(x0, y0, color);
+            LCD_draw_point(x0, y0, color);
             y0++;
         } while (y1 >= y0);
         return;
@@ -673,7 +670,7 @@ void LCD_DrawLine(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1, uint16_t c
         temp = 2 * dy - dx;
         while (x0 != x1)
         {
-            LCD_SetPoint(x0, y0, color);
+            LCD_draw_point(x0, y0, color);
             x0++;
             if (temp > 0)
             {
@@ -685,14 +682,14 @@ void LCD_DrawLine(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1, uint16_t c
                 temp += 2 * dy;
             }
         }
-        LCD_SetPoint(x0, y0, color);
+        LCD_draw_point(x0, y0, color);
     }
     else
     {
         temp = 2 * dx - dy;
         while (y0 != y1)
         {
-            LCD_SetPoint(x0, y0, color);
+            LCD_draw_point(x0, y0, color);
             y0++;
             if (temp > 0)
             {
@@ -704,7 +701,7 @@ void LCD_DrawLine(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1, uint16_t c
                 temp += 2 * dy;
             }
         }
-        LCD_SetPoint(x0, y0, color);
+        LCD_draw_point(x0, y0, color);
     }
 }
 
@@ -746,7 +743,7 @@ static void LCD_SetWindow(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1)
 }
 #endif
 
-void LCD_DrawRect(uint16_t x, uint16_t y, uint16_t w, uint16_t h, uint16_t color)
+void LCD_draw_rect(int32_t x, int32_t y, uint16_t w, uint16_t h, uint16_t color)
 {
 
 #ifdef MYGRAPHICS_TRANSPARENT
@@ -794,12 +791,12 @@ void LCD_DrawRect(uint16_t x, uint16_t y, uint16_t w, uint16_t h, uint16_t color
 #endif
 }
 
-void LCD_DrawSprite(uint16_t x, uint16_t y, uint16_t w, uint16_t h, const uint16_t *sprite, uint16_t stride)
+void LCD_draw_sprite(int32_t x, int32_t y, uint16_t w, uint16_t h, const uint16_t *buffer, int32_t stride)
 {
     uint16_t row, col;
     uint8_t in_stream;
 
-    if (sprite == NULL || w == 0u || h == 0u || stride < w)
+    if (buffer == NULL || w == 0u || h == 0u || stride < w)
     {
         return;
     }
@@ -822,7 +819,7 @@ void LCD_DrawSprite(uint16_t x, uint16_t y, uint16_t w, uint16_t h, const uint16
 #ifdef SIMULATOR
     for (row = 0u; row < h; row++)
     {
-        const uint16_t *row_ptr = &sprite[(uint32_t)row * stride];
+        const uint16_t *row_ptr = &buffer[(uint32_t)row * stride];
         uint16_t py = (uint16_t)(y + row);
         in_stream = 0u;
 
@@ -852,7 +849,7 @@ void LCD_DrawSprite(uint16_t x, uint16_t y, uint16_t w, uint16_t h, const uint16
 
     for (row = 0u; row < h; row++)
     {
-        const uint16_t *row_ptr = &sprite[(uint32_t)row * stride];
+        const uint16_t *row_ptr = &buffer[(uint32_t)row * stride];
         uint16_t py = (uint16_t)(y + row);
 
         for (col = 0u; col < w; col++)
